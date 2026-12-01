@@ -1,7 +1,7 @@
 # Manual change for `.github/workflows/publish.yml` — publish the Maven cells
 
-NeroTech 0.4.0 adds `maven-publish` to `neoforge/build.gradle`, `forge/build.gradle` and
-`fabric/build.gradle`, publishing each cell as
+NeroTech 0.4.0 adds `maven-publish` to `neoforge/build.gradle.kts`, `forge/build.gradle.kts` and
+`fabric/build.gradle.kts`, publishing each cell as
 `za.co.neroland.nerotech:nerotech-<loader>-<mc>:<mod_version>` to Maven Local and to GitHub
 Packages (`https://maven.pkg.github.com/Neroland/nerotech`). That is how NeroPower (and any other
 add-on) resolves NeroTech as a Gradle dependency on a fresh clone / CI runner, exactly as NeroTech

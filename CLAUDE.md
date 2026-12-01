@@ -16,7 +16,7 @@
 - Version: **0.8.0** "Offworld Industry" (requires Neroland Core **1.19.0**; `nerolandcore_version` in `gradle.properties`).
 - Targets **MC 1.20 through 26.3** (`mc_versions`) on **NeoForge (1.20.2+), MinecraftForge/Forge (all but
   1.20.5), and Fabric** → **54 cells**, the same matrix as Neroland Core (the source is written for 26.x; older lines use `//?` blocks and the
-  `legacyRenames` list in `stonecutter.gradle`). **Java 25** for 26.x, **Java 21** for 1.20.5-1.21.x, **Java 17** for 1.20-1.20.4. Mappings = official Mojang names (26.x ships de-obfuscated; no Parchment).
+  `legacyRenames` list in `stonecutter.gradle.kts`). **Java 25** for 26.x, **Java 21** for 1.20.5-1.21.x, **Java 17** for 1.20-1.20.4. Mappings = official Mojang names (26.x ships de-obfuscated; no Parchment).
 
 ## Working rules
 
@@ -31,9 +31,10 @@
 ## Repo layout — flattened cross-loader build
 
 - **The build IS the repo root.** `common/` (shared source spliced into every node), `neoforge/`
-  (ModDevGradle), `forge/` (ForgeGradle), `fabric/` (Fabric Loom). Root build files: `settings.gradle`,
-  `stonecutter.gradle` (the REAL root build script — Stonecutter repoints `buildFileName` here; the root
-  `build.gradle` is inert), `gradle.properties`, `gradlew`, `gradle/`.
+  (ModDevGradle), `forge/` (ForgeGradle), `fabric/` (Fabric Loom). Root build files: `settings.gradle.kts`,
+  `stonecutter.gradle.kts` (the REAL root build script — Stonecutter repoints `buildFileName` here; there is
+  no root `build.gradle.kts`), `gradle.properties`, `gradlew`, `gradle/`. Every build script is **Kotlin DSL**
+  (`.gradle.kts`); each loader's `build.gradle.kts` is the central script for all of its nodes.
 - **Version/loader axis = Stonecutter.** Each loader×MC is a real node `:<loader>:<mc>` — 54 in all
   (`:{fabric,neoforge,forge}:<mc>` for every `mc_versions` entry, minus NeoForge 1.20/1.20.1 and Forge 1.20.5). `common` is
   NOT a node — its source is spliced via `rootProject.ext.commonJava` / `commonResources`. Dependency pins
