@@ -17,12 +17,13 @@ pluginManagement {
                 content { includeGroupByRegex("""za\.co\.neroland(\..+)?""") }
             }
         }
-        gradlePluginPortal()
-        mavenCentral()
+        // The loader mavens come before the plugin portal: under load the portal's plugin-marker lookups fail.
         maven("https://maven.fabricmc.net/")            // Fabric Loom, Loader, API
         maven("https://maven.neoforged.net/releases/")  // NeoForge / NeoForm / ModDevGradle
         maven("https://maven.minecraftforge.net/")      // ForgeGradle / Forge
         maven("https://maven.kikugie.dev/releases")     // Stonecutter
+        gradlePluginPortal()
+        mavenCentral()
     }
 }
 

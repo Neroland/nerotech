@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Build: the Fabric, NeoForge, Forge and Stonecutter mavens are searched before the Gradle plugin portal, so
+  plugin downloads no longer fail when the portal is under load. The jars are unchanged.
+
 ## [0.12.2] - 2026-12-02
 
 ### Changed
