@@ -7,8 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.12.2] - 2026-12-02
+
+### Changed
+
+- Build: the Gradle scripts now use the shared Neroland convention plugins (`za.co.neroland.*` from
+  [neroland-gradle](https://github.com/Neroland/neroland-gradle)), so they hold only what NeroTech does
+  differently.
+
 ### Fixed
 
+- The 26.x jars now declare an upper Minecraft bound (for example `[26.3,26.4)` on NeoForge, `>=26.3 <26.4` on
+  Fabric), so they no longer claim to load on newer Minecraft versions they were never built for.
+- Forge: `mods.toml` now declares the minimum Forge build NeroTech was compiled against.
 - Build: a comment-only root `build.gradle.kts` is back so Dependabot's Gradle updates work again; Gradle never
   evaluates it.
 
