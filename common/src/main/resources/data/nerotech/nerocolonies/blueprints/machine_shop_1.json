@@ -1,0 +1,91 @@
+{
+  "name": "blueprint.nerotech.machine_shop_1",
+  "category": "industry",
+  "stage": "settled",
+  "priority": 51,
+  "max": 1,
+  "level": 1,
+  "upgrade_to": "nerotech:machine_shop_2",
+  "capacity": {"housing": 0, "storage": 0, "jobs": 0},
+  "palette": {
+    "#": "nerocolonies:storage_crate",
+    "A": "nerolandcore:nero_alloy_block",
+    "B": "nerolandcore:starsteel_block",
+    "C": "nerolandcore:void_crystal_block",
+    "D": "nerotech:fabricator[facing=south]",
+    "E": "nerotech:fusion_casing",
+    "F": "nerotech:fusion_containment_glass",
+    "G": "nerotech:nero_generator[facing=south]",
+    "H": "nerotech:ore_processor[facing=south]",
+    "_": "minecraft:air"
+  },
+  "layers": [
+    [
+      "AAAAAAAAA",
+      "ACAAAAACA",
+      "AAAAAAAAA",
+      "AAAACAAAA",
+      "AAAAAAAAA",
+      "AAAAAAAAA",
+      "ACAAAAAAA",
+      "AAAACAAAA",
+      "AAAAAAAAA"
+    ],
+    [
+      "BEEEEEEEB",
+      "E__HGD__E",
+      "E_______E",
+      "E_______E",
+      "E_______E",
+      "E_______E",
+      "E_______E",
+      "E#______E",
+      "BEE___EEB"
+    ],
+    [
+      "BEFEFEFEB",
+      "E_______E",
+      "F_______F",
+      "E_______E",
+      "F_______F",
+      "E_______E",
+      "F_______F",
+      "E_______E",
+      "BEE___EEB"
+    ],
+    [
+      "BEEEEEEEB",
+      "E_______E",
+      "E_______E",
+      "E_______E",
+      "E_______E",
+      "E_______E",
+      "E_______E",
+      "E_______E",
+      "BEEEEEEEB"
+    ],
+    [
+      "BBBBBBBBB",
+      "BEEEEEEEB",
+      "BEEEEEEEB",
+      "BEEEEEEEB",
+      "BEEEEEEEB",
+      "BEEEEEEEB",
+      "BEEEEEEEB",
+      "BEEEEEEEB",
+      "BBBBBBBBB"
+    ]
+  ],
+  "materials": [
+    {"item": "nerotech:fusion_casing", "count": 54},
+    {"item": "nerolandcore:nero_alloy_block", "count": 35},
+    {"item": "nerolandcore:starsteel_block", "count": 20},
+    {"item": "nerolandcore:void_crystal_block", "count": 5},
+    {"item": "nerotech:fusion_containment_glass", "count": 5},
+    {"item": "nerocolonies:storage_crate", "count": 1},
+    {"item": "nerotech:fabricator", "count": 1},
+    {"item": "nerotech:nero_generator", "count": 1},
+    {"item": "nerotech:ore_processor", "count": 1}
+  ],
+  "rotate": true
+}

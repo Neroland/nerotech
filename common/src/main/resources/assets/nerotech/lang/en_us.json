@@ -966,5 +966,8 @@
   "gallery.nerotech.part.drill_head": "Deep Core Drill on the demo deposit",
   "gallery.nerotech.part.foundry_batch": "Blast Foundry fed by the Heat Port",
   "gallery.nerotech.part.fusion_gas": "Gas-fed Fusion Reactor",
-  "gallery.nerotech.part.product": "Product"
+  "gallery.nerotech.part.product": "Product",
+  "blueprint.nerotech.machine_shop_1": "Machine Shop I",
+  "blueprint.nerotech.machine_shop_2": "Machine Shop II",
+  "blueprint.nerotech.machine_shop_3": "Machine Shop III"
 }

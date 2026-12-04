@@ -7,6 +7,34 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-04
+
+"Machine Shop." Written, not yet built or run in a game client.
+
+### Added
+
+- **The Machine Shop**, a colony building for NeroColonies 0.21.0 or later (data only: NeroTech has no Java or
+  manifest dependency on NeroColonies, and the files are read only when it is installed). Three levels under
+  `data/nerotech/nerocolonies/blueprints/` (`machine_shop_1` to `_3`, Settled, Growing, Growing), built of
+  Fusion Casing, Fusion Containment Glass and Neroland Core metal, with a Storage Crate inside. Each level holds
+  Ore Processors, Fabricators and Nero Generators (one, two and three of each); level III adds a Battery Bank
+  that powers a machine no generator touches, and Radiators beside the rows. A level's machines stand on the
+  same cells in the level above, so an upgrade keeps them and what is in them.
+- **A tending file** (`data/nerotech/nerocolonies/tending/machine_shop.json`): a colony's Engineer, or its colony
+  cycle, feeds the Ore Processors raw iron, copper and gold, the Fabricators copper dust, gold dust and iron
+  ingots, and the generators coal or charcoal from colony storage (keeping a reserve back), and carries the
+  dusts, Nero Coils, Circuit Boards and Machine Frames to storage.
+- `tools/gen_colony_blueprints.py` (standard library only) writes and checks them; `--check` fails on drift.
+- `ColonyBlueprintsTest` checks the files against NeroColonies' mod-building and tending rules.
+- Wiki page `Colony-Machine-Shop.md`.
+
+### Notes
+
+- Nothing gates a NeroTech machine, recipe or item. The machines in the building work exactly as they do
+  anywhere else; a colony only moves items in and out through the faces their side config allows.
+- `/nerotech gallery` is unchanged: the Machine Shop is shown in NeroColonies' own gallery, in its mod-building
+  district.
+
 ### Changed
 
 - The GitHub wiki copy of each page now opens with a link to the same page on nerolandmc.net (wiki publish workflow only; the mod is unchanged).
