@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "nerotech:fusion_reactor",
+    "nerotech:fusion_casing",
+    "nerotech:fusion_containment_glass",
+    "nerotech:fuel_injector",
+    "nerotech:europium_flux_lattice",
+    "nerotech:blast_foundry",
+    "nerotech:foundry_brick",
+    "nerotech:foundry_heat_port",
+    "nerotech:deep_core_drill",
+    "nerotech:drill_derrick",
+    "nerotech:wireless_node"
+  ]
+}

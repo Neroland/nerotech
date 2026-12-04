@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-04
+
+### Added
+
+- Optional Create recipes and tags (data only, loaded only when Create is installed; Create ships for Forge
+  1.20.1, Fabric 1.20.1 and NeoForge 1.21.1): pressing Cindersteel Ingots into plates, and milling raw iron,
+  copper, gold, Raw Europium and Raw Vent Sulfide into NeroTech's dusts at one dust each (never more than
+  NeroTech's own machines give). The Fusion Reactor, Blast Foundry and Deep Core Drill with their structure blocks, and the
+  Wireless Power Node, are tagged `create:non_movable`. Wiki page `Create-Compatibility.md`.
+
+### Changed
+
+- Requires Neroland Core 1.26.4 (was 1.25.0).
+- Build: newer loader patches on the same Minecraft lines: NeoForge 21.1.268, 26.1.2.130, 26.2.0.95 and
+  26.3.0.119; Forge 26.3-66.1.9; Fabric API 0.92.13+1.20.1, 0.116.19+1.21.1, 0.141.7+1.21.11, 0.155.4+26.1.2,
+  0.161.1+26.2 and 0.169.0+26.3.
+
 ## [0.13.0] - 2026-12-04
 
 "Machine Shop."
