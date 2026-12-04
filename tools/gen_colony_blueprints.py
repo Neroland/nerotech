@@ -6,8 +6,8 @@ Run from the repository root:
     python3 tools/gen_colony_blueprints.py           # write the JSON, then check it
     python3 tools/gen_colony_blueprints.py --check   # check the shipped JSON only (fails on drift)
 
-NeroColonies (0.18+) builds blueprints another mod ships under ``data/<modid>/nerocolonies/blueprints/``, and
-(0.21+) keeps the machines inside them fed from a tending file under ``data/<modid>/nerocolonies/tending/``.
+NeroColonies (1.0.0+) builds blueprints another mod ships under ``data/<modid>/nerocolonies/blueprints/``, and
+keeps the machines inside them fed from a tending file under ``data/<modid>/nerocolonies/tending/``.
 NeroTech ships one chain there, the Machine Shop, levels I to III, and its tending file. They are data only:
 NeroTech never depends on NeroColonies, and nothing here gates a NeroTech machine, recipe or item.
 

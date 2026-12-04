@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **The Machine Shop**, a colony building for NeroColonies 0.21.0 or later (data only: NeroTech has no Java or
+- **The Machine Shop**, a colony building for NeroColonies 1.0.0 or later (data only: NeroTech has no Java or
   manifest dependency on NeroColonies, and the files are read only when it is installed). Three levels under
   `data/nerotech/nerocolonies/blueprints/` (`machine_shop_1` to `_3`, Settled, Growing, Growing), built of
   Fusion Casing, Fusion Containment Glass and Neroland Core metal, with a Storage Crate inside. Each level holds

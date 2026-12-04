@@ -1,6 +1,6 @@
 # Colony Machine Shop
 
-With **NeroColonies** installed (0.21.0 or later), a colony can raise a NeroTech **Machine Shop**: a
+With **NeroColonies** installed (1.0.0 or later), a colony can raise a NeroTech **Machine Shop**: a
 building that holds NeroTech's first machines and keeps them running from the colony's own storage.
 Without NeroColonies nothing changes: NeroTech does not depend on it, and the files below are simply
 not read.
