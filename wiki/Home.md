@@ -79,6 +79,8 @@ of sci-fi mods. Built on **Neroland Core**.
   Nerospace planet traits, with a config fallback.
 - [Colony Machine Shop](Colony-Machine-Shop.md) — with NeroColonies installed, a colony building
   whose Ore Processors, Fabricators and Nero Generators the colony keeps fed (data only, optional).
+- [Create Compatibility](Create-Compatibility.md) — optional pressing and milling recipes and the
+  non-movable contraption tag, loaded only with Create.
 
 ## Server admins
 
