@@ -77,6 +77,8 @@ of sci-fi mods. Built on **Neroland Core**.
   Vault, and collider transmutation.
 - [Planets](Planets.md) — how solar output, ambient heat and the Atmospheric Condenser follow
   Nerospace planet traits, with a config fallback.
+- [Colony Machine Shop](Colony-Machine-Shop.md) — with NeroColonies installed, a colony building
+  whose Ore Processors, Fabricators and Nero Generators the colony keeps fed (data only, optional).
 
 ## Server admins
 

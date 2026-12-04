@@ -1,0 +1,40 @@
+{
+  "buildings": ["nerotech:machine_shop_1", "nerotech:machine_shop_2", "nerotech:machine_shop_3"],
+  "machines": [
+    {
+      "block": "nerotech:ore_processor",
+      "inputs": [
+        {"item": "minecraft:raw_iron", "keep": 8, "reserve": 16},
+        {"item": "minecraft:raw_copper", "keep": 8, "reserve": 16},
+        {"item": "minecraft:raw_gold", "keep": 8, "reserve": 8}
+      ],
+      "outputs": [
+        {"item": "nerotech:iron_dust"},
+        {"item": "nerotech:copper_dust"},
+        {"item": "nerotech:gold_dust"}
+      ],
+      "budget": 16
+    },
+    {
+      "block": "nerotech:fabricator",
+      "inputs": [
+        {"item": "nerotech:copper_dust", "keep": 8, "reserve": 0},
+        {"item": "nerotech:gold_dust", "keep": 8, "reserve": 0},
+        {"item": "minecraft:iron_ingot", "keep": 4, "reserve": 32}
+      ],
+      "outputs": [
+        {"item": "nerotech:nero_coil"},
+        {"item": "nerotech:circuit_board"},
+        {"item": "nerotech:machine_frame"}
+      ],
+      "budget": 16
+    },
+    {
+      "block": "nerotech:nero_generator",
+      "fuel": [
+        {"tag": "minecraft:coals", "keep": 8, "reserve": 16, "face": "side"}
+      ],
+      "budget": 16
+    }
+  ]
+}
