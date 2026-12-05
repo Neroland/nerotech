@@ -21,6 +21,7 @@ import za.co.neroland.nerotech.machine.NeroTechMachineBlockEntity;
 import za.co.neroland.nerotech.machine.heat.HeatPipeBlock;
 import za.co.neroland.nerotech.machine.heat.HeatRunMath;
 import za.co.neroland.nerotech.machine.tank.ProcessTankBlockEntity;
+import za.co.neroland.nerotech.map.FieldReadings;
 import za.co.neroland.nerotech.pollution.PollutionManager;
 
 /**
@@ -28,7 +29,8 @@ import za.co.neroland.nerotech.pollution.PollutionManager;
  * (any mod's block on Core's energy lookup), a NeroTech machine's heat, a Heat Pipe's heat level, a
  * machine's fluid and gas tank or a Process Tank column, and the pollution band of the region the block
  * is in. The reading goes to that player's chat only; it names no coordinates, no owner and nothing is
- * logged. Each reading costs a little charge and has a short cooldown. Sneak-use charges it from a
+ * logged. The pollution reading also tells a map mod that this player measured that region
+ * ({@link FieldReadings#multimeterRead}); nothing is stored. Each reading costs a little charge and has a short cooldown. Sneak-use charges it from a
  * powered block.
  */
 public class MultimeterItem extends ChargedToolItem {
@@ -97,6 +99,8 @@ public class MultimeterItem extends ChargedToolItem {
         line(player, Component.translatable("message.nerotech.multimeter.pollution",
                 Component.translatable("message.nerotech.multimeter.pollution." + PollutionManager.band(
                         PollutionManager.regionPollution(level, pos)))));
+        // A map mod (NeroMaps) may now show the pollution field over the region this reading covered.
+        FieldReadings.multimeterRead(player, level, pos);
         if (lines == 0) {
             line(player, Component.translatable("message.nerotech.multimeter.nothing"));
         }

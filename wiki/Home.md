@@ -38,8 +38,8 @@ of sci-fi mods. Built on **Neroland Core**.
 - [Components](Components.md) — the component ladder, Component Forge, Laser Etcher and lenses, Crystal
   Grower.
 - [Heat as a Resource](Heat-as-a-Resource.md) — Heat Pipes, the Heat Exchanger and heat loops.
-- [Deposits and Drilling](Deposits-and-Drilling.md) — virtual deposits, the Deep Core Drill and the Survey
-  Scanner.
+- [Deposits and Drilling](Deposits-and-Drilling.md) — virtual deposits, the Deep Core Drill, the Survey
+  Scanner and the deposit richness heat map for map mods.
 - [Fusion Fuel](Fusion-Fuel.md) — Fuel Injectors and Europium Flux Lattices.
 - [Tools](Tools.md) — Power Drill, Cutting Lance, Arc Wrench, Multimeter, Survey Scanner, Thermal
   Goggles and Filter Mask.
@@ -53,7 +53,7 @@ of sci-fi mods. Built on **Neroland Core**.
 - [Consequence Systems](Consequence-Systems.md) — heat and regional pollution overview, with
   opt-in per-player attribution and POPIA/GDPR handling.
 - [Pollution & Mitigation](Pollution-and-Mitigation.md) — Scrubber, the Filter Cartridge cycle,
-  the Remediator, exposure and the Filter Mask.
+  the Remediator, exposure, the Filter Mask and the pollution layer and heat map for map mods.
 - [Analytics](Analytics.md) — the per-machine Analytics tab and the Analytics Terminal dashboard.
 - [Operating Charges](Operating-Charges.md) — optional, server-configured credit charges for running
   processing machines (needs NeroEconomy; off by default).

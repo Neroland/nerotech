@@ -43,6 +43,24 @@ The [Multimeter](Tools.md#multimeter) reads the band (none, low, high, severe) o
 NeroMaps (when installed) has a pollution layer on its world map: the regions around you, in your own
 dimension, shaded light, heavy or severe. It never shows a raw reading or who polluted.
 
+### Pollution heat map
+
+With a map mod that reads Neroland Core's map fields (NeroMaps 1.0.0 or later, on Core 1.27.0), NeroTech also
+offers the **Pollution** field (`nerotech:pollution`): a heat map, one cell per chunk, where each chunk shows the
+reading of the 64x64 region it lies in.
+
+| Property | Value |
+| --- | --- |
+| Colour ramp | Toxic (clean to poisoned) |
+| Unit | pollution (the same units machines emit and the Scrubber removes) |
+| Range | 0 to twice `pollutionEventThreshold` (where the severe band starts); higher readings show at the top. The range is read when the server starts. |
+| Shown | Measured only: a region shows on your map once you have read it with a [Multimeter](Tools.md#multimeter). One reading covers the clicked block's whole region (16 chunks). |
+
+Only polluted regions have a value. The field describes the world: everyone who may see a chunk sees the same
+value, it is the region's total and never who polluted (the opt-in per-player attribution is never used), and no
+chunk is loaded to answer it. NeroTech keeps nothing about your readings; the map mod remembers which chunks you
+measured.
+
 The Analytics tab on each machine shows a **pollution rate**. Note that displayed rates are
 **nominal** — derived from the machine's configured per-operation values and its current preset —
 rather than a live measurement of the region.

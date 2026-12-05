@@ -26,6 +26,14 @@ Nothing below is about you unless the server has switched on one of the opt-in o
 | Gallery sites | the world save | No. Where `/nerotech gallery` was built: the dimension and the origin block only, at most 16 sites, oldest dropped first. `/nerotech gallery clear` removes the site. Nothing about who built it. |
 | Tool data | on the item | No. Charge, mode, fitted lens or filter only. A machine carried by the Arc Wrench loses its owner before it goes on the item. |
 
+## Map readings
+
+A Multimeter or Survey Scanner reading tells a map mod, on the server and in memory only, which chunks you
+measured, so its pollution or deposit heat map shows there for you. NeroTech stores nothing about it; the map's
+fields themselves are world data, the same for everyone. See
+[Pollution & Mitigation](Pollution-and-Mitigation.md#pollution-heat-map) and
+[Deposits and Drilling](Deposits-and-Drilling.md#deposit-richness-on-the-map).
+
 ## Induction Charger
 
 The Induction Charger tops up energy items you hold or wear while you stand near it. It looks for players
