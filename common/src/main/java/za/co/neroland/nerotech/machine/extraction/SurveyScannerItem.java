@@ -22,6 +22,7 @@ import za.co.neroland.nerolandcore.platform.EnergyLookup;
 
 import za.co.neroland.nerotech.config.NeroTechConfig;
 import za.co.neroland.nerotech.deposit.DepositService;
+import za.co.neroland.nerotech.map.FieldReadings;
 import za.co.neroland.nerotech.pollution.PollutionManager;
 import za.co.neroland.nerotech.registry.ModSounds;
 
@@ -33,7 +34,8 @@ import za.co.neroland.nerotech.registry.ModSounds;
  *
  * <p>Runs on Core energy held on the item ({@link ScannerState}). Sneak-use it on any block that
  * exposes Core energy (a battery bank, a generator, any Nero machine) to charge it from that block.
- * Each scan costs energy and starts a short cooldown. No player data is stored.
+ * Each scan costs energy and starts a short cooldown. No player data is stored. A successful survey tells a map
+ * mod that this player measured the chunk's deposit ({@link FieldReadings#surveyed}).
  */
 public class SurveyScannerItem extends Item {
 
@@ -158,6 +160,8 @@ public class SurveyScannerItem extends Item {
             tell(player, Component.translatable("message.nerotech.survey_scanner.none"));
             return;
         }
+        // A map mod (NeroMaps) may now show the deposit richness field on the chunk this survey read.
+        FieldReadings.surveyed(player, level, at.getX() >> 4, at.getZ() >> 4);
         int band = ScannerRules.band(survey.remaining(), survey.capacity());
         ScannerRules.Recovery recovery = ScannerRules.recovery(survey.remaining(), survey.capacity());
         tell(player, Component.translatable("message.nerotech.survey_scanner.result",

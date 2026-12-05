@@ -61,6 +61,23 @@ The [Survey Scanner](Tools.md) reads the deposit under the chunk you stand in: w
 left, in 20% bands, and whether it is recovering. It reports bands, never exact counts, and never a position.
 Each survey costs `surveyScannerScanCost` NE with a `surveyScannerCooldownTicks` cooldown.
 
+## Deposit richness on the map
+
+With a map mod that reads Neroland Core's map fields (NeroMaps 1.0.0 or later, on Core 1.27.0), NeroTech offers
+the **Deposit richness** field (`nerotech:deposit_richness`): a heat map, one cell per chunk, of how rich each
+chunk's deposit is.
+
+| Property | Value |
+| --- | --- |
+| Colour ramp | Resource (poor to rich) |
+| Unit | percent: 100% yields one item per deposit unit, before `depositYieldPermille` |
+| Range | 0% to 300% (the richest shipped deposit, Nether gold); a richer data-pack deposit shows at the top |
+| Shown | Always measured only: deposits are a discovery, so a chunk shows once you have surveyed it with the Survey Scanner (the chunk you stand in) |
+
+The field shows the deposit's richness as the world seed set it, the same for everyone, not how much a drill has
+taken out (the scanner tells you that) and not which ore it is. It reads no depletion record and loads no chunk.
+The gallery's demo deposit is not shown: the map always shows the world's own deposit.
+
 ## Privacy and griefing
 
 Deposits are world data keyed by dimension and chunk: how much is left and when it was last drilled. Nothing

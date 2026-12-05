@@ -42,6 +42,8 @@ class PollutionMapLayerTest {
             ResourceKey.create(Registries.DIMENSION, Identifier.fromNamespaceAndPath("minecraft", "overworld"));
     static final ResourceKey<Level> NETHER =
             ResourceKey.create(Registries.DIMENSION, Identifier.fromNamespaceAndPath("minecraft", "the_nether"));
+    static final ResourceKey<Level> END =
+            ResourceKey.create(Registries.DIMENSION, Identifier.fromNamespaceAndPath("minecraft", "the_end"));
 
     static final UUID ALICE = UUID.fromString("00000000-0000-4000-8000-0000000000a1");
     static final UUID BOB = UUID.fromString("00000000-0000-4000-8000-0000000000b2");
@@ -91,7 +93,9 @@ class PollutionMapLayerTest {
     void conforms() {
         MapLayerConformance.create(new PollutionMapLayer(seeded()))
                 .viewers(at(ALICE, OVERWORLD, 10, 10), at(BOB, OVERWORLD, 14, 10))
-                .dimensions(OVERWORLD, NETHER)
+                // The end holds nothing; the nether's region lies inside the near bounds, which the (dimension
+                // keyed, viewer independent) pollution field would rightly answer there.
+                .dimensions(OVERWORLD, END)
                 .bounds(MapBounds.around(0, 0, 512))
                 .farBounds(MapBounds.around(20_000, 20_000, 256))
                 .expectEntitledSees(PollutionMapLayer.POLLUTION, 3)

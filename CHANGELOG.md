@@ -7,8 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-05
+
+"Instrument Maps."
+
 ### Added
 
+- **Map fields** for Neroland Core 1.27.0's map API, so a map mod (NeroMaps 1.0.0 or later) can draw them as
+  heat maps. NeroTech has no dependency on any map mod; it answers Core's API only.
+  - `nerotech:pollution` (toxic ramp, in pollution units, from 0 to twice `pollutionEventThreshold`, the severe
+    band; read once at start-up): each chunk gets its 64x64 region's aggregate reading. Only polluted regions
+    are answered. Measured only: a Multimeter reading measures the clicked block's whole region (its 16
+    chunks).
+  - `nerotech:deposit_richness` (resource ramp, in percent, 0 to 300): the richness of each chunk's virtual
+    deposit, re-derived from the world seed and the deposit table like the Survey Scanner does. Always
+    measured only, since deposits are a discovery: a Survey Scanner reading measures the chunk it read. The
+    field shows the seeded richness and never reads or writes the depletion store.
+  - Both fields describe the world: every viewer gets the same values, nothing about a player (and never the
+    opt-in pollution attribution) is read, and no chunk is loaded. NeroTech stores nothing about a reading.
+- `FieldRulesTest` and `MapFieldsTest`: Core's map conformance fixture over both fields, the values, "the same
+  for every viewer", bounds that only narrow, the cap, and a source check that the provider never reads the
+  attribution store, the depletion store, a chunk or a player.
 - Optional Create recipes and tags (data only, loaded only when Create is installed; Create ships for Forge
   1.20.1, Fabric 1.20.1 and NeoForge 1.21.1): pressing Cindersteel Ingots into plates, and milling raw iron,
   copper, gold, Raw Europium and Raw Vent Sulfide into NeroTech's dusts at one dust each (never more than
@@ -17,10 +36,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Requires Neroland Core 1.26.4 (was 1.25.0).
+- Requires Neroland Core 1.27.0 (was 1.25.0).
+- The pollution map layer is unchanged and kept for map mods that do not read fields.
+- NeroEconomy compile-time API: 0.10.0 (was 0.8.1); the charge bridge is unchanged.
 - Build: newer loader patches on the same Minecraft lines: NeoForge 21.1.268, 26.1.2.130, 26.2.0.95 and
   26.3.0.119; Forge 26.3-66.1.9; Fabric API 0.92.13+1.20.1, 0.116.19+1.21.1, 0.141.7+1.21.11, 0.155.4+26.1.2,
   0.161.1+26.2 and 0.169.0+26.3.
+
+### Notes
+
+- The public `za.co.neroland.nerotech.api` package is unchanged. The provider class `map.PollutionMapLayer` (internal)
+  gained the two fields.
+- The Multimeter and the Survey Scanner read and cost exactly what they did; a reading now also tells a listening
+  map mod which chunks this player measured. Nothing new is stored; `PRIVACY.md` and the Privacy wiki page say so.
+- No new block, item or recipe, so `/nerotech gallery` is unchanged. The gallery's demo deposit (the drilling rig's
+  chunk) is not shown on the map: the field always shows the world's own deposit.
 
 ## [0.13.0] - 2026-12-04
 

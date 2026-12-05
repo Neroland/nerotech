@@ -13,8 +13,8 @@ special. Nothing about you is stored on a tool, and readings are shown only to y
 | **Power Drill** | Mines stone and earth fast. Sneak-use in the air cycles **single**, **area** (the 3×3 plane facing you) and **vein** (connected blocks of the same kind, up to 32 by default, never more than 64; ores, gravel, clay and glowstone only). |
 | **Cutting Lance** | Use it to cut the block you look at, up to 16 blocks away. The fitted focus lens sets what a cut does. |
 | **Arc Wrench** | Use on a machine to rotate it; sneak-use to pick it up with its contents and settings, then use on a block face to put it down. |
-| **Multimeter** | Right-click any block: energy, heat, tank levels and the pollution band of the region. |
-| **Survey Scanner** | Reads the deposit under the chunk you stand in (see [Material Map](Material-Map.md)). |
+| **Multimeter** | Right-click any block: energy, heat, tank levels and the pollution band of the region. Also measures the region for the map's [pollution heat map](Pollution-and-Mitigation.md#pollution-heat-map). |
+| **Survey Scanner** | Reads the deposit under the chunk you stand in (see [Deposits and Drilling](Deposits-and-Drilling.md#survey-scanner)). Also measures that chunk for the map's [deposit richness](Deposits-and-Drilling.md#deposit-richness-on-the-map). |
 | **Thermal Goggles** | Worn on your head: machines and Heat Pipes in view show their heat as a coloured mote, blue (cold) to red (at the ceiling). |
 | **Filter Mask** | Worn on your head with a Filter Cartridge fitted: blocks the effects of severe pollution. |
 
@@ -69,6 +69,12 @@ stops the wrench lifting machines. Rotating is not affected.
 The reading goes to your chat: the block's energy (any mod's block that exposes Core energy), a
 machine's heat with the point it throttles at, a Heat Pipe's heat level, fluid and gas tanks or a
 Process Tank column, and the region's pollution band (none, low, high, severe).
+
+With a map mod that reads Neroland Core's map fields (NeroMaps 1.0.0 or later), each reading also measures the
+pollution of the clicked block's whole 64x64 region (16 chunks) for you, so the
+[pollution heat map](Pollution-and-Mitigation.md#pollution-heat-map) shows there. The Survey Scanner does the
+same for the [deposit richness](Deposits-and-Drilling.md#deposit-richness-on-the-map) of the chunk it surveys.
+Nothing about the reading is stored by NeroTech.
 
 ## Thermal Goggles
 
