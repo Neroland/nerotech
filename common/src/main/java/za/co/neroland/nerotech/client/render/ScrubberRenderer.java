@@ -139,7 +139,11 @@ public class ScrubberRenderer
         // Filter cartridge in the east bay, darkening filter-white → A_DARK as it fouls. The bay
         // opening spans y4–10, z5–14 on the east face; the quad floats just inside it.
         if (state.hasFilter) {
+            //? if >=26.4 {
+            /*float t = Math.clamp(state.fouling, 0.0F, 1.0F);
+            *///?} else {
             float t = Mth.clamp(state.fouling, 0.0F, 1.0F);
+            //?}
             int r = (int) Mth.lerp(t, (FILTER_WHITE >> 16) & 0xFF, A_DARK[0]);
             int g = (int) Mth.lerp(t, (FILTER_WHITE >> 8) & 0xFF, A_DARK[1]);
             int b = (int) Mth.lerp(t, FILTER_WHITE & 0xFF, A_DARK[2]);

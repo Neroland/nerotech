@@ -35,15 +35,40 @@ public class GasFluid extends Fluid {
 
     private final Identifier gas;
 
+    //? if >=26.4 {
+    /*public GasFluid(Identifier gas) {
+        this(gas, Fluid.Properties.of());
+    }
+
+    // 26.4 moved the fluid's traits (bucket, sounds, NeoForge's extended properties) into Fluid.Properties.
+    protected GasFluid(Identifier gas, Fluid.Properties properties) {
+        super(properties);
+        this.gas = NeroTechGases.canonical(gas);
+    }
+    *///?} else {
     public GasFluid(Identifier gas) {
         this.gas = NeroTechGases.canonical(gas);
     }
+    //?}
 
     /** The Core gas id this fluid is the transport identity of. */
     public Identifier gas() {
         return this.gas;
     }
 
+    //? if >=26.4 {
+    /*// No bucket: Fluid.Properties defaults the bucket to air, so a gas is never bottled.
+    @Override
+    protected boolean canBeReplacedWith(FluidState state, BlockGetter level, BlockPos pos, FluidState other,
+            Direction direction) {
+        return true;
+    }
+
+    @Override
+    public boolean isFalling(FluidState state) {
+        return false;
+    }
+    *///?} else {
     @Override
     public Item getBucket() {
         return Items.AIR; // a gas is never bottled into a bucket
@@ -54,6 +79,7 @@ public class GasFluid extends Fluid {
             Direction direction) {
         return true;
     }
+    //?}
 
     @Override
     protected Vec3 getFlow(BlockGetter level, BlockPos pos, FluidState state) {

@@ -1,5 +1,7 @@
 package za.co.neroland.nerotech.neoforge;
 
+// NeoForge 26.4 has no FluidType: the fluids carry their traits in Fluid.Properties (NeoForgeFluidHelper).
+//? if <26.4 {
 import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
@@ -123,3 +125,4 @@ public final class NeoForgeFluidTypes {
     }
     *///?}
 }
+//?}
