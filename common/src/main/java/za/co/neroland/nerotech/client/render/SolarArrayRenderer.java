@@ -71,9 +71,17 @@ public class SolarArrayRenderer
         // Day-of-time for sun tracking: 0 sunrise, 6000 noon, 18000 midnight (Nerospace recipe).
         long tod = dayOfTime(level);
         float sun = Mth.cos((float) ((tod - 6000L) / 24000.0 * 2.0 * Math.PI)); // +1 noon, -1 midnight
+        //? if >=26.4 {
+        /*float openness = Math.clamp((sun + 0.05F) / 0.3F, 0.0F, 1.0F); // eases to 0 at night → folds flat
+        *///?} else {
         float openness = Mth.clamp((sun + 0.05F) / 0.3F, 0.0F, 1.0F); // eases to 0 at night → folds flat
+        //?}
         float track = (float) ((tod - 6000L) / 24000.0) * 360.0F; // -90 sunrise .. 0 noon .. +90 sunset
+        //? if >=26.4 {
+        /*state.angle = openness * Math.clamp(track, -MAX_TILT, MAX_TILT);
+        *///?} else {
         state.angle = openness * Mth.clamp(track, -MAX_TILT, MAX_TILT);
+        //?}
     }
 
     @Override

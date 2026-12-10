@@ -39,8 +39,11 @@ class ComponentForgeRuleTest {
         assertEquals("nerotech:component_forging", capacitor.type());
         assertEquals(6, capacitor.requirements().size(), "the capacitor uses all six input slots");
         assertTrue(capacitor.matches(CAPACITOR_INPUTS, null, "nerotech:sulfuric_acid", 250L));
+        //? if <26.4 {
+        // 26.4 has one fluid per acid (no separate flowing fluid), so only older lines tag a flowing member.
         assertTrue(capacitor.matches(CAPACITOR_INPUTS, null, "nerotech:flowing_sulfuric_acid", 1_000L),
                 "any member of c:sulfuric_acid counts");
+        //?}
     }
 
     @Test

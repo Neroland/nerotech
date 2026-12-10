@@ -5,7 +5,7 @@ import java.util.List;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-//? if >=1.21.6 {
+//? if >=1.21.6 <26.4 {
 import net.minecraft.client.renderer.RenderPipelines;
 //?}
 import net.minecraft.network.chat.Component;
@@ -156,7 +156,16 @@ public class TechGuideScreen extends AbstractContainerScreen<TechGuideMenu> {
         }
     }
 
-    //? if >=26.1 {
+    //? if >=26.4 {
+    /*@Override
+    public void extractContents(GuiGraphicsExtractor extractor) {
+        // The hull panel (top-left 240x200 of the 256x256 sheet), then widgets, then the foreground.
+        extractor.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, TEXTURE, this.leftPos, this.topPos,
+                0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);
+        super.extractContents(extractor);
+        extractForeground(extractor);
+    }
+    *///?} else if >=26.1 {
     @Override
     public void extractContents(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float partialTick) {
         // The hull panel (top-left 240x200 of the 256x256 sheet), then widgets, then the foreground.
@@ -277,8 +286,13 @@ public class TechGuideScreen extends AbstractContainerScreen<TechGuideMenu> {
         }
     }
 
+    //? if >=26.4 {
+    /*@Override
+    protected void extractLabels(GuiGraphicsExtractor extractor) {
+    *///?} else {
     @Override
     protected void extractLabels(GuiGraphicsExtractor extractor, int mouseX, int mouseY) {
+    //?}
         extractor.text(this.font, this.title, this.titleLabelX, this.titleLabelY, TITLE, false);
         // No inventory label: the panel has no player slots.
     }

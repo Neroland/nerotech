@@ -7,7 +7,11 @@ import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.ItemLike;
+//? if >=26.4 {
+/*import net.minecraft.world.level.block.sounds.BlockSoundSets;
+*///?} else {
 import net.minecraft.world.level.block.SoundType;
+//?}
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.material.MapColor;
 
@@ -40,7 +44,11 @@ public final class FoundryContent {
     public static final RegistryEntry<BlastFoundryBlock> BLAST_FOUNDRY =
             ModBlocks.machine("blast_foundry", BlastFoundryBlock::new);
     public static final RegistryEntry<FoundryBrickBlock> FOUNDRY_BRICK = ModBlocks.machine("foundry_brick",
+            //? if >=26.4 {
+            /*p -> p.mapColor(MapColor.NETHER).sound(BlockSoundSets.NETHER_BRICKS).strength(3.0F, 6.0F)
+            *///?} else {
             p -> p.mapColor(MapColor.NETHER).sound(SoundType.NETHER_BRICKS).strength(3.0F, 6.0F)
+            //?}
                     .lightLevel(FoundryBrickBlock::lightLevel),
             FoundryBrickBlock::new);
     public static final RegistryEntry<FoundryHeatPortBlock> FOUNDRY_HEAT_PORT = ModBlocks.machine("foundry_heat_port",

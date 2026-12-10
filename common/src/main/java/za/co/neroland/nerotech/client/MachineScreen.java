@@ -139,7 +139,22 @@ public class MachineScreen<T extends MachineMenu> extends AbstractContainerScree
         return new MachineScreen<>(menu, playerInventory, title);
     }
 
-    //? if >=26.1 {
+    //? if >=26.4 {
+    /*@Override
+    public void extractContents(GuiGraphicsExtractor extractor) {
+        extractContents(extractor, extractor.mouseX(), extractor.mouseY(), extractor.partialTicks());
+    }
+
+    // 26.4 dropped the mouse and partial-tick arguments; subclasses keep extending this four-argument form.
+    public void extractContents(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float partialTick) {
+        sampleGauges();
+        extractPanel(extractor);
+        super.extractContents(extractor);
+        extractTabs(extractor, mouseX, mouseY);
+        // Deferred to the end of the frame on 26.x, so subclasses drawing after super still sit under it.
+        emitGaugeTooltip(extractor, mouseX, mouseY);
+    }
+    *///?} else if >=26.1 {
     @Override
     public void extractContents(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float partialTick) {
         sampleGauges();
@@ -452,7 +467,12 @@ public class MachineScreen<T extends MachineMenu> extends AbstractContainerScree
 
     /** Emit the gauge tooltip under the mouse, unless an item tooltip owns that spot. */
     private void emitGaugeTooltip(GuiGraphicsExtractor extractor, int mouseX, int mouseY) {
+        //? if >=26.4 {
+        /*net.minecraft.client.gui.components.inventory.SlotWidget hoveredWidget = getHoveredSlot();
+        Slot hovered = hoveredWidget == null ? null : hoveredWidget.slot();
+        *///?} else {
         Slot hovered = this.hoveredSlot;
+        //?}
         if (hovered != null && hovered.hasItem()) {
             return;
         }
@@ -540,8 +560,18 @@ public class MachineScreen<T extends MachineMenu> extends AbstractContainerScree
         g.fill(x, y, x + w, y + 2, fill);                // always-on cap so the gauge is identifiable
     }
 
+    //? if >=26.4 {
+    /*@Override
+    protected void extractLabels(GuiGraphicsExtractor extractor) {
+        extractLabels(extractor, extractor.mouseX(), extractor.mouseY());
+    }
+
+    // 26.4 dropped the mouse arguments; subclasses keep extending this three-argument form.
+    protected void extractLabels(GuiGraphicsExtractor extractor, int mouseX, int mouseY) {
+    *///?} else {
     @Override
     protected void extractLabels(GuiGraphicsExtractor extractor, int mouseX, int mouseY) {
+    //?}
         extractor.text(this.font, this.title, this.titleLabelX, this.titleLabelY, TITLE, false);
         extractor.text(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY,
                 SUBTLE, false);

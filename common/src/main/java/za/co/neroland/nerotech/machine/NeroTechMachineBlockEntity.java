@@ -613,7 +613,11 @@ public abstract class NeroTechMachineBlockEntity extends AbstractMachineBlockEnt
     }
 
     @Override
+    //? if >=26.4 {
+    /*public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
+    *///?} else {
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    //?}
         // The full custom save: active + heat for every BER, the machine items (the Auto Crafter
         // hologram reads its grid), and Core's packed side config (super.saveAdditional writes it —
         // the Item Sorter's port-cap tints read it back on the client).

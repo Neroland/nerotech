@@ -89,7 +89,11 @@ public class ReactionVatRenderer implements BlockEntityRenderer<ReactionVatBlock
         long capacity = fluids == null ? 0L : fluids.getCapacity();
         boolean working = state.lamp.readout == StatusLampRenderer.WORK;
         if (amount > 0L && capacity > 0L && fluid != null && fluid != Fluids.EMPTY) {
+            //? if >=26.4 {
+            /*state.fill = Math.clamp(0.2F + 0.8F * amount / (float) capacity, 0.0F, 1.0F);
+            *///?} else {
             state.fill = Mth.clamp(0.2F + 0.8F * amount / (float) capacity, 0.0F, 1.0F);
+            //?}
             state.rgb = ProcessTankRenderer.mediumColor(BuiltInRegistries.FLUID.getKey(fluid).getPath());
         } else if (working) {
             state.fill = 0.4F;
