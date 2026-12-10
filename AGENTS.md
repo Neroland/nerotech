@@ -21,7 +21,7 @@
   blueprints folder>`. `colony/ColonyBlueprintsTest` checks them. Edit the Python, never the JSON. No Java or
   manifest dependency on NeroColonies, and nothing there gates a NeroTech machine, recipe or item.
 - Targets **MC 1.20 through 26.4** (`mc_versions`) on **NeoForge (1.20.2+), MinecraftForge/Forge (all but
-  1.20.5 and 26.4, which have no Forge release), and Fabric** → **56 cells**, the same matrix as Neroland Core (the source is written for 26.x; older lines use `//?` blocks and the
+  1.20.5, which has no Forge release), and Fabric** → **57 cells**, the same matrix as Neroland Core (the source is written for 26.x; older lines use `//?` blocks and the
   `legacyRenames` list in `stonecutter.gradle.kts`). **Java 25** for 26.x, **Java 21** for 1.20.5-1.21.x, **Java 17** for 1.20-1.20.4. Mappings = official Mojang names (26.x ships de-obfuscated; no Parchment).
 
 ## Working rules
@@ -41,8 +41,8 @@
   `stonecutter.gradle.kts` (the REAL root build script — Stonecutter repoints `buildFileName` here; the
   root `build.gradle.kts` is a comment-only file kept for Dependabot), `gradle.properties`, `gradlew`, `gradle/`. Every build script is **Kotlin DSL**
   (`.gradle.kts`); each loader's `build.gradle.kts` is the central script for all of its nodes.
-- **Version/loader axis = Stonecutter.** Each loader×MC is a real node `:<loader>:<mc>` — 56 in all
-  (`:{fabric,neoforge,forge}:<mc>` for every `mc_versions` entry, minus NeoForge 1.20/1.20.1 and Forge 1.20.5/26.4). `common` is
+- **Version/loader axis = Stonecutter.** Each loader×MC is a real node `:<loader>:<mc>` — 57 in all
+  (`:{fabric,neoforge,forge}:<mc>` for every `mc_versions` entry, minus NeoForge 1.20/1.20.1 and Forge 1.20.5). `common` is
   NOT a node — its source is spliced via `rootProject.ext.commonJava` / `commonResources`. Dependency pins
   live in `gradle.properties` as `*_version_<mc>` keys; `mc_versions=1.20,1.20.1,1.20.2,1.20.3,1.20.4,1.20.5,1.20.6,1.21.1,1.21.3,1.21.4,1.21.5,1.21.8,1.21.10,1.21.11,26.1,26.1.1,26.1.2,26.2,26.3,26.4`.
 - **Version-specific code in `common/`.** Non-active nodes run `common/` through Stonecutter (`stonecutterProcessCommon`), so shared code uses the same `//? if >=26.3 {` blocks as the loader `src/` trees. Keep the files in the vcsVersion state, and never put a `*/` inside a disabled block. Datapack files whose format differs by version go in `common/src/main/resources-<mc>/`, which is merged over `common/src/main/resources` for every node at or above `<mc>` (`mergeCommonResources`).
@@ -55,8 +55,8 @@
 ## Build & verify
 
 - **Never run plain `./gradlew build`** — the root loader modules are vestigial and fail. Build the
-  Stonecutter cells by name. The full set is **56 cells** plus ecjCheck. The 1.21.x/26.x core of it (26.x first, then 1.21.11 down
-  to 1.21.1; add the 26.4 (Fabric, NeoForge), 1.20.x, 1.21.3, 26.1 and 26.1.1 cells the same way):
+  Stonecutter cells by name. The full set is **57 cells** plus ecjCheck. The 1.21.x/26.x core of it (26.x first, then 1.21.11 down
+  to 1.21.1; add the 26.4, 1.20.x, 1.21.3, 26.1 and 26.1.1 cells the same way):
 
   ```text
   :fabric:26.1.2:build :neoforge:26.1.2:build :forge:26.1.2:build
