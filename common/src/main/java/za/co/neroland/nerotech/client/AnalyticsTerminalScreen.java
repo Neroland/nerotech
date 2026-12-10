@@ -82,7 +82,10 @@ public class AnalyticsTerminalScreen extends AbstractContainerScreen<AnalyticsTe
         };
     }
 
-    //? if >=26.1 {
+    //? if >=26.4 {
+    /*@Override
+    public void extractContents(GuiGraphicsExtractor extractor) {
+    *///?} else if >=26.1 {
     @Override
     public void extractContents(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float partialTick) {
     //?} else {
@@ -133,7 +136,9 @@ public class AnalyticsTerminalScreen extends AbstractContainerScreen<AnalyticsTe
 
         dashboard(extractor, x, y);
 
-        //? if >=26.1 {
+        //? if >=26.4 {
+        /*super.extractContents(extractor);
+        *///?} else if >=26.1 {
         super.extractContents(extractor, mouseX, mouseY, partialTick);
         //?}
     }
@@ -251,8 +256,13 @@ public class AnalyticsTerminalScreen extends AbstractContainerScreen<AnalyticsTe
         return value >= 0 ? "+" + value : Integer.toString(value);
     }
 
+    //? if >=26.4 {
+    /*@Override
+    protected void extractLabels(GuiGraphicsExtractor extractor) {
+    *///?} else {
     @Override
     protected void extractLabels(GuiGraphicsExtractor extractor, int mouseX, int mouseY) {
+    //?}
         extractor.text(this.font, this.title, this.titleLabelX, this.titleLabelY, TITLE, false);
         extractor.text(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY,
                 SUBTLE, false);

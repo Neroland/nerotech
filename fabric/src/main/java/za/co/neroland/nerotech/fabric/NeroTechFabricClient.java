@@ -10,7 +10,9 @@ import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry;
 /*import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandlerRegistry;
 import net.fabricmc.fabric.api.client.render.fluid.v1.SimpleFluidRenderHandler;
 *///?}
+//? if <26.4 {
 import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
+//?}
 import net.minecraft.client.gui.screens.MenuScreens;
 //? if >=26.1 {
 import net.minecraft.client.renderer.block.FluidModel;
@@ -78,6 +80,46 @@ public final class NeroTechFabricClient implements ClientModInitializer {
         ClientRecipeSynchronizedEvent.EVENT.register((client, synchronizedRecipes) ->
                 JeiSyncedRecipes.accept(synchronizedRecipes.recipes()));
         //?}
+        //? if >=26.4 {
+        /*// 26.4 keeps menu screens in a client registry; one sink registers every NeroTech screen.
+        za.co.neroland.nerotech.client.ScreenSink screens = new za.co.neroland.nerotech.client.ScreenSink() {
+            @Override
+            public <M extends net.minecraft.world.inventory.AbstractContainerMenu,
+                    U extends net.minecraft.client.gui.screens.Screen
+                            & net.minecraft.client.gui.screens.inventory.MenuAccess<M>> void register(
+                    net.minecraft.world.inventory.MenuType<? extends M> type,
+                    net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor<M, U> constructor) {
+                net.minecraft.core.Registry.register(
+                        net.minecraft.client.core.registries.BuiltInClientRegistries.MENU_SCREEN,
+                        net.minecraft.resources.ResourceKey.create(
+                                net.minecraft.client.core.registries.ClientRegistries.MENU_SCREEN,
+                                net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(type)),
+                        constructor);
+            }
+        };
+        screens.register(ModMenuTypes.NERO_GENERATOR.get(), NeroGeneratorScreen::new);
+        screens.register(ModMenuTypes.SOLAR_ARRAY.get(), SolarArrayScreen::new);
+        screens.register(ModMenuTypes.ORE_PROCESSOR.get(), OreProcessorScreen::new);
+        screens.register(ModMenuTypes.FABRICATOR.get(), FabricatorScreen::new);
+        screens.register(ModMenuTypes.COLLIDER.get(), ColliderScreen::new);
+        screens.register(ModMenuTypes.ELECTROLYZER.get(), ElectrolyzerScreen::new);
+        screens.register(ModMenuTypes.GAS_TURBINE.get(), GasTurbineScreen::new);
+        screens.register(ModMenuTypes.CHEMICAL_PROCESSOR.get(), ChemicalProcessorScreen::new);
+        screens.register(ModMenuTypes.WIND_TURBINE.get(), WindTurbineScreen::new);
+        screens.register(ModMenuTypes.GEOTHERMAL_GENERATOR.get(), GeothermalGeneratorScreen::new);
+        screens.register(ModMenuTypes.BIO_GENERATOR.get(), BioGeneratorScreen::new);
+        screens.register(ModMenuTypes.BATTERY_BANK.get(), BatteryBankScreen::new);
+        screens.register(ModMenuTypes.GRID_CONTROLLER.get(), GridControllerScreen::new);
+        screens.register(ModMenuTypes.WIRELESS_NODE.get(), WirelessNodeScreen::new);
+        screens.register(ModMenuTypes.AUTO_CRAFTER.get(), AutoCrafterScreen::new);
+        screens.register(ModMenuTypes.ITEM_SORTER.get(), ItemSorterScreen::new);
+        screens.register(ModMenuTypes.ROBOTIC_ARM.get(), RoboticArmScreen::new);
+        screens.register(ModMenuTypes.SCRUBBER.get(), ScrubberScreen::new);
+        screens.register(ModMenuTypes.REMEDIATOR.get(), RemediatorScreen::new);
+        screens.register(ModMenuTypes.ANALYTICS_TERMINAL.get(), AnalyticsTerminalScreen::new);
+        screens.register(ModMenuTypes.TECH_GUIDE.get(), TechGuideScreen::new);
+        za.co.neroland.nerotech.registry.FamilyRegistry.screens(screens);
+        *///?} else {
         MenuScreens.register(ModMenuTypes.NERO_GENERATOR.get(), NeroGeneratorScreen::new);
         MenuScreens.register(ModMenuTypes.SOLAR_ARRAY.get(), SolarArrayScreen::new);
         MenuScreens.register(ModMenuTypes.ORE_PROCESSOR.get(), OreProcessorScreen::new);
@@ -110,10 +152,22 @@ public final class NeroTechFabricClient implements ClientModInitializer {
                 MenuScreens.register(type, constructor);
             }
         });
+        //?}
 
         // Machine BERs through the shared cross-loader seam (Nerospace pattern).
         ClientBlockEntityRenderers.registerAll(new ClientBlockEntityRenderers.Sink() {
-            //? if >=1.21.9 {
+            //? if >=26.4 {
+            /*@Override
+            public <T extends BlockEntity, S extends BlockEntityRenderState> void register(
+                    BlockEntityType<? extends T> type, BlockEntityRendererProvider<T, S> provider) {
+                net.minecraft.core.Registry.register(
+                        net.minecraft.client.core.registries.BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
+                        net.minecraft.resources.ResourceKey.create(
+                                net.minecraft.client.core.registries.ClientRegistries.BLOCK_ENTITY_RENDERER,
+                                net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type)),
+                        provider);
+            }
+            *///?} else if >=1.21.9 {
             @Override
             public <T extends BlockEntity, S extends BlockEntityRenderState> void register(
                     BlockEntityType<? extends T> type, BlockEntityRendererProvider<T, S> provider) {
@@ -159,8 +213,14 @@ public final class NeroTechFabricClient implements ClientModInitializer {
             //? if >=26.1 {
             Material still = new Material(Identifier.fromNamespaceAndPath(NeroTechCommon.MOD_ID, liquid.stillTexture()));
             Material flow = new Material(Identifier.fromNamespaceAndPath(NeroTechCommon.MOD_ID, liquid.flowTexture()));
+            //? if >=26.4 {
+            /*// 26.4: one fluid per liquid (the flowing form is a state of it).
+            FluidRenderingRegistry.register(liquid.source(), new FluidModel.Unbaked(still, flow, still,
+                    net.minecraft.client.color.block.BlockTintSources.constant(0xFFFFFFFF)));
+            *///?} else {
             FluidRenderingRegistry.register(liquid.source(), liquid.flowing(), new FluidModel.Unbaked(still, flow, still,
                     net.minecraft.client.color.block.BlockTintSources.constant(0xFFFFFFFF)));
+            //?}
             //?} else {
             /*FluidRenderHandlerRegistry.INSTANCE.register(liquid.source(), liquid.flowing(), gasRenderHandler(liquid.id()));
             *///?}

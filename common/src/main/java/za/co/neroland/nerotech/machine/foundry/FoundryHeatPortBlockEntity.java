@@ -123,7 +123,11 @@ public class FoundryHeatPortBlockEntity extends BlockEntity {
     }
 
     @Override
+    //? if >=26.4 {
+    /*public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
+    *///?} else {
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    //?}
         return saveCustomOnly(registries);
     }
 }

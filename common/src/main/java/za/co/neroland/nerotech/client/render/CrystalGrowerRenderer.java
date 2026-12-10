@@ -147,7 +147,11 @@ public class CrystalGrowerRenderer
 
         boolean growing = state.growth > 0.0F || state.passive;
         if (growing && state.lamp.readout != StatusLampRenderer.REST) {
+            //? if >=26.4 {
+            /*int step = Math.clamp(1 + (int) (state.growth * STEPS), 1, STEPS);
+            *///?} else {
             int step = Mth.clamp(1 + (int) (state.growth * STEPS), 1, STEPS);
+            //?}
             float size = step / (float) STEPS;
             float height = FULL_HEIGHT * size;
             float half = FULL_HALF_WIDTH * (0.3F + 0.7F * size);

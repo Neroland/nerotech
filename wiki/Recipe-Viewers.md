@@ -43,8 +43,8 @@ recipes to the client itself. Where each build gets them:
 | Fabric, 1.21.9 and later (the 1.21.10, 1.21.11 and 26.x builds) | Complete |
 | **Fabric 1.21.4, 1.21.5 and 1.21.8** | **Can be empty.** Fabric has no way to send these recipes to the client on those versions. The machines work; only the viewer pages are missing. |
 
-The Minecraft 1.21.3, 26.1 and 26.1.1 builds have no recipe-viewer pages: neither JEI nor EMI is built
-against those lines. The machines work there as everywhere else.
+The Minecraft 1.21.3, 26.1, 26.1.1 and 26.4 builds have no recipe-viewer pages: neither JEI nor EMI is built
+against those lines (neither has a 26.4 release yet). The machines work there as everywhere else.
 
 A server running an older NeroTech that does not send the recipes leaves the pages empty.
 
@@ -53,7 +53,7 @@ A server running an older NeroTech that does not send the recipes leaves the pag
 Official EMI has no Minecraft 26.x release yet. NeroTech's EMI support is built against the community
 **EMI Unofficial Port (Unstable)** on CurseForge, which keeps EMI's normal plugin API:
 
-- **NeoForge and Fabric:** supported on 26.1.2, 26.2 and 26.3.
+- **NeoForge and Fabric:** supported on 26.1.2, 26.2 and 26.3 (not yet on 26.4).
 - **Forge:** the port has no Forge build, so there is no EMI on Forge.
 
 With both JEI and EMI installed, EMI takes over the recipe screens and shows NeroTech's pages once, from

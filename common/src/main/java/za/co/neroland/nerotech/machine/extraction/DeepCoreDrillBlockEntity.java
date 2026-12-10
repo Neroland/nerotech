@@ -462,7 +462,11 @@ public class DeepCoreDrillBlockEntity extends NeroTechMachineBlockEntity {
     }
 
     @Override
+    //? if >=26.4 {
+    /*public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
+    *///?} else {
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    //?}
         CompoundTag tag = super.getUpdateTag(registries);
         // Update tag only (never written to disk): the BER's string and head colour.
         tag.putBoolean("Drilling", this.drilling);

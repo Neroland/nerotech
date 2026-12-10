@@ -5,7 +5,9 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+//? if <26.4 {
 import net.minecraftforge.client.event.EntityRenderersEvent;
+//?}
 //? if >=1.21.6 {
 import net.minecraftforge.eventbus.api.bus.BusGroup;
 //?} else {
@@ -43,7 +45,20 @@ public final class ForgeClientSetup {
     private ForgeClientSetup() {
     }
 
-    //? if >=1.21.9 {
+    //? if >=26.4 {
+    /*public static void init(BusGroup modBusGroup) {
+        FMLClientSetupEvent.getBus(modBusGroup).addListener(ForgeClientSetup::onClientSetup);
+        // Particle providers are read once, when vanilla builds its particle resources, so they go in as soon as
+        // NeroTech's particle types exist (after its own DeferredRegister, hence LOWEST) instead of at client setup.
+        net.minecraftforge.registries.RegisterEvent.getBus(modBusGroup).addListener(
+                net.minecraftforge.eventbus.api.listener.Priority.LOWEST, event -> {
+                    if (event.getRegistryKey().equals(net.minecraft.core.registries.Registries.PARTICLE_TYPE)) {
+                        registerParticles();
+                    }
+                });
+        net.minecraftforge.client.event.ModelEvent.BakeFluidModels.BUS.addListener(ForgeClientSetup::onBakeFluidModels);
+    }
+    *///?} else if >=1.21.9 {
     public static void init(BusGroup modBusGroup) {
         FMLClientSetupEvent.getBus(modBusGroup).addListener(ForgeClientSetup::onClientSetup);
         EntityRenderersEvent.RegisterRenderers.BUS.addListener(ForgeClientSetup::onRegisterEntityRenderers);
@@ -68,6 +83,76 @@ public final class ForgeClientSetup {
     }
     *///?}
 
+    //? if >=26.4 {
+    /*// 26.4 keeps screens, renderers and particle providers in client registries. Forge 26.4 freezes them before
+    // mods load and fires no register event for them, so each registry is opened just long enough to add this
+    // mod's entries.
+    @SuppressWarnings("unchecked")
+    private static <T> void registerClient(net.minecraft.core.Registry<T> registry,
+            net.minecraft.resources.Identifier id, T value) {
+        net.minecraft.core.MappedRegistry<T> mapped = (net.minecraft.core.MappedRegistry<T>) registry;
+        synchronized (mapped) {
+            mapped.unfreeze();
+            try {
+                net.minecraft.core.Registry.register(mapped, id, value);
+            } finally {
+                mapped.freeze();
+            }
+        }
+    }
+
+    private static <M extends net.minecraft.world.inventory.AbstractContainerMenu,
+            U extends net.minecraft.client.gui.screens.Screen & net.minecraft.client.gui.screens.inventory.MenuAccess<M>>
+            void screen(net.minecraft.world.inventory.MenuType<? extends M> type, MenuScreens.ScreenConstructor<M, U> ctor) {
+        registerClient(net.minecraft.client.core.registries.BuiltInClientRegistries.MENU_SCREEN,
+                net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(type), ctor);
+    }
+
+    /** Machine BERs through the shared cross-loader seam, straight into the client registry. */
+    private static void registerRenderers() {
+        ClientBlockEntityRenderers.registerAll(new ClientBlockEntityRenderers.Sink() {
+            @Override
+            public <T extends BlockEntity, S extends BlockEntityRenderState> void register(
+                    BlockEntityType<? extends T> type, BlockEntityRendererProvider<T, S> provider) {
+                registerClient(net.minecraft.client.core.registries.BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
+                        net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type), provider);
+            }
+        });
+    }
+
+    // Machine particle providers (sprite sets from particles/<id>.json). A sprite-set provider also needs vanilla's
+    // sprite-set entry, which only ParticleResources' private register(registry, type, registration) creates.
+    @SuppressWarnings("unchecked")
+    private static void registerParticles() {
+        net.minecraft.core.MappedRegistry<net.minecraft.client.particle.ParticleProvider<?>> mapped =
+                (net.minecraft.core.MappedRegistry<net.minecraft.client.particle.ParticleProvider<?>>)
+                        net.minecraft.client.core.registries.BuiltInClientRegistries.PARTICLE_PROVIDER;
+        try {
+            java.lang.reflect.Method register = net.minecraft.client.particle.ParticleResources.class.getDeclaredMethod(
+                    "register", net.minecraft.core.WritableRegistry.class, net.minecraft.core.particles.ParticleType.class,
+                    net.minecraft.client.particle.ParticleResources.SpriteParticleRegistration.class);
+            register.setAccessible(true);
+            synchronized (mapped) {
+                mapped.unfreeze();
+                try {
+                    za.co.neroland.nerotech.client.particle.NeroTechParticles.registerAll((type, factory) -> {
+                        net.minecraft.client.particle.ParticleResources.SpriteParticleRegistration<
+                                net.minecraft.core.particles.SimpleParticleType> registration = factory::apply;
+                        try {
+                            register.invoke(null, mapped, type, registration);
+                        } catch (ReflectiveOperationException e) {
+                            throw new IllegalStateException("Could not register a NeroTech particle provider", e);
+                        }
+                    });
+                } finally {
+                    mapped.freeze();
+                }
+            }
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException("Could not register NeroTech's particle providers", e);
+        }
+    }
+    *///?} else {
     /** Machine particle providers (sprite sets from {@code particles/<id>.json}). */
     private static void onRegisterParticles(net.minecraftforge.client.event.RegisterParticleProvidersEvent event) {
         za.co.neroland.nerotech.client.particle.NeroTechParticles.registerAll(
@@ -92,6 +177,7 @@ public final class ForgeClientSetup {
             *///?}
         });
     }
+    //?}
 
     /**
      * From 26.1 Forge takes a fluid's sprites from a baked fluid model, not its type's client extension:
@@ -127,9 +213,35 @@ public final class ForgeClientSetup {
 
     private static void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(ForgeClientSetup::registerScreens);
+        //? if >=26.4 {
+        /*event.enqueueWork(ForgeClientSetup::registerRenderers);
+        *///?}
     }
 
     private static void registerScreens() {
+        //? if >=26.4 {
+        /*screen(ModMenuTypes.NERO_GENERATOR.get(), NeroGeneratorScreen::new);
+        screen(ModMenuTypes.SOLAR_ARRAY.get(), SolarArrayScreen::new);
+        screen(ModMenuTypes.ORE_PROCESSOR.get(), OreProcessorScreen::new);
+        screen(ModMenuTypes.FABRICATOR.get(), FabricatorScreen::new);
+        screen(ModMenuTypes.COLLIDER.get(), ColliderScreen::new);
+        screen(ModMenuTypes.ELECTROLYZER.get(), ElectrolyzerScreen::new);
+        screen(ModMenuTypes.GAS_TURBINE.get(), GasTurbineScreen::new);
+        screen(ModMenuTypes.CHEMICAL_PROCESSOR.get(), ChemicalProcessorScreen::new);
+        screen(ModMenuTypes.WIND_TURBINE.get(), WindTurbineScreen::new);
+        screen(ModMenuTypes.GEOTHERMAL_GENERATOR.get(), GeothermalGeneratorScreen::new);
+        screen(ModMenuTypes.BIO_GENERATOR.get(), BioGeneratorScreen::new);
+        screen(ModMenuTypes.BATTERY_BANK.get(), BatteryBankScreen::new);
+        screen(ModMenuTypes.GRID_CONTROLLER.get(), GridControllerScreen::new);
+        screen(ModMenuTypes.WIRELESS_NODE.get(), WirelessNodeScreen::new);
+        screen(ModMenuTypes.AUTO_CRAFTER.get(), AutoCrafterScreen::new);
+        screen(ModMenuTypes.ITEM_SORTER.get(), ItemSorterScreen::new);
+        screen(ModMenuTypes.ROBOTIC_ARM.get(), RoboticArmScreen::new);
+        screen(ModMenuTypes.SCRUBBER.get(), ScrubberScreen::new);
+        screen(ModMenuTypes.REMEDIATOR.get(), RemediatorScreen::new);
+        screen(ModMenuTypes.ANALYTICS_TERMINAL.get(), AnalyticsTerminalScreen::new);
+        screen(ModMenuTypes.TECH_GUIDE.get(), TechGuideScreen::new);
+        *///?} else {
         MenuScreens.register(ModMenuTypes.NERO_GENERATOR.get(), NeroGeneratorScreen::new);
         MenuScreens.register(ModMenuTypes.SOLAR_ARRAY.get(), SolarArrayScreen::new);
         MenuScreens.register(ModMenuTypes.ORE_PROCESSOR.get(), OreProcessorScreen::new);
@@ -151,6 +263,7 @@ public final class ForgeClientSetup {
         MenuScreens.register(ModMenuTypes.REMEDIATOR.get(), RemediatorScreen::new);
         MenuScreens.register(ModMenuTypes.ANALYTICS_TERMINAL.get(), AnalyticsTerminalScreen::new);
         MenuScreens.register(ModMenuTypes.TECH_GUIDE.get(), TechGuideScreen::new);
+        //?}
         // 0.8.0 machine families: each family's Content.screens(...) registers its own screens.
         za.co.neroland.nerotech.registry.FamilyRegistry.screens(new za.co.neroland.nerotech.client.ScreenSink() {
             @Override
@@ -159,7 +272,11 @@ public final class ForgeClientSetup {
                             & net.minecraft.client.gui.screens.inventory.MenuAccess<M>> void register(
                     net.minecraft.world.inventory.MenuType<? extends M> type,
                     net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor<M, U> constructor) {
+                //? if >=26.4 {
+                /*screen(type, constructor);
+                *///?} else {
                 MenuScreens.register(type, constructor);
+                //?}
             }
         });
     }

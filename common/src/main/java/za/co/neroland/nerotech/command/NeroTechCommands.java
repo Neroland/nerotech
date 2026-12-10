@@ -163,7 +163,12 @@ public final class NeroTechCommands {
     /** Op level 2 (game masters), on every Minecraft line. */
     static boolean isOperator(CommandSourceStack source) {
         //? if >=1.21.11 {
+        //? if >=26.4 {
+        /*return Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(
+                net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)).test(source);
+        *///?} else {
         return Commands.hasPermission(Commands.LEVEL_GAMEMASTERS).test(source);
+        //?}
         //?} else {
         /*return source.hasPermission(Commands.LEVEL_GAMEMASTERS);
         *///?}

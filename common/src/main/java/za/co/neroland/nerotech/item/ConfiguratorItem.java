@@ -345,7 +345,13 @@ public class ConfiguratorItem extends Item implements ConfiguratorTool {
     private static boolean isGamemaster(Player player) {
         return player instanceof ServerPlayer serverPlayer
                 //? if >=1.21.6 {
+                //? if >=26.4 {
+                /*&& Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(
+                        net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))
+                        .test(serverPlayer.createCommandSourceStack());
+                *///?} else {
                 && Commands.hasPermission(Commands.LEVEL_GAMEMASTERS).test(serverPlayer.createCommandSourceStack());
+                //?}
                 //?} else {
                 /*&& serverPlayer.createCommandSourceStack().hasPermission(Commands.LEVEL_GAMEMASTERS);
                 *///?}

@@ -20,6 +20,21 @@ public final class ForgeFluidHelper implements IFluidHelper {
         return new ForgeGasFluid(gas);
     }
 
+    //? if >=26.4 {
+    /*// 26.4: a liquid is one fluid whose flowing form is a state, so ForgeFlowingFluid is built once per liquid from
+    // the shared vanilla properties (bucket, explosion resistance) plus Forge's (FluidType, block, flow rates).
+    @Override
+    public Fluid createLiquid(NeroTechLiquid liquid, boolean source) {
+        return new net.minecraftforge.fluids.ForgeFlowingFluid(
+                za.co.neroland.nerotech.fluid.NeroTechLiquidFluid.properties(liquid),
+                new net.minecraftforge.fluids.ForgeFlowingFluid.Properties(() -> ForgeFluidTypes.forLiquid(liquid))
+                        .block(liquid::block)
+                        .slopeFindDistance(liquid.slopeFindDistance())
+                        .levelDecreasePerBlock(liquid.levelDecreasePerBlock())
+                        .tickRate(liquid.tickDelay())
+                        .explosionResistance(100.0F));
+    }
+    *///?} else {
     /** One property set per liquid, built on first use and shared only by that liquid's two forms. */
     private static final java.util.Map<NeroTechLiquid, net.minecraftforge.fluids.ForgeFlowingFluid.Properties> LIQUID_PROPERTIES =
             new java.util.EnumMap<>(NeroTechLiquid.class);
@@ -41,6 +56,7 @@ public final class ForgeFluidHelper implements IFluidHelper {
                 ? new net.minecraftforge.fluids.ForgeFlowingFluid.Source(properties(liquid))
                 : new net.minecraftforge.fluids.ForgeFlowingFluid.Flowing(properties(liquid));
     }
+    //?}
 
     private static final class ForgeGasFluid extends GasFluid {
 

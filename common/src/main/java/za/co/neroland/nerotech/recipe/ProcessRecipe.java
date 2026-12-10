@@ -270,11 +270,19 @@ public class ProcessRecipe implements Recipe<ProcessRecipeInput> {
         if (fluid == null || fluid == Fluids.EMPTY) {
             return false;
         }
+        //? if >=26.4 {
+        /*Fluid source = fluid; // 26.4: one fluid per liquid, flowing is a state
+        *///?} else {
         Fluid source = fluid instanceof FlowingFluid flowing ? flowing.getSource() : fluid;
+        //?}
         String id = BuiltInRegistries.FLUID.getKey(source).toString();
         return required.satisfiedBy(id, amount, 1L, tag -> {
             Identifier tagId = Identifier.tryParse(tag);
+            //? if >=26.4 {
+            /*return tagId != null && source.builtInRegistryHolder().is(TagKey.create(Registries.FLUID, tagId));
+            *///?} else {
             return tagId != null && source.is(TagKey.create(Registries.FLUID, tagId));
+            //?}
         });
     }
 
