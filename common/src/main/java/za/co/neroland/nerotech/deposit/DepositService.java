@@ -11,7 +11,7 @@ import za.co.neroland.nerotech.config.NeroTechConfig;
 import za.co.neroland.nerotech.pollution.PollutionManager;
 
 /**
- * The deposit API the Deep Core Drill and the Survey Scanner use. A lookup costs one seed derivation and
+ * The deposit API the Deep Core Drill and the Deposit Scanner use. A lookup costs one seed derivation and
  * one map read, and callers make it per drill operation, never per tick. World data only.
  */
 public final class DepositService {

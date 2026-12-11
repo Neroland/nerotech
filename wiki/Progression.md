@@ -49,8 +49,9 @@ machine touching it.
 
 Heat, pollution, automation and analytics all use Tier-1 parts only: Radiator, Coolant Pump,
 Scrubber (its Dirty Filters recycle into Iron Dust), Battery Bank, Grid Controller, Wireless Node,
-Auto Crafter, Item Sorter, Conveyor Belt, Robotic Arm, Analytics Terminal, Configurator and the
-upgrade modules.
+Auto Crafter, Item Sorter, Conveyor Belt, Robotic Arm, Analytics Terminal and the Heat Sink and
+Scrubber Modules. The Configurator and the Speed, Efficiency, Capacity and Range Modules are Neroland
+Core's and craft from Core's Nero Alloy.
 
 ## 5. Starsteel and Void Crystal — the Particle Accelerator
 

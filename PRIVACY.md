@@ -134,7 +134,7 @@ Core's privacy notice and erased through the same shared data-erasure hook.
 
 NeroTech offers two map fields through Neroland Core's map API: regional pollution and deposit richness, per
 chunk. They are world data: every viewer gets the same values, and the per-player pollution attribution is never
-read for them. When you take a reading with the Multimeter or the Survey Scanner, NeroTech tells Core, in memory
+read for them. When you take a reading with the Multimeter or the Deposit Scanner, NeroTech tells Core, in memory
 and on the server only, that **you** measured that field around those chunks, so a map mod can show the field
 there on your map. NeroTech and Core store nothing about it and log nothing; a map mod that remembers which chunks
 you measured (NeroMaps keeps them in its own player record) covers that in its own privacy notice, export and

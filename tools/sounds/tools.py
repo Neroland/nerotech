@@ -1,4 +1,4 @@
-"""A8 Tools sounds: Power Drill, Cutting Lance and Arc Wrench (the Survey Scanner's ping is A5's).
+"""A8 Tools sounds: Power Drill, Cutting Lance and Arc Wrench (the Deposit Scanner's ping is A5's).
 
 ``recipe(k, rng)``: ``k`` is the synthesis kit (gen_sounds), ``rng`` is seeded from the event id.
 All three are one-shots synthesised here from oscillators and noise; nothing is sampled.

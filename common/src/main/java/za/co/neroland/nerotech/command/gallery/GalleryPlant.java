@@ -354,7 +354,9 @@ public final class GalleryPlant {
             }
             case "rack.spares" -> chest(be, ModItems.FILTER_CARTRIDGE.get(), ModItems.QUARTZ_FOCUS_LENS.get(),
                     ModItems.GLACITE_FOCUS_LENS.get(), ModItems.EMBER_FOCUS_LENS.get(), ModItems.VOID_FOCUS_LENS.get(),
-                    ModItems.HEAT_SINK_MODULE.get(), ModItems.SCRUBBER_MODULE.get());
+                    ModItems.HEAT_SINK_MODULE.get(), ModItems.SCRUBBER_MODULE.get(),
+                    za.co.neroland.nerolandcore.registry.ModItems.SPEED_MODULE.get(),
+                    za.co.neroland.nerolandcore.registry.ModItems.EFFICIENCY_MODULE.get());
             case "charger", "coolant" -> charge(be);
             case "fusion.injector" -> {
                 gas(be, NeroTechGases.DEUTERIUM);
@@ -366,7 +368,7 @@ public final class GalleryPlant {
         }
     }
 
-    /** The seven tools charged full (plus the Configurator), the Filter Mask fitted with a cartridge. */
+    /** The seven tools charged full (plus Core's Configurator), the Filter Mask fitted with a cartridge. */
     private static List<ItemStack> tools() {
         List<ItemStack> out = new ArrayList<>();
         for (Item item : List.of(ToolsContent.POWER_DRILL.get(), ToolsContent.CUTTING_LANCE.get(),
@@ -384,7 +386,7 @@ public final class GalleryPlant {
         scanner.set(ExtractionContent.SCANNER_STATE.get(),
                 new ScannerState(ExtractionSettings.surveyScannerCapacity(), 0L));
         out.add(scanner);
-        out.add(new ItemStack(ModItems.CONFIGURATOR.get()));
+        out.add(new ItemStack(za.co.neroland.nerolandcore.registry.ModItems.CONFIGURATOR.get()));
         return out;
     }
 
@@ -500,7 +502,7 @@ public final class GalleryPlant {
 
     // --- catalogue ------------------------------------------------------------------------------------------
 
-    /** Every NeroTech item, read from the registry, packed into display chests. */
+    /** Every NeroTech item, read from the registry, plus Core's shared machine tools, packed into display chests. */
     private static List<GalleryCatalogue.Chest> catalogue() {
         List<GalleryCatalogue.Entry> entries = new ArrayList<>();
         for (Item item : BuiltInRegistries.ITEM) {
@@ -509,12 +511,18 @@ public final class GalleryPlant {
                 entries.add(new GalleryCatalogue.Entry(id.getPath(), item instanceof BlockItem));
             }
         }
+        for (String shared : GalleryCatalogue.CORE_SHARED) {
+            entries.add(new GalleryCatalogue.Entry(shared, false));
+        }
         return GalleryCatalogue.plan(entries);
     }
 
     private static void stock(Container chest, GalleryCatalogue.Chest plan) {
         for (int i = 0; i < plan.items().size() && i < chest.getContainerSize(); i++) {
-            Identifier id = Identifier.fromNamespaceAndPath(NeroTechCommon.MOD_ID, plan.items().get(i));
+            String path = plan.items().get(i);
+            int colon = path.indexOf(':');
+            Identifier id = colon < 0 ? Identifier.fromNamespaceAndPath(NeroTechCommon.MOD_ID, path)
+                    : Identifier.fromNamespaceAndPath(path.substring(0, colon), path.substring(colon + 1));
             Item item = BuiltInRegistries.ITEM.getValue(id);
             if (item != null && item != Items.AIR) {
                 chest.setItem(i, full(item));

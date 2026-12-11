@@ -7,8 +7,8 @@ import java.util.UUID;
 
 /**
  * The Wireless Power Node pairing authorisation rule, kept Minecraft-free so it is unit-testable
- * without a loader. {@link ConfiguratorItem} gathers one {@link Endpoint} per node an action would
- * touch — the clicked node, the pending (first) node when pairing, and the clicked node's
+ * without a loader. {@code WirelessNodeBlockEntity#configure} (Core's Configurator on a node) gathers
+ * one {@link Endpoint} per node an action would touch — the clicked node, the pending (first) node when pairing, and the clicked node's
  * <i>current</i> partner (or the pending node's old partner) whenever the action would break that
  * link — and asks {@link #allowed} for the verdict.
  *

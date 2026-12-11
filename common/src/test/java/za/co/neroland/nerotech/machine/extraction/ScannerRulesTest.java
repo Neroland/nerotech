@@ -4,7 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.Test;
 
-/** Survey Scanner rules: energy cost, cooldown, charging and the reported bands. Pure JVM. */
+/** Deposit Scanner rules: energy cost, cooldown, charging and the reported bands. Pure JVM. */
 class ScannerRulesTest {
 
     @Test

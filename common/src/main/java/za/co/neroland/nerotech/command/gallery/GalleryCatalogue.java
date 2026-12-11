@@ -22,9 +22,18 @@ public final class GalleryCatalogue {
     public static final List<String> FAMILIES = List.of("blocks", "materials", "components", "lenses",
             "drill_heads", "dies", "modules", "tools", "fuel", "buckets");
 
-    /** The tools (and the Configurator) on the rack and in the tools chest. */
+    /** The tools (and Core's Configurator) on the rack and in the tools chest. */
     public static final Set<String> TOOLS = Set.of("power_drill", "cutting_lance", "arc_wrench", "multimeter",
-            "survey_scanner", "thermal_goggles", "filter_mask", "configurator");
+            "survey_scanner", "thermal_goggles", "filter_mask", "nerolandcore:configurator");
+
+    /**
+     * Neroland Core's shared machine tools every NeroTech machine uses (the Configurator and the four Core
+     * upgrade modules), shown in the catalogue beside NeroTech's own items. Full ids; NeroTech's own items
+     * are plain paths.
+     */
+    public static final List<String> CORE_SHARED = List.of("nerolandcore:configurator",
+            "nerolandcore:speed_module", "nerolandcore:efficiency_module", "nerolandcore:capacity_module",
+            "nerolandcore:range_module");
 
     /**
      * NeroTech blocks never placed as blocks: the three fluid source blocks (they would flow across the

@@ -2997,11 +2997,8 @@ def main():
     gen_antimatter_cell()
     gen_filter_cartridge()
     gen_dirty_filter()
-    gen_module("speed_module", _glyph_speed)
-    gen_module("efficiency_module", _glyph_bolt)
-    gen_module("capacity_module", _glyph_bars)
-    gen_module("range_module", _glyph_rings)
-    gen_configurator()
+    # The Configurator and the Speed/Efficiency/Capacity/Range Modules are Neroland Core's since 0.16.0;
+    # their painters (gen_configurator, gen_module + the glyphs) are kept for reference but not run.
     gen_tech_guide_datapad()
     # GUI sheets (the Tech Guide is the one textured screen — Star Guide recipe)
     gen_gui_tech_guide()

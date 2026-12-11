@@ -63,7 +63,7 @@ public abstract class ChargedToolItem extends Item {
 
     @Override
     public int getBarColor(ItemStack stack) {
-        return 0xE0B33A; // energy amber, like the Survey Scanner (art direction §9)
+        return 0xE0B33A; // energy amber, like the Deposit Scanner (art direction §9)
     }
 
     // --- energy ----------------------------------------------------------------------------------------
@@ -84,7 +84,7 @@ public abstract class ChargedToolItem extends Item {
         return za.co.neroland.nerotech.machine.utility.ChargeMath.acceptedFe(accepted, ratio, maxFe);
     }
 
-    /** Charge from a block exposing Core energy (sneak-use, like the Survey Scanner). */
+    /** Charge from a block exposing Core energy (sneak-use, like the Deposit Scanner). */
     protected void chargeFrom(ServerPlayer player, ItemStack stack, NeroEnergyStorage source) {
         ToolCharge charge = charge(stack);
         int want = ToolRules.chargeAmount(charge.energy(), capacity(), source.extract(capacity(), true));

@@ -28,7 +28,7 @@ import za.co.neroland.nerotech.registry.RegistrationProvider.RegistryEntry;
  * The 0.8.0 tool set, in the same seam as the machine families' {@code <Family>Content} classes: its data
  * components register into {@link ModDataComponents#COMPONENTS} and its items into {@link ModItems#ITEMS}
  * when this class loads ({@code ModRegistries.init()} calls {@link #init()} after the families), and its
- * creative entries follow the families in {@code ModItems.creativeContents()}. The Survey Scanner stays in
+ * creative entries follow the families in {@code ModItems.creativeContents()}. The Deposit Scanner stays in
  * the extraction family; it is charged by the same Induction Charger adapter registered here.
  *
  * <p>Every component is item data only: charge, cooldown time, mode, a fitted lens id, cartridge uses
@@ -120,7 +120,7 @@ public final class ToolsContent {
 
     /**
      * Force class-load so the registrations run, and register the Induction Charger adapter for every
-     * NeroTech tool and the Survey Scanner (once).
+     * NeroTech tool and the Deposit Scanner (once).
      */
     public static void init() {
         if (initialised) {
@@ -130,7 +130,7 @@ public final class ToolsContent {
         WirelessCharging.registerItemCharger(ToolsContent::charge);
     }
 
-    /** The item adapter: fills a NeroTech tool or Survey Scanner; 0 for anything else. */
+    /** The item adapter: fills a NeroTech tool or Deposit Scanner; 0 for anything else. */
     static long charge(ItemStack stack, long maxFe, boolean simulate) {
         if (stack.getItem() instanceof ChargedToolItem tool) {
             return tool.acceptCharge(stack, maxFe, simulate);

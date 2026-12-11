@@ -55,9 +55,9 @@ tag is empty on your server is skipped, and a table only lists ores the dimensio
 
 The Nerospace worlds exist only with Nerospace installed. Diamond and emerald deposits are rare and small.
 
-## Survey Scanner
+## Deposit Scanner
 
-The [Survey Scanner](Tools.md) reads the deposit under the chunk you stand in: what it holds and how much is
+The [Deposit Scanner](Tools.md) reads the deposit under the chunk you stand in: what it holds and how much is
 left, in 20% bands, and whether it is recovering. It reports bands, never exact counts, and never a position.
 Each survey costs `surveyScannerScanCost` NE with a `surveyScannerCooldownTicks` cooldown.
 
@@ -72,7 +72,7 @@ chunk's deposit is.
 | Colour ramp | Resource (poor to rich) |
 | Unit | percent: 100% yields one item per deposit unit, before `depositYieldPermille` |
 | Range | 0% to 300% (the richest shipped deposit, Nether gold); a richer data-pack deposit shows at the top |
-| Shown | Always measured only: deposits are a discovery, so a chunk shows once you have surveyed it with the Survey Scanner (the chunk you stand in) |
+| Shown | Always measured only: deposits are a discovery, so a chunk shows once you have surveyed it with the Deposit Scanner (the chunk you stand in) |
 
 The field shows the deposit's richness as the world seed set it, the same for everyone, not how much a drill has
 taken out (the scanner tells you that) and not which ore it is. It reads no depletion record and loads no chunk.

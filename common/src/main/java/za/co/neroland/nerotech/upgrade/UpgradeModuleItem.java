@@ -6,51 +6,32 @@ import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
 import za.co.neroland.nerolandcore.upgrade.UpgradeContainer;
+import za.co.neroland.nerolandcore.upgrade.UpgradeModules;
 import za.co.neroland.nerolandcore.upgrade.UpgradeType;
 
 /**
- * A machine upgrade-module card. One class backs every module variant; each registered item fixes its
- * Core {@link UpgradeType}, so the card is identified purely by its item (no data component) and is
- * portable across every NeroTech machine — and any other machine built on Core's upgrade framework.
+ * NeroTech's own upgrade-module cards (Heat Sink, Scrubber). Core's {@link UpgradeType} is closed, so these
+ * are classified by NeroTech ({@link NeroTechModule}): Core's classifier reports {@code null} for them, so
+ * Core's modifiers never count them, and the NeroTech machine base reads them through
+ * {@link #extraTypeOf(ItemStack)}.
  *
- * <p>NeroTech registers modules against Core's {@link UpgradeType} and reads aggregate effects through
- * Core's {@code UpgradeModifiers}; it invents no bespoke upgrade system.
+ * <p>Since 0.16.0 the Speed, Efficiency, Range and Capacity Modules are Neroland Core's
+ * ({@code nerolandcore:*}, {@link UpgradeModules}); every NeroTech machine classifies them with
+ * {@link #CLASSIFIER}, which is Core's, so modules are interchangeable with every other Nero mod's machines.
  */
 public class UpgradeModuleItem extends Item {
 
-    /** The shared classifier every NeroTech machine hands to its Core {@link UpgradeContainer}. */
-    public static final UpgradeContainer.Classifier CLASSIFIER = UpgradeModuleItem::typeOf;
+    /** The classifier every NeroTech machine hands to its Core {@link UpgradeContainer}: Core's shared one. */
+    public static final UpgradeContainer.Classifier CLASSIFIER = UpgradeModules.CLASSIFIER;
 
-    @Nullable
-    private final UpgradeType type;
-    @Nullable
     private final NeroTechModule extra;
 
-    public UpgradeModuleItem(Properties properties, UpgradeType type) {
-        super(properties);
-        this.type = type;
-        this.extra = null;
-    }
-
-    /**
-     * A NeroTech-classified module (Heat Sink, Scrubber): Core's closed {@link UpgradeType} has no entry
-     * for it, so {@link #moduleType()} is {@code null} and Core's modifiers never count it; the NeroTech
-     * machine base reads it through {@link #extraTypeOf(ItemStack)}.
-     */
     public UpgradeModuleItem(Properties properties, NeroTechModule extra) {
         super(properties);
-        this.type = null;
         this.extra = extra;
     }
 
-    /** The Core upgrade type, or {@code null} for a NeroTech-classified module. */
-    @Nullable
-    public UpgradeType moduleType() {
-        return this.type;
-    }
-
-    /** The NeroTech module kind, or {@code null} for a Core-typed module. */
-    @Nullable
+    /** The NeroTech module kind of this card. */
     public NeroTechModule extraType() {
         return this.extra;
     }
@@ -61,14 +42,14 @@ public class UpgradeModuleItem extends Item {
         return stack.getItem() instanceof UpgradeModuleItem module ? module.extraType() : null;
     }
 
-    /** @return the Core upgrade type of {@code stack}, or {@code null} if it has none (not a card, or a NeroTech-classified one). */
+    /** @return the Core upgrade type of {@code stack} (Core's cards and {@code neroland:upgrades/*}), or {@code null}. */
     @Nullable
     public static UpgradeType typeOf(ItemStack stack) {
-        return stack.getItem() instanceof UpgradeModuleItem module ? module.moduleType() : null;
+        return UpgradeModules.typeOf(stack);
     }
 
-    /** Any NeroTech module card, Core-typed or NeroTech-classified (what a machine's upgrade slots accept). */
+    /** Any module a machine's upgrade slots accept: one of Core's, or one of NeroTech's own. */
     public static boolean isModule(ItemStack stack) {
-        return stack.getItem() instanceof UpgradeModuleItem;
+        return !stack.isEmpty() && (stack.getItem() instanceof UpgradeModuleItem || UpgradeModules.isModule(stack));
     }
 }

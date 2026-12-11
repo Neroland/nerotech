@@ -1,4 +1,0 @@
-{ "type": "minecraft:crafting_shaped", "category": "misc",
-  "key": { "C": "nerotech:circuit_board", "X": "minecraft:iron_ingot" },
-  "pattern": [ " X ", "XCX", " X " ],
-  "result": { "id": "nerotech:capacity_module" } }

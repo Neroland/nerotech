@@ -29,8 +29,8 @@
  *       position and an amount only.</li>
  *   <li>{@link za.co.neroland.nerotech.api.MachineSettings} — read {@code machineMaxTransfer} and
  *       {@code renderAnimationsEnabled} without the internal config class.</li>
- *   <li>{@link za.co.neroland.nerotech.api.Configurator} — read a Configurator stack: copy/paste mode
- *       and its pending link target.</li>
+ *   <li>{@link za.co.neroland.nerotech.api.Configurator} — read a Configurator stack (Neroland Core's
+ *       {@code nerolandcore:configurator} since 0.16.0): copy/paste mode and its pending link target.</li>
  *   <li>{@link za.co.neroland.nerotech.api.Pollution} — emit pollution into the region model, with
  *       owner attribution only where the server and the player allow it.</li>
  *   <li>{@link za.co.neroland.nerotech.api.PrivacyPrefs} — whether a player opted out of NeroTech

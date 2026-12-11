@@ -28,7 +28,7 @@ public final class ExtractionSettings {
         return NeroTechConfig.drillDepletedRetryTicks();
     }
 
-    /** NE the Survey Scanner holds. */
+    /** NE the Deposit Scanner holds. */
     public static int surveyScannerCapacity() {
         return NeroTechConfig.surveyScannerCapacity();
     }

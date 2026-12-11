@@ -10,18 +10,15 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 
-import za.co.neroland.nerolandcore.upgrade.UpgradeType;
-
 import za.co.neroland.nerotech.NeroTechCommon;
-import za.co.neroland.nerotech.item.ConfiguratorItem;
 import za.co.neroland.nerotech.item.TechGuideDatapadItem;
 import za.co.neroland.nerotech.registry.RegistrationProvider.RegistryEntry;
 import za.co.neroland.nerotech.upgrade.NeroTechModule;
 import za.co.neroland.nerotech.upgrade.UpgradeModuleItem;
 
 /**
- * NeroTech's items: Tier-1 components, processing dusts, machine block-items, the Configurator wrench
- * and upgrade modules, registered cross-loader through the {@link RegistrationProvider} seam over the
+ * NeroTech's items: Tier-1 components, processing dusts, machine block-items and NeroTech's own upgrade
+ * modules, registered cross-loader through the {@link RegistrationProvider} seam over the
  * vanilla item registry.
  *
  * <p>NeroTech does not re-register Core's shared materials (Nero Alloy, Starsteel, Void Crystal,
@@ -30,6 +27,10 @@ import za.co.neroland.nerotech.upgrade.UpgradeModuleItem;
  *
  * <p>Tagging (hand-authored, no datagen): dusts carry {@code c:dusts/<metal>}; components carry the
  * internal {@code nerotech:machine_components} tag; modules are classified by item, not tag.
+ *
+ * <p>Since 0.16.0 the Configurator and the Speed, Efficiency, Range and Capacity Modules are Neroland
+ * Core's ({@code nerolandcore:*}); Core converts the old {@code nerotech:*} stacks on load, which only
+ * works while NeroTech registers nothing under those ids.
  */
 public final class ModItems {
 
@@ -145,19 +146,8 @@ public final class ModItems {
     public static final RegistryEntry<Item> TECH_GUIDE_DATAPAD = ITEMS.register("tech_guide_datapad",
             key -> new TechGuideDatapadItem(new Item.Properties().stacksTo(1).setId(key)));
 
-    // --- Tools ---------------------------------------------------------------
-    /**
-     * The side-config wrench (Core ships the API, NeroTech ships the item — see
-     * {@link za.co.neroland.nerotech.item.ConfiguratorItem}). Single-stack tool.
-     */
-    public static final RegistryEntry<Item> CONFIGURATOR = ITEMS.register("configurator",
-            key -> new ConfiguratorItem(new Item.Properties().setId(key).stacksTo(1)));
-
-    // --- Upgrade modules (Core UpgradeType; classified by item) -------------
-    public static final RegistryEntry<Item> SPEED_MODULE = module("speed_module", UpgradeType.SPEED);
-    public static final RegistryEntry<Item> EFFICIENCY_MODULE = module("efficiency_module", UpgradeType.EFFICIENCY);
-    public static final RegistryEntry<Item> CAPACITY_MODULE = module("capacity_module", UpgradeType.CAPACITY);
-    public static final RegistryEntry<Item> RANGE_MODULE = module("range_module", UpgradeType.RANGE);
+    // --- Upgrade modules ------------------------------------------------------
+    // Speed, Efficiency, Range and Capacity are Core's (nerolandcore:*); these two are NeroTech's own.
     // 0.8.0: NeroTech-classified modules (Core's UpgradeType is closed; see upgrade.NeroTechModule)
     public static final RegistryEntry<Item> HEAT_SINK_MODULE = ITEMS.register("heat_sink_module",
             key -> new UpgradeModuleItem(new Item.Properties().setId(key), NeroTechModule.HEAT_SINK));
@@ -235,8 +225,6 @@ public final class ModItems {
                 SCRUBBER_ITEM, REMEDIATOR_ITEM, FILTER_CARTRIDGE, DIRTY_FILTER,
                 ANALYTICS_TERMINAL_ITEM,
                 TECH_GUIDE_ITEM, TECH_GUIDE_DATAPAD,
-                CONFIGURATOR,
-                SPEED_MODULE, EFFICIENCY_MODULE, CAPACITY_MODULE, RANGE_MODULE,
                 HEAT_SINK_MODULE, SCRUBBER_MODULE,
                 // 0.8.0 materials
                 CINDERSTEEL_INGOT, CINDERSTEEL_PLATE, CINDERSTEEL_ROD, TITANIUM_PLATE,
@@ -270,10 +258,6 @@ public final class ModItems {
         return ITEMS.register(liquid.bucketId(), key -> new net.minecraft.world.item.BucketItem(liquid.source(),
                 new Item.Properties().setId(key).stacksTo(1)
                         .craftRemainder(net.minecraft.world.item.Items.BUCKET)));
-    }
-
-    private static RegistryEntry<Item> module(String name, UpgradeType type) {
-        return ITEMS.register(name, key -> new UpgradeModuleItem(new Item.Properties().setId(key), type));
     }
 
     /**

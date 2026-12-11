@@ -41,7 +41,7 @@ of sci-fi mods. Built on **Neroland Core**.
 - [Deposits and Drilling](Deposits-and-Drilling.md) — virtual deposits, the Deep Core Drill, the Survey
   Scanner and the deposit richness heat map for map mods.
 - [Fusion Fuel](Fusion-Fuel.md) — Fuel Injectors and Europium Flux Lattices.
-- [Tools](Tools.md) — Power Drill, Cutting Lance, Arc Wrench, Multimeter, Survey Scanner, Thermal
+- [Tools](Tools.md) — Power Drill, Cutting Lance, Arc Wrench, Multimeter, Deposit Scanner, Thermal
   Goggles and Filter Mask.
 
 ## Systems

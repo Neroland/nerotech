@@ -19,25 +19,29 @@ ships with.
 
 ## The Configurator (wrench)
 
-A hand tool for reconfiguring machines **without opening a GUI** — crafted from iron ingots and a
-Circuit Board:
+The Configurator is Neroland Core's (`nerolandcore:configurator`) since NeroTech 0.16.0: one wrench
+shared by every Nero mod, crafted from iron ingots and a Nero Alloy ingot (see Core's wiki). A
+NeroTech Configurator from an older world turns into Core's one by itself when the world loads.
 
-- **Click a machine face** — cycles that face's mode (on the Item channel where the machine has
-  one, otherwise Power).
-- **Sneak-click** — reads out the machine's full side configuration to chat without changing
-  anything.
-- **Copy / paste** — sneak-click **away from a machine** toggles the wrench between *Configure* and
-  *Copy/Paste* mode (the actionbar says which). In Copy/Paste mode, **click a machine** to copy its
-  entire side configuration **and its [overclock preset](Overclock-Presets.md)** onto the wrench,
-  then **sneak-click** another machine to apply it. Since the 0.1.0 beta, paste is **no longer
-  type-locked**: each copied channel lands on the target only where the target declares that same
-  channel, and the preset always lands. Copy an Ore Processor and you can stamp its Item + Power
-  layout and its Overdrive setting across a whole row of processors, then keep going and drop just
-  the Power layout and the preset onto the generators feeding them. If nothing on the clipboard
-  applies to what you clicked, the wrench says so rather than silently doing nothing. The clipboard
-  holds routing modes, a preset ordinal and a machine-type id — never any player data.
-- **Wireless Power Nodes are the one exception** — sneak-clicking a node pairs or unpairs it instead
-  of reading a layout. See [Power Generation](Power-Generation.md#wireless-power-node).
+- **Click a machine face**: cycles that face's mode on the selected channel (by default the Item
+  channel where the machine has one, otherwise Power).
+- **Sneak-click a machine face**: reads that face's mode without changing it.
+- **Click the air**: selects the channel (automatic, items, fluids, gas, power).
+- **Sneak-click the air**: toggles the wrench between *Configure* and *Copy/Paste* mode (the
+  actionbar says which).
+- **Copy / paste**: in Copy/Paste mode, **click a machine** to copy its entire side configuration
+  **and its [overclock preset](Overclock-Presets.md)** onto the wrench, then **sneak-click** another
+  machine to apply it. Paste is not type-locked: each copied channel lands on the target only where
+  the target declares that same channel, and the preset lands on any NeroTech machine. Copy an Ore
+  Processor and you can stamp its Item + Power layout and its Overdrive setting across a whole row of
+  processors, then keep going and drop just the Power layout and the preset onto the generators
+  feeding them. If nothing on the clipboard applies to what you clicked, the wrench says so rather
+  than silently doing nothing. The clipboard holds routing modes, a preset number and a machine-type
+  id, never any player data.
+- **Wireless Power Nodes are the one exception**: in Configure mode, sneak-clicking a node pairs or
+  unpairs it instead of reading a face. See [Power Generation](Power-Generation.md#wireless-power-node).
+- **Generators**: sneak-click a Nero, Bio or Geothermal Generator to see its actual production in
+  NE/t over the last 20 ticks.
 
 Since the beta, side configuration is also **visible in-world**: the Item Sorter's six port collars
 tint live with their configured modes, so you can read a sorter's routing at a glance.
@@ -50,9 +54,3 @@ All changes — tab or wrench — are server-validated and synced, same as click
 - [Tier-1 Machines](Machines.md)
 - [Tech Guide](Tech-Guide.md)
 - [Home](Home.md)
-
-NeroLogistics and Nerospace Configurators can cycle and inspect basic machine faces. Keep a NeroTech
-Configurator for its copy/paste controls and Wireless Power Node pairing. The NeroTech
-Configurator can also operate NeroLogistics conduits and Nerospace Universal Pipes.
-Sneak-use any of the three Configurators on a Nero, Bio or Geothermal Generator to see its actual
-production in NE/t over the last 20 ticks.

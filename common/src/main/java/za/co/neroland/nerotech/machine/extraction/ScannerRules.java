@@ -1,7 +1,7 @@
 package za.co.neroland.nerotech.machine.extraction;
 
 /**
- * The Survey Scanner's rules without Minecraft types (unit-tested): energy cost and cooldown of a
+ * The Deposit Scanner's rules without Minecraft types (unit-tested): energy cost and cooldown of a
  * scan, charging from a Core energy source, and the coarse bands a survey reports. A survey reports a
  * 20 % band and a recovery state, never an exact count. No player data.
  */

@@ -30,7 +30,7 @@ import za.co.neroland.nerotech.registry.ModMenuTypes;
 import za.co.neroland.nerotech.registry.RegistrationProvider.RegistryEntry;
 
 /**
- * The extraction machine family (deep_core_drill, drill_derrick) and the Survey Scanner. Every block, item,
+ * The extraction machine family (deep_core_drill, drill_derrick) and the Deposit Scanner. Every block, item,
  * block-entity type, menu, screen and renderer of the family is declared here and nowhere else;
  * {@code registry.FamilyRegistry} wires this class into every central place.
  *
@@ -42,7 +42,7 @@ public final class ExtractionContent {
 
     // --- data components (item data only, no player data) --------------------------------------------
 
-    /** The Survey Scanner's stored NE and next-scan time. */
+    /** The Deposit Scanner's stored NE and next-scan time. */
     //? if >=1.20.5 {
     public static final RegistryEntry<DataComponentType<ScannerState>> SCANNER_STATE =
             ModDataComponents.COMPONENTS.register("survey_scanner_state",

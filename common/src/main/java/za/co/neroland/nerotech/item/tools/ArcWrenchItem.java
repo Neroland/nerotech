@@ -44,7 +44,7 @@ import za.co.neroland.nerotech.machine.tank.ProcessTankBlockEntity;
  * carries one machine at a time, and machines that already carry their contents on their own dropped item
  * (Process Tank, Singularity Vault), formed multiblock controllers and blocks inside a multiblock's box are
  * refused. Side configuration is relative to the machine's facing, so it survives both rotation and a move;
- * the Configurator's {@code ConfiguratorState} is untouched (the wrench copies the block entity's own save,
+ * the Configurator's own state is untouched (the wrench copies the block entity's own save,
  * which already includes Core's side config).
  *
  * <p><b>Protection.</b> Using the wrench on a block is a right-click, which the loaders' interaction events

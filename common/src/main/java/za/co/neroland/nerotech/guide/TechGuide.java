@@ -116,7 +116,9 @@ public final class TechGuide {
             new Chapter("automation", List.of(
                     step("auto_crafter", () -> ModBlocks.AUTO_CRAFTER.get(), "auto_crafter"),
                     step("item_sorter", () -> ModBlocks.ITEM_SORTER.get(), "item_sorter"),
-                    step("configurator", () -> ModItems.CONFIGURATOR.get(), "configurator"))),
+                    // Core's Configurator since 0.16.0 (same step and advancement id, so seen masks keep).
+                    step("configurator", () -> za.co.neroland.nerolandcore.registry.ModItems.CONFIGURATOR.get(),
+                            "configurator"))),
             new Chapter("analytics", List.of(
                     step("analytics_terminal", () -> ModBlocks.ANALYTICS_TERMINAL.get(), "analytics_terminal"))),
             new Chapter("fusion", List.of(

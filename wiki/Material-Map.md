@@ -39,7 +39,7 @@ same tag works too. A recipe viewer (JEI or EMI) shows the exact numbers.
 ### Cindersteel Plate (`c:plates/cindersteel`) and Cindersteel Rod (`c:rods/cindersteel`)
 
 - **From:** a Cindersteel Ingot in the Plate Press with the Plate Die or the Rod Die.
-- **Makes:** plates go into the Blast Foundry, Deep Core Drill, Heat Pipe, Survey Scanner, Servo,
+- **Makes:** plates go into the Blast Foundry, Deep Core Drill, Heat Pipe, Deposit Scanner, Servo,
   Capacitor and Heat Sink; rods go into the Drill Derrick, drill heads and the Cindersteel Coil.
 - **For other mods:** NeroPower generator housings, NeroLogistics rails and racks, NeroColonies
   structures, NeroCompanion frames.
@@ -125,7 +125,7 @@ acid and returns **four** dusts: one more than the Chemical Processor or the Adv
 - **Logic** with the Ember Focus Lens is the fast one: half the time of the Quartz Focus Lens.
 - **Quantum:** a Wafer, a Logic Chip and two Superconductor Wire with the Void Focus Lens, or two
   Wafers and two Superconductor Wire with the Glacite Focus Lens (no Logic Chip, slower).
-- **Makes:** Logic goes into Quantum, the Survey Scanner, the Cutting Lance and the Heat Sink and Scrubber modules; Quantum goes into the Deep Core Drill, the Fuel Injector
+- **Makes:** Logic goes into Quantum, the Deposit Scanner, the Cutting Lance and the Heat Sink and Scrubber modules; Quantum goes into the Deep Core Drill, the Fuel Injector
   and the Europium Flux Lattice (Component Forge route).
 - **For other mods:** controller parts. NeroPower reactor control, NeroLogistics routing,
   NeroCompanion chips, NeroColonies automation.
@@ -203,7 +203,7 @@ and NeroCompanion sensors.
 | Component | Tag | Made in | Goes into |
 | --- | --- | --- | --- |
 | Servo | `nerotech:components/servos` | Component Forge | Deep Core Drill, Power Drill |
-| Capacitor | `nerotech:components/capacitors` | Component Forge, with sulfuric acid | Survey Scanner, Power Drill, Filter Mask, Thermal Goggles |
+| Capacitor | `nerotech:components/capacitors` | Component Forge, with sulfuric acid | Deposit Scanner, Power Drill, Filter Mask, Thermal Goggles |
 | Heat Sink | `nerotech:components/heat_sinks` | Component Forge, from cindersteel plate, or titanium plate (two out) | Superconductor Coil, Heat Sink Module |
 
 **For other mods:** NeroPower, NeroLogistics, NeroColonies and NeroCompanion can take any of these by
