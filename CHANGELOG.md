@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.16.1] - 2026-12-11
+
+### Fixed
+
+- Fabric 26.4: the game crashed while creating or loading a world, because one of the mod's commands used a check
+  that Minecraft 26.4 no longer accepts. The command now checks it when it runs.
+
+### Changed
+
+- Dependencies: NeoForge 26.4.0.19-beta, Forge 26.4-67.0.4.
+
 ## [0.16.0] - 2026-12-11
 
 ### Changed
