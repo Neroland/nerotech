@@ -30,6 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Store page: the NeroLink app is out of beta, so the description now links to the app instead of the beta sign-up.
 - Dependencies: Neroland Core 1.33.0 (required), NeroEconomy 0.12.1 (optional, compile only), NeoForge
   26.4.0.16-beta, Forge 26.4-67.0.2.
+- Build: the main development target is now Minecraft 26.4 (settings plugin 0.4.0); older lines are backports.
 
 ## [0.15.1] - 2026-12-10
 

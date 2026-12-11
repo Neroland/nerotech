@@ -148,10 +148,10 @@ public class CrystalGrowerRenderer
         boolean growing = state.growth > 0.0F || state.passive;
         if (growing && state.lamp.readout != StatusLampRenderer.REST) {
             //? if >=26.4 {
-            /*int step = Math.clamp(1 + (int) (state.growth * STEPS), 1, STEPS);
-            *///?} else {
-            int step = Mth.clamp(1 + (int) (state.growth * STEPS), 1, STEPS);
-            //?}
+            int step = Math.clamp(1 + (int) (state.growth * STEPS), 1, STEPS);
+            //?} else {
+            /*int step = Mth.clamp(1 + (int) (state.growth * STEPS), 1, STEPS);
+            *///?}
             float size = step / (float) STEPS;
             float height = FULL_HEIGHT * size;
             float half = FULL_HALF_WIDTH * (0.3F + 0.7F * size);
@@ -159,10 +159,10 @@ public class CrystalGrowerRenderer
             poseStack.pushPose();
             poseStack.translate(CENTRE, CLAMP_Y, CENTRE);
             //? if >=26.3 {
-            /*poseStack.rotate(Axis.YP.rotationDegrees(state.spin));
-            *///?} else {
-            poseStack.mulPose(Axis.YP.rotationDegrees(state.spin));
-            //?}
+            poseStack.rotate(Axis.YP.rotationDegrees(state.spin));
+            //?} else {
+            /*poseStack.mulPose(Axis.YP.rotationDegrees(state.spin));
+            *///?}
             collector.order(1).submitCustomGeometry(poseStack, RenderTypes.entityCutout(CRYSTAL_TEX),
                     (pose, c) -> crystal(c, pose, rgb, half, height));
             poseStack.popPose();

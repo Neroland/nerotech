@@ -124,10 +124,10 @@ public class TechGuideBlock extends BaseEntityBlock {
             ItemStack datapad = guide.removeDatapad();
             if (!datapad.isEmpty() && !player.addItem(datapad)) {
                 //? if >=26.3 {
-                /*player.drop(datapad, false, net.minecraft.util.Prediction.SERVER_ONLY);
-                *///?} else {
-                player.drop(datapad, false);
-                //?}
+                player.drop(datapad, false, net.minecraft.util.Prediction.SERVER_ONLY);
+                //?} else {
+                /*player.drop(datapad, false);
+                *///?}
             }
             level.playSound(null, pos, SoundEvents.BOOK_PUT, SoundSource.BLOCKS, 1.0F, 0.8F);
             return InteractionResult.SUCCESS;

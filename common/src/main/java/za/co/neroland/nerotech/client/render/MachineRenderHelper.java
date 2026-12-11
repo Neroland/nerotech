@@ -53,10 +53,10 @@ public final class MachineRenderHelper {
      */
     public static int heatColor(float heatFraction) {
         //? if >=26.4 {
-        /*float f = Math.clamp(heatFraction, 0.0F, 1.0F);
-        *///?} else {
-        float f = Mth.clamp(heatFraction, 0.0F, 1.0F);
-        //?}
+        float f = Math.clamp(heatFraction, 0.0F, 1.0F);
+        //?} else {
+        /*float f = Mth.clamp(heatFraction, 0.0F, 1.0F);
+        *///?}
         int[] from = f < 0.5F ? T_CYAN : H_WARN;
         int[] to = f < 0.5F ? H_WARN : H_CRIT;
         float t = f < 0.5F ? f * 2.0F : (f - 0.5F) * 2.0F;
@@ -94,10 +94,10 @@ public final class MachineRenderHelper {
         if (yRot != 0.0F) {
             poseStack.translate(0.5F, 0.0F, 0.5F);
             //? if >=26.3 {
-            /*poseStack.rotate(Axis.YP.rotationDegrees(-yRot));
-            *///?} else {
-            poseStack.mulPose(Axis.YP.rotationDegrees(-yRot));
-            //?}
+            poseStack.rotate(Axis.YP.rotationDegrees(-yRot));
+            //?} else {
+            /*poseStack.mulPose(Axis.YP.rotationDegrees(-yRot));
+            *///?}
             poseStack.translate(-0.5F, 0.0F, -0.5F);
         }
     }
@@ -191,10 +191,10 @@ public final class MachineRenderHelper {
     /** Linear blend of two packed colours ({@code t} clamped to 0..1). */
     public static int lerpColor(float t, int from, int to) {
         //? if >=26.4 {
-        /*float f = Math.clamp(t, 0.0F, 1.0F);
-        *///?} else {
-        float f = Mth.clamp(t, 0.0F, 1.0F);
-        //?}
+        float f = Math.clamp(t, 0.0F, 1.0F);
+        //?} else {
+        /*float f = Mth.clamp(t, 0.0F, 1.0F);
+        *///?}
         int r = (int) Mth.lerp(f, red(from), red(to));
         int g = (int) Mth.lerp(f, green(from), green(to));
         int b = (int) Mth.lerp(f, blue(from), blue(to));

@@ -5,10 +5,10 @@ import java.util.function.Function;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.Block;
 //? if >=26.4 {
-/*import net.minecraft.world.level.block.sounds.BlockSoundSets;
-*///?} else {
-import net.minecraft.world.level.block.SoundType;
-//?}
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+//?} else {
+/*import net.minecraft.world.level.block.SoundType;
+*///?}
 import net.minecraft.world.level.block.TransparentBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -86,10 +86,10 @@ public final class ModBlocks {
                     .strength(3.5F)
                     .requiresCorrectToolForDrops()
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.METAL)));
-                    *///?} else {
-                    .sound(SoundType.METAL)));
-                    //?}
+                    .sound(BlockSoundSets.METAL)));
+                    //?} else {
+                    /*.sound(SoundType.METAL)));
+                    *///?}
     /**
      * Translucent containment shell — the vanilla-glass property recipe (non-opaque, never view
      * blocking) so the reactor's plasma reads through the multiblock wall.
@@ -102,19 +102,19 @@ public final class ModBlocks {
                             .strength(3.5F)
                             .requiresCorrectToolForDrops()
                             //? if >=26.4 {
-                            /*.sound(BlockSoundSets.GLASS)
-                            *///?} else {
-                            .sound(SoundType.GLASS)
-                            //?}
+                            .sound(BlockSoundSets.GLASS)
+                            //?} else {
+                            /*.sound(SoundType.GLASS)
+                            *///?}
                             .noOcclusion()
                             .isValidSpawn((state, level, pos, type) -> false)
                             .isRedstoneConductor((state, level, pos) -> false)
                             .isSuffocating((state, level, pos) -> false)
                             //? if >=26.3 {
-                            /*.isViewBlocking((state, level, pos, box) -> false)));
-                            *///?} else {
-                            .isViewBlocking((state, level, pos) -> false)));
-                            //?}
+                            .isViewBlocking((state, level, pos, box) -> false)));
+                            //?} else {
+                            /*.isViewBlocking((state, level, pos) -> false)));
+                            *///?}
 
     private static TransparentBlock containmentGlass(BlockBehaviour.Properties properties) {
         //? if >=1.21 {
@@ -138,10 +138,10 @@ public final class ModBlocks {
                     .strength(3.5F)
                     .requiresCorrectToolForDrops()
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.METAL)));
-                    *///?} else {
-                    .sound(SoundType.METAL)));
-                    //?}
+                    .sound(BlockSoundSets.METAL)));
+                    //?} else {
+                    /*.sound(SoundType.METAL)));
+                    *///?}
     public static final RegistryEntry<ColliderCoreBlock> COLLIDER_CORE =
             register("collider_core", ColliderCoreBlock::new);
 
@@ -167,10 +167,10 @@ public final class ModBlocks {
                     .strength(3.0F)
                     .requiresCorrectToolForDrops()
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.METAL)));
-                    *///?} else {
-                    .sound(SoundType.METAL)));
-                    //?}
+                    .sound(BlockSoundSets.METAL)));
+                    //?} else {
+                    /*.sound(SoundType.METAL)));
+                    *///?}
     public static final RegistryEntry<CoolantPumpBlock> COOLANT_PUMP =
             register("coolant_pump", CoolantPumpBlock::new);
 
@@ -207,10 +207,10 @@ public final class ModBlocks {
                     .strength(2.0F)
                     .requiresCorrectToolForDrops()
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.METAL)
-                    *///?} else {
-                    .sound(SoundType.METAL)
-                    //?}
+                    .sound(BlockSoundSets.METAL)
+                    //?} else {
+                    /*.sound(SoundType.METAL)
+                    *///?}
                     .noOcclusion()));
     public static final RegistryEntry<RoboticArmBlock> ROBOTIC_ARM =
             register("robotic_arm", RoboticArmBlock::new);
@@ -242,10 +242,10 @@ public final class ModBlocks {
                     .strength(3.0F, 6.0F)
                     .lightLevel(s -> 7)
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.METAL)
-                    *///?} else {
-                    .sound(SoundType.METAL)
-                    //?}
+                    .sound(BlockSoundSets.METAL)
+                    //?} else {
+                    /*.sound(SoundType.METAL)
+                    *///?}
                     .noOcclusion()));
 
     // --- 0.8.0 chemistry: Process Tank + placeable liquids ---------------------
@@ -311,10 +311,10 @@ public final class ModBlocks {
                 .strength(3.5F)
                 .requiresCorrectToolForDrops()
                 //? if >=26.4 {
-                /*.sound(BlockSoundSets.METAL)
-                *///?} else {
-                .sound(SoundType.METAL)
-                //?}
+                .sound(BlockSoundSets.METAL)
+                //?} else {
+                /*.sound(SoundType.METAL)
+                *///?}
                 // Machine models are multi-element, NOT full cubes (Stage D): without this the
                 // block still occludes like a full cube, so neighbours cull their touching faces
                 // and the world reads see-through around every machine (the gallery x-ray bug).

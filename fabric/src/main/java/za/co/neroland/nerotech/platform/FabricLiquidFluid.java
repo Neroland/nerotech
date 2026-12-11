@@ -2,7 +2,7 @@ package za.co.neroland.nerotech.platform;
 
 // 26.4 has one fluid per liquid; there the common fluid.NeroTechLiquidFluid replaces this class.
 //? if <26.4 {
-import net.minecraft.core.BlockPos;
+/*import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.Item;
@@ -18,12 +18,12 @@ import net.minecraft.world.level.material.FluidState;
 
 import za.co.neroland.nerotech.fluid.NeroTechLiquid;
 
-/**
+/^*
  * Fabric implementation of a {@link NeroTechLiquid} as a vanilla {@link FlowingFluid} (NeoForge and
  * Forge use their flowing-fluid classes with a {@code FluidType} instead). Overrides mirror vanilla
  * water; the source/flowing/bucket/block resolve lazily through the liquid, so registration order
  * does not matter. Never converts to a source.
- */
+ ^/
 public abstract class FabricLiquidFluid extends FlowingFluid {
 
     private final NeroTechLiquid liquid;
@@ -56,9 +56,9 @@ public abstract class FabricLiquidFluid extends FlowingFluid {
     @Override
     protected boolean canConvertToSource(ServerLevel level) {
     //?} else {
-    /*@Override
+    /^@Override
     protected boolean canConvertToSource(net.minecraft.world.level.Level level) {
-    *///?}
+    ^///?}
         return false;
     }
 
@@ -96,7 +96,7 @@ public abstract class FabricLiquidFluid extends FlowingFluid {
         return this.liquid.block().defaultBlockState().setValue(LiquidBlock.LEVEL, getLegacyLevel(state));
     }
 
-    /** The still form. */
+    /^* The still form. ^/
     public static final class Source extends FabricLiquidFluid {
         public Source(NeroTechLiquid liquid) {
             super(liquid);
@@ -113,7 +113,7 @@ public abstract class FabricLiquidFluid extends FlowingFluid {
         }
     }
 
-    /** The flowing form. */
+    /^* The flowing form. ^/
     public static final class Flowing extends FabricLiquidFluid {
         public Flowing(NeroTechLiquid liquid) {
             super(liquid);
@@ -136,4 +136,4 @@ public abstract class FabricLiquidFluid extends FlowingFluid {
         }
     }
 }
-//?}
+*///?}

@@ -55,10 +55,10 @@ public final class NeroTechNeoForge {
         // attach them to NeroTech's mod event bus.
         NeroTechCommon.init();
         //? if <26.4 {
-        // The FluidTypes behind NeroTech's gas fluids — a NeoForge-only registry, so its register is
+        /*// The FluidTypes behind NeroTech's gas fluids — a NeoForge-only registry, so its register is
         // created here, after common init and before the registers are flushed to the bus.
         NeoForgeFluidTypes.init();
-        //?}
+        *///?}
         // Anonymous, NeroTech-only crash reporting (opt-out via config/nerotech.properties; off in dev unless DSN set).
         NeroTechTelemetry.init();
         NeoForgeRegistrationFactory.registerAll(modEventBus);

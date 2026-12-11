@@ -13,8 +13,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
 //? if <26.4 {
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-//?}
+/*import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+*///?}
 //? if >=1.21.4 {
 import net.neoforged.neoforge.client.event.RecipesReceivedEvent;
 //?}
@@ -24,8 +24,8 @@ import net.neoforged.neoforge.client.event.RegisterFluidModelsEvent;
 /*import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 *///?}
 //? if >=1.20.4 <26.4 {
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
-//?}
+/*import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+*///?}
 //? if >=1.21.4 {
 import net.neoforged.neoforge.common.NeoForge;
 //?}
@@ -69,9 +69,9 @@ public final class NeoForgeClientSetup {
 
     public static void init(IEventBus modEventBus) {
         //? if >=26.4 {
-        /*modEventBus.addListener(NeoForgeClientSetup::onRegisterClientRegistries);
-        *///?} else if >=1.20.4 {
-        modEventBus.addListener((RegisterMenuScreensEvent event) -> registerScreens(new za.co.neroland.nerotech.client.ScreenSink() {
+        modEventBus.addListener(NeoForgeClientSetup::onRegisterClientRegistries);
+        //?} else if >=1.20.4 {
+        /*modEventBus.addListener((RegisterMenuScreensEvent event) -> registerScreens(new za.co.neroland.nerotech.client.ScreenSink() {
             @Override
             public <M extends net.minecraft.world.inventory.AbstractContainerMenu,
                     U extends net.minecraft.client.gui.screens.Screen
@@ -81,7 +81,7 @@ public final class NeoForgeClientSetup {
                 event.register(type, constructor);
             }
         }));
-        //?} else {
+        *///?} else {
         /*// NeoForge 20.2 / 20.3 have no RegisterMenuScreensEvent: register on the client-setup work queue.
         modEventBus.addListener((net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) -> event.enqueueWork(() ->
                 registerScreens(new za.co.neroland.nerotech.client.ScreenSink() {
@@ -96,11 +96,11 @@ public final class NeoForgeClientSetup {
         })));
         *///?}
         //? if <26.4 {
-        modEventBus.addListener(NeoForgeClientSetup::onRegisterEntityRenderers);
+        /*modEventBus.addListener(NeoForgeClientSetup::onRegisterEntityRenderers);
         modEventBus.addListener((net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent event) ->
                 za.co.neroland.nerotech.client.particle.NeroTechParticles.registerAll(
                         (type, factory) -> event.registerSpriteSet(type, factory::apply)));
-        //?}
+        *///?}
         //? if >=26.1 {
         modEventBus.addListener(NeoForgeClientSetup::onRegisterFluidModels);
         //?} else if >=1.21 {
@@ -117,7 +117,7 @@ public final class NeoForgeClientSetup {
     }
 
     //? if >=26.4 {
-    /*// 26.4 keeps menu screens, block-entity renderers and particle providers in client registries, filled
+    // 26.4 keeps menu screens, block-entity renderers and particle providers in client registries, filled
     // through RegisterEvent on the mod bus.
     private static void onRegisterClientRegistries(net.neoforged.neoforge.registries.RegisterEvent event) {
         event.register(net.minecraft.client.core.registries.ClientRegistries.MENU_SCREEN, helper ->
@@ -146,8 +146,8 @@ public final class NeoForgeClientSetup {
                                 net.minecraft.client.particle.ParticleResources.instantiateSpriteParticleRegistration(
                                         type, factory::apply))));
     }
-    *///?} else {
-    /** Machine BERs through the shared cross-loader seam (Nerospace pattern). */
+    //?} else {
+    /*/^* Machine BERs through the shared cross-loader seam (Nerospace pattern). ^/
     private static void onRegisterEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
         ClientBlockEntityRenderers.registerAll(new ClientBlockEntityRenderers.Sink() {
             //? if >=1.21.9 {
@@ -157,15 +157,15 @@ public final class NeoForgeClientSetup {
                 event.registerBlockEntityRenderer(type, provider);
             }
             //?} else {
-            /*@Override
+            /^@Override
             public <T extends BlockEntity> void register(
                     BlockEntityType<? extends T> type, BlockEntityRendererProvider<T> provider) {
                 event.registerBlockEntityRenderer(type, provider);
             }
-            *///?}
+            ^///?}
         });
     }
-    //?}
+    *///?}
 
     private static void registerScreens(za.co.neroland.nerotech.client.ScreenSink sink) {
         sink.register(ModMenuTypes.NERO_GENERATOR.get(), NeroGeneratorScreen::new);
@@ -202,21 +202,21 @@ public final class NeoForgeClientSetup {
     //? if >=26.1 {
     private static void onRegisterFluidModels(RegisterFluidModelsEvent event) {
         //? if >=26.4 {
-        /*event.register(NeroTechFluids.HYDROGEN.get(), gasFluidModel("hydrogen"));
+        event.register(NeroTechFluids.HYDROGEN.get(), gasFluidModel("hydrogen"));
         event.register(NeroTechFluids.OXYGEN.get(), gasFluidModel("oxygen"));
-        *///?} else {
-        event.register(gasFluidModel("hydrogen"), NeroTechFluids.HYDROGEN.get());
+        //?} else {
+        /*event.register(gasFluidModel("hydrogen"), NeroTechFluids.HYDROGEN.get());
         event.register(gasFluidModel("oxygen"), NeroTechFluids.OXYGEN.get());
-        //?}
+        *///?}
         // 0.8.0 gases: transport identities, sprites only.
         for (Identifier gas : za.co.neroland.nerotech.gas.NeroTechGases.ALL) {
             if (!gas.equals(za.co.neroland.nerotech.gas.NeroTechGases.HYDROGEN)
                     && !gas.equals(za.co.neroland.nerotech.gas.NeroTechGases.OXYGEN)) {
                 //? if >=26.4 {
-                /*event.register(NeroTechFluids.fluidFor(gas), gasFluidModel(gas.getPath()));
-                *///?} else {
-                event.register(gasFluidModel(gas.getPath()), NeroTechFluids.fluidFor(gas));
-                //?}
+                event.register(NeroTechFluids.fluidFor(gas), gasFluidModel(gas.getPath()));
+                //?} else {
+                /*event.register(gasFluidModel(gas.getPath()), NeroTechFluids.fluidFor(gas));
+                *///?}
             }
         }
         // 0.8.0 liquids: placeable, so the model covers both the source and the flowing fluid. Block
@@ -225,14 +225,14 @@ public final class NeoForgeClientSetup {
             Material still = new Material(Identifier.fromNamespaceAndPath(NeroTechCommon.MOD_ID, liquid.stillTexture()));
             Material flow = new Material(Identifier.fromNamespaceAndPath(NeroTechCommon.MOD_ID, liquid.flowTexture()));
             //? if >=26.4 {
-            /*// 26.4: one fluid per liquid (the flowing form is a state of it).
+            // 26.4: one fluid per liquid (the flowing form is a state of it).
             event.register(liquid.source(), new FluidModel.Unbaked(still, flow, still,
                     net.neoforged.neoforge.client.fluid.FluidTintSources.constant(0xFFFFFFFF)));
-            *///?} else {
-            event.register(new FluidModel.Unbaked(still, flow, still,
+            //?} else {
+            /*event.register(new FluidModel.Unbaked(still, flow, still,
                             net.neoforged.neoforge.client.fluid.FluidTintSources.constant(0xFFFFFFFF)),
                     liquid.source(), liquid.flowing());
-            //?}
+            *///?}
         }
     }
 

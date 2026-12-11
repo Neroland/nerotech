@@ -72,16 +72,16 @@ public class SolarArrayRenderer
         long tod = dayOfTime(level);
         float sun = Mth.cos((float) ((tod - 6000L) / 24000.0 * 2.0 * Math.PI)); // +1 noon, -1 midnight
         //? if >=26.4 {
-        /*float openness = Math.clamp((sun + 0.05F) / 0.3F, 0.0F, 1.0F); // eases to 0 at night → folds flat
-        *///?} else {
-        float openness = Mth.clamp((sun + 0.05F) / 0.3F, 0.0F, 1.0F); // eases to 0 at night → folds flat
-        //?}
+        float openness = Math.clamp((sun + 0.05F) / 0.3F, 0.0F, 1.0F); // eases to 0 at night → folds flat
+        //?} else {
+        /*float openness = Mth.clamp((sun + 0.05F) / 0.3F, 0.0F, 1.0F); // eases to 0 at night → folds flat
+        *///?}
         float track = (float) ((tod - 6000L) / 24000.0) * 360.0F; // -90 sunrise .. 0 noon .. +90 sunset
         //? if >=26.4 {
-        /*state.angle = openness * Math.clamp(track, -MAX_TILT, MAX_TILT);
-        *///?} else {
-        state.angle = openness * Mth.clamp(track, -MAX_TILT, MAX_TILT);
-        //?}
+        state.angle = openness * Math.clamp(track, -MAX_TILT, MAX_TILT);
+        //?} else {
+        /*state.angle = openness * Mth.clamp(track, -MAX_TILT, MAX_TILT);
+        *///?}
     }
 
     @Override
@@ -91,10 +91,10 @@ public class SolarArrayRenderer
         poseStack.pushPose();
         poseStack.translate(0.5F, PIVOT_Y, 0.5F);
         //? if >=26.3 {
-        /*poseStack.rotate(Axis.ZP.rotationDegrees(state.angle));
-        *///?} else {
-        poseStack.mulPose(Axis.ZP.rotationDegrees(state.angle));
-        //?}
+        poseStack.rotate(Axis.ZP.rotationDegrees(state.angle));
+        //?} else {
+        /*poseStack.mulPose(Axis.ZP.rotationDegrees(state.angle));
+        *///?}
         collector.order(1).submitCustomGeometry(poseStack, RenderTypes.entityCutout(DECK_TEX),
                 (pose, c) -> MachineRenderHelper.box(c, pose, light,
                         -0.5F, -THICK / 2.0F, -0.5F, 0.5F, THICK / 2.0F, 0.5F));

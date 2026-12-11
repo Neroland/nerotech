@@ -73,11 +73,11 @@
   :fabric:1.21.5:build :neoforge:1.21.5:build :forge:1.21.5:build
   :fabric:1.21.4:build :neoforge:1.21.4:build :forge:1.21.4:build
   :fabric:1.21.1:build :neoforge:1.21.1:build :forge:1.21.1:build
-  :fabric:26.3:ecjCheck
+  :fabric:26.4:ecjCheck
   ```
 
-- A single cell: `./gradlew :fabric:26.3:build`.
-- Static analysis: `./gradlew :fabric:26.3:ecjCheck` (the VS Code Problems panel, via `tools/ecj.prefs`).
+- A single cell: `./gradlew :fabric:26.4:build`.
+- Static analysis: `./gradlew :fabric:26.4:ecjCheck` (the VS Code Problems panel, via `tools/ecj.prefs`).
   The task only FAILS on errors.
 - A Cowork agent sandbox cannot decompile Minecraft — run builds natively (or via the local gradle MCP)
   on the developer's machine.

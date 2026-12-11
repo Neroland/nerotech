@@ -193,19 +193,19 @@ public abstract class MachineMenu extends AbstractContainerMenu {
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
                 //? if >=26.4 {
-                /*this.addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, playerY + row * 18,
+                this.addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, playerY + row * 18,
                         Slot.Section.INVENTORY));
-                *///?} else {
-                this.addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, playerY + row * 18));
-                //?}
+                //?} else {
+                /*this.addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, playerY + row * 18));
+                *///?}
             }
         }
         for (int col = 0; col < 9; col++) {
             //? if >=26.4 {
-            /*this.addSlot(new Slot(playerInventory, col, 8 + col * 18, playerY + 58, Slot.Section.HOTBAR));
-            *///?} else {
-            this.addSlot(new Slot(playerInventory, col, 8 + col * 18, playerY + 58));
-            //?}
+            this.addSlot(new Slot(playerInventory, col, 8 + col * 18, playerY + 58, Slot.Section.HOTBAR));
+            //?} else {
+            /*this.addSlot(new Slot(playerInventory, col, 8 + col * 18, playerY + 58));
+            *///?}
         }
     }
 
@@ -399,10 +399,10 @@ public abstract class MachineMenu extends AbstractContainerMenu {
     protected static class PredicateSlot extends Slot {
         public PredicateSlot(Container container, int index, int x, int y) {
             //? if >=26.4 {
-            /*super(container, index, x, y, Slot.Section.INPUT);
-            *///?} else {
-            super(container, index, x, y);
-            //?}
+            super(container, index, x, y, Slot.Section.INPUT);
+            //?} else {
+            /*super(container, index, x, y);
+            *///?}
         }
 
         @Override
@@ -415,10 +415,10 @@ public abstract class MachineMenu extends AbstractContainerMenu {
     protected static class OutputSlot extends Slot {
         public OutputSlot(Container container, int index, int x, int y) {
             //? if >=26.4 {
-            /*super(container, index, x, y, Slot.Section.RESULT);
-            *///?} else {
-            super(container, index, x, y);
-            //?}
+            super(container, index, x, y, Slot.Section.RESULT);
+            //?} else {
+            /*super(container, index, x, y);
+            *///?}
         }
 
         @Override
@@ -435,10 +435,10 @@ public abstract class MachineMenu extends AbstractContainerMenu {
     protected static class GhostSlot extends Slot {
         public GhostSlot(Container container, int index, int x, int y) {
             //? if >=26.4 {
-            /*super(container, index, x, y, Slot.Section.CONTAINER);
-            *///?} else {
-            super(container, index, x, y);
-            //?}
+            super(container, index, x, y, Slot.Section.CONTAINER);
+            //?} else {
+            /*super(container, index, x, y);
+            *///?}
         }
 
         @Override

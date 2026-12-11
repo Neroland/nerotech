@@ -19,14 +19,14 @@ public final class LegacyRecipeData {
     //? if >=1.20.2 {
     public static final Codec<Ingredient> INGREDIENT = Ingredient.CODEC_NONEMPTY;
     //?} else {
-    public static final Codec<Ingredient> INGREDIENT = Codec.PASSTHROUGH.comapFlatMap(data -> {
+    /^public static final Codec<Ingredient> INGREDIENT = Codec.PASSTHROUGH.comapFlatMap(data -> {
         try {
             return DataResult.success(Ingredient.fromJson(data.convert(JsonOps.INSTANCE).getValue()));
         } catch (com.google.gson.JsonParseException e) {
             return DataResult.error(e::getMessage);
         }
     }, ingredient -> new Dynamic<>(JsonOps.INSTANCE, ingredient.toJson()));
-    //?}
+    ^///?}
 
     static final Codec<ItemStack> RESULT = RecordCodecBuilder.create(instance -> instance.group(
             BuiltInRegistries.ITEM.byNameCodec().fieldOf("item").forGetter(ItemStack::getItem),

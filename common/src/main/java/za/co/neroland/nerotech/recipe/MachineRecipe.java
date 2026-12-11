@@ -93,8 +93,8 @@ public class MachineRecipe extends SingleItemRecipe {
             Supplier<RecipeSerializer<MachineRecipe>> serializer,
             net.minecraft.resources.ResourceLocation id, String group, Ingredient ingredient, ItemStack result) {
         //? if <1.20.2 {
-        super(type.get(), serializer.get(), id, group, ingredient, result);
-        //?} else {
+        /^super(type.get(), serializer.get(), id, group, ingredient, result);
+        ^///?} else {
         super(type.get(), serializer.get(), group, ingredient, result);
         //?}
         this.type = type;
@@ -115,7 +115,7 @@ public class MachineRecipe extends SingleItemRecipe {
                                 Ingredient.fromNetwork(buffer), buffer.readItem()));
         return new LegacyRecipeSerializer<>(codec, wire, null);
         //?} else {
-        return new RecipeSerializer<>() {
+        /^return new RecipeSerializer<>() {
             @Override
             public MachineRecipe fromJson(net.minecraft.resources.ResourceLocation id, com.google.gson.JsonObject data) {
                 var ingredient = Ingredient.fromJson(data.get("ingredient"));
@@ -136,7 +136,7 @@ public class MachineRecipe extends SingleItemRecipe {
                 encodeLegacy(buffer, recipe);
             }
         };
-        //?}
+        ^///?}
     }
 
     private static void encodeLegacy(net.minecraft.network.FriendlyByteBuf buffer, MachineRecipe recipe) {

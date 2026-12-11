@@ -140,10 +140,10 @@ public class ScrubberRenderer
         // opening spans y4–10, z5–14 on the east face; the quad floats just inside it.
         if (state.hasFilter) {
             //? if >=26.4 {
-            /*float t = Math.clamp(state.fouling, 0.0F, 1.0F);
-            *///?} else {
-            float t = Mth.clamp(state.fouling, 0.0F, 1.0F);
-            //?}
+            float t = Math.clamp(state.fouling, 0.0F, 1.0F);
+            //?} else {
+            /*float t = Mth.clamp(state.fouling, 0.0F, 1.0F);
+            *///?}
             int r = (int) Mth.lerp(t, (FILTER_WHITE >> 16) & 0xFF, A_DARK[0]);
             int g = (int) Mth.lerp(t, (FILTER_WHITE >> 8) & 0xFF, A_DARK[1]);
             int b = (int) Mth.lerp(t, FILTER_WHITE & 0xFF, A_DARK[2]);
@@ -165,10 +165,10 @@ public class ScrubberRenderer
         poseStack.pushPose();
         poseStack.translate(CENTRE_X, CENTRE_Y, z);
         //? if >=26.3 {
-        /*poseStack.rotate(Axis.ZP.rotationDegrees(angle));
-        *///?} else {
-        poseStack.mulPose(Axis.ZP.rotationDegrees(angle));
-        //?}
+        poseStack.rotate(Axis.ZP.rotationDegrees(angle));
+        //?} else {
+        /*poseStack.mulPose(Axis.ZP.rotationDegrees(angle));
+        *///?}
         collector.order(order).submitCustomGeometry(poseStack, RenderTypes.entityCutout(FAN_TEX),
                 (pose, c) -> MachineRenderHelper.face(c, pose, light, 0xFFFFFF, 0, 0, -1,
                         -FAN_R, -FAN_R, 0, 0, 1,

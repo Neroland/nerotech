@@ -140,7 +140,7 @@ public class MachineScreen<T extends MachineMenu> extends AbstractContainerScree
     }
 
     //? if >=26.4 {
-    /*@Override
+    @Override
     public void extractContents(GuiGraphicsExtractor extractor) {
         extractContents(extractor, extractor.mouseX(), extractor.mouseY(), extractor.partialTicks());
     }
@@ -154,8 +154,8 @@ public class MachineScreen<T extends MachineMenu> extends AbstractContainerScree
         // Deferred to the end of the frame on 26.x, so subclasses drawing after super still sit under it.
         emitGaugeTooltip(extractor, mouseX, mouseY);
     }
-    *///?} else if >=26.1 {
-    @Override
+    //?} else if >=26.1 {
+    /*@Override
     public void extractContents(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float partialTick) {
         sampleGauges();
         extractPanel(extractor);
@@ -164,7 +164,7 @@ public class MachineScreen<T extends MachineMenu> extends AbstractContainerScree
         // Deferred to the end of the frame on 26.x, so subclasses drawing after super still sit under it.
         emitGaugeTooltip(extractor, mouseX, mouseY);
     }
-    //?} else {
+    *///?} else {
     /*// Before 26.1 the hull panel is the container background (renderBg) and render() draws the slots.
     // Everything 26.x draws after the slots goes through extractContents, which subclasses extend.
     @Override
@@ -468,11 +468,11 @@ public class MachineScreen<T extends MachineMenu> extends AbstractContainerScree
     /** Emit the gauge tooltip under the mouse, unless an item tooltip owns that spot. */
     private void emitGaugeTooltip(GuiGraphicsExtractor extractor, int mouseX, int mouseY) {
         //? if >=26.4 {
-        /*net.minecraft.client.gui.components.inventory.SlotWidget hoveredWidget = getHoveredSlot();
+        net.minecraft.client.gui.components.inventory.SlotWidget hoveredWidget = getHoveredSlot();
         Slot hovered = hoveredWidget == null ? null : hoveredWidget.slot();
-        *///?} else {
-        Slot hovered = this.hoveredSlot;
-        //?}
+        //?} else {
+        /*Slot hovered = this.hoveredSlot;
+        *///?}
         if (hovered != null && hovered.hasItem()) {
             return;
         }
@@ -561,17 +561,17 @@ public class MachineScreen<T extends MachineMenu> extends AbstractContainerScree
     }
 
     //? if >=26.4 {
-    /*@Override
+    @Override
     protected void extractLabels(GuiGraphicsExtractor extractor) {
         extractLabels(extractor, extractor.mouseX(), extractor.mouseY());
     }
 
     // 26.4 dropped the mouse arguments; subclasses keep extending this three-argument form.
     protected void extractLabels(GuiGraphicsExtractor extractor, int mouseX, int mouseY) {
-    *///?} else {
-    @Override
+    //?} else {
+    /*@Override
     protected void extractLabels(GuiGraphicsExtractor extractor, int mouseX, int mouseY) {
-    //?}
+    *///?}
         extractor.text(this.font, this.title, this.titleLabelX, this.titleLabelY, TITLE, false);
         extractor.text(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY,
                 SUBTLE, false);

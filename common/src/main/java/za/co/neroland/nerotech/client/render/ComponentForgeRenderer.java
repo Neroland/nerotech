@@ -205,10 +205,10 @@ public class ComponentForgeRenderer
         }
         float yaw = (float) Math.atan2(dx, dz);
         //? if >=26.4 {
-        /*float pitch = (float) Math.acos(Math.clamp(dy / length, -1.0F, 1.0F));
-        *///?} else {
-        float pitch = (float) Math.acos(Mth.clamp(dy / length, -1.0F, 1.0F));
-        //?}
+        float pitch = (float) Math.acos(Math.clamp(dy / length, -1.0F, 1.0F));
+        //?} else {
+        /*float pitch = (float) Math.acos(Mth.clamp(dy / length, -1.0F, 1.0F));
+        *///?}
         poseStack.pushPose();
         poseStack.translate(shoulderX, SHOULDER_Y, SHOULDER_Z);
         rotate(poseStack, Axis.YP, yaw);
@@ -229,9 +229,9 @@ public class ComponentForgeRenderer
 
     private static void rotate(PoseStack poseStack, Axis axis, float radians) {
         //? if >=26.3 {
-        /*poseStack.rotate(axis.rotation(radians));
-        *///?} else {
-        poseStack.mulPose(axis.rotation(radians));
-        //?}
+        poseStack.rotate(axis.rotation(radians));
+        //?} else {
+        /*poseStack.mulPose(axis.rotation(radians));
+        *///?}
     }
 }

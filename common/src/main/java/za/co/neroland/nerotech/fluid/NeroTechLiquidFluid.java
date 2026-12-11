@@ -1,7 +1,7 @@
 package za.co.neroland.nerotech.fluid;
 
 //? if >=26.4 {
-/*import net.minecraft.core.BlockPos;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -79,4 +79,4 @@ public class NeroTechLiquidFluid extends FlowingFluid {
         return this.liquid.block().defaultBlockState().setValue(LiquidBlock.LEVEL, getLegacyLevel(state));
     }
 }
-*///?}
+//?}

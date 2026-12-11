@@ -242,7 +242,7 @@ public class AutoCrafterBlockEntity extends NeroTechMachineBlockEntity {
         }
 
         //? if <1.20.5 {
-        @Override
+        /^@Override
         public net.minecraft.core.NonNullList<ItemStack> getItems() {
             var stacks = net.minecraft.core.NonNullList.<ItemStack>create();
             for (int i = 0; i < getContainerSize(); i++) {
@@ -250,7 +250,7 @@ public class AutoCrafterBlockEntity extends NeroTechMachineBlockEntity {
             }
             return stacks;
         }
-        //?}
+        ^///?}
 
         @Override
         public int getWidth() {
