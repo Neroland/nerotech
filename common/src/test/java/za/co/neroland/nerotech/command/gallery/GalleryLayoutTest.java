@@ -112,6 +112,9 @@ class GalleryLayoutTest {
         for (String id : names("items")) {
             entries.add(new GalleryCatalogue.Entry(id, blocks.contains(id)));
         }
+        for (String shared : GalleryCatalogue.CORE_SHARED) {
+            entries.add(new GalleryCatalogue.Entry(shared, false));
+        }
         List<GalleryCatalogue.Chest> chests = GalleryCatalogue.plan(entries);
         assertTrue(chests.size() <= GalleryLayout.CATALOGUE_SLOTS, "catalogue needs " + chests.size() + " chests");
         Set<String> shown = new HashSet<>();
@@ -122,7 +125,9 @@ class GalleryLayoutTest {
                 assertTrue(shown.add(item), "shown twice: " + item);
             }
         }
-        assertEquals(names("items"), new TreeSet<>(shown));
+        Set<String> expected = new TreeSet<>(names("items"));
+        expected.addAll(GalleryCatalogue.CORE_SHARED);
+        assertEquals(expected, new TreeSet<>(shown));
         long catalogueSlots = GalleryLayout.allParts().stream().filter(p -> p.role().startsWith("catalogue.")).count();
         assertEquals(GalleryLayout.CATALOGUE_SLOTS, catalogueSlots);
         // The rack's tools are registered items, and the buckets of the excluded fluid blocks are on display.
