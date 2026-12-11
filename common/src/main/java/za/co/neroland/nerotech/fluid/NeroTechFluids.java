@@ -57,25 +57,25 @@ public final class NeroTechFluids {
     // (26.4 folds the flowing form into the one fluid as a state, so FLOWING_* name the source entry there.)
     public static final RegistrationProvider.RegistryEntry<Fluid> CRYO_COOLANT = liquid(NeroTechLiquid.CRYO_COOLANT, true);
     //? if >=26.4 {
-    /*public static final RegistrationProvider.RegistryEntry<Fluid> FLOWING_CRYO_COOLANT = CRYO_COOLANT;
-    *///?} else {
-    public static final RegistrationProvider.RegistryEntry<Fluid> FLOWING_CRYO_COOLANT =
+    public static final RegistrationProvider.RegistryEntry<Fluid> FLOWING_CRYO_COOLANT = CRYO_COOLANT;
+    //?} else {
+    /*public static final RegistrationProvider.RegistryEntry<Fluid> FLOWING_CRYO_COOLANT =
             liquid(NeroTechLiquid.CRYO_COOLANT, false);
-    //?}
+    *///?}
     public static final RegistrationProvider.RegistryEntry<Fluid> SULFURIC_ACID = liquid(NeroTechLiquid.SULFURIC_ACID, true);
     //? if >=26.4 {
-    /*public static final RegistrationProvider.RegistryEntry<Fluid> FLOWING_SULFURIC_ACID = SULFURIC_ACID;
-    *///?} else {
-    public static final RegistrationProvider.RegistryEntry<Fluid> FLOWING_SULFURIC_ACID =
+    public static final RegistrationProvider.RegistryEntry<Fluid> FLOWING_SULFURIC_ACID = SULFURIC_ACID;
+    //?} else {
+    /*public static final RegistrationProvider.RegistryEntry<Fluid> FLOWING_SULFURIC_ACID =
             liquid(NeroTechLiquid.SULFURIC_ACID, false);
-    //?}
+    *///?}
     public static final RegistrationProvider.RegistryEntry<Fluid> POLYMER_RESIN = liquid(NeroTechLiquid.POLYMER_RESIN, true);
     //? if >=26.4 {
-    /*public static final RegistrationProvider.RegistryEntry<Fluid> FLOWING_POLYMER_RESIN = POLYMER_RESIN;
-    *///?} else {
-    public static final RegistrationProvider.RegistryEntry<Fluid> FLOWING_POLYMER_RESIN =
+    public static final RegistrationProvider.RegistryEntry<Fluid> FLOWING_POLYMER_RESIN = POLYMER_RESIN;
+    //?} else {
+    /*public static final RegistrationProvider.RegistryEntry<Fluid> FLOWING_POLYMER_RESIN =
             liquid(NeroTechLiquid.POLYMER_RESIN, false);
-    //?}
+    *///?}
 
     /** Gas id → transport fluid, for every gas NeroTech declares (canonical ids). */
     private static final java.util.Map<Identifier, RegistrationProvider.RegistryEntry<Fluid>> GAS_FLUIDS = java.util.Map.of(

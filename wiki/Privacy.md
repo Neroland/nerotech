@@ -28,7 +28,7 @@ Nothing below is about you unless the server has switched on one of the opt-in o
 
 ## Map readings
 
-A Multimeter or Survey Scanner reading tells a map mod, on the server and in memory only, which chunks you
+A Multimeter or Deposit Scanner reading tells a map mod, on the server and in memory only, which chunks you
 measured, so its pollution or deposit heat map shows there for you. NeroTech stores nothing about it; the map's
 fields themselves are world data, the same for everyone. See
 [Pollution & Mitigation](Pollution-and-Mitigation.md#pollution-heat-map) and

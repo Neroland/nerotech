@@ -96,10 +96,10 @@ public class CentrifugeRenderer implements BlockEntityRenderer<CentrifugeBlockEn
     /** Rotate about the vertical axis (one place for the version-specific call). */
     static void spinY(PoseStack poseStack, float degrees) {
         //? if >=26.3 {
-        /*poseStack.rotate(Axis.YP.rotationDegrees(degrees));
-        *///?} else {
-        poseStack.mulPose(Axis.YP.rotationDegrees(degrees));
-        //?}
+        poseStack.rotate(Axis.YP.rotationDegrees(degrees));
+        //?} else {
+        /*poseStack.mulPose(Axis.YP.rotationDegrees(degrees));
+        *///?}
     }
 
     @Override

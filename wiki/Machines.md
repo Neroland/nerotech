@@ -146,10 +146,12 @@ fixes it. The numbers are what your own screen already shows; nothing extra is s
 
 ## Upgrade modules
 
-Machines have four upgrade-module slots. Modules are Core upgrade types — **Speed** (more work per
-cycle / faster processing), **Efficiency** (less NE per unit of work), **Capacity** (larger buffer),
-and **Range** — read as aggregate modifiers each tick. NeroTech invents no bespoke upgrade system;
-modules are interchangeable with any machine built on Core's framework. Modules stack with the
+Machines have four upgrade-module slots. The **Speed** (more work per cycle / faster processing),
+**Efficiency** (less NE per unit of work), **Capacity** (larger buffer) and **Range** Modules are
+Neroland Core's (`nerolandcore:*`, crafted as Core's wiki shows), read as aggregate modifiers each
+tick, and fit every machine built on Core's framework in any Nero mod. Anything in Core's
+`neroland:upgrades/*` item tags counts too. NeroTech Speed, Efficiency, Capacity and Range Modules
+from a world saved before NeroTech 0.16.0 turn into Core's when the world loads. Modules stack with the
 machine's [overclock preset](Overclock-Presets.md), and every machine GUI also carries an
 [Analytics tab](Analytics.md) and a [Side Config tab](Side-Config-and-Configurator.md).
 
@@ -165,7 +167,7 @@ Two more modules go in the same slots:
 These two are NeroTech's own modules: Core's upgrade framework holds them like any other card, and
 NeroTech's machines read them.
 
-Tools you carry (the Power Drill, Cutting Lance, Arc Wrench, Multimeter, Survey Scanner, Thermal Goggles
+Tools you carry (the Power Drill, Cutting Lance, Arc Wrench, Multimeter, Deposit Scanner, Thermal Goggles
 and Filter Mask) are on the [Tools](Tools.md) page.
 
 ## Progression

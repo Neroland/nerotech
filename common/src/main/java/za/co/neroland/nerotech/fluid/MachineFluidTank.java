@@ -68,10 +68,10 @@ public final class MachineFluidTank implements NeroFluidStorage {
     /** The source form of a flowing fluid ({@code flowing_water} to {@code water}); others as-is. */
     public static Fluid normalize(Fluid fluid) {
         //? if >=26.4 {
-        /*return fluid; // 26.4: one fluid per liquid, flowing is a state
-        *///?} else {
-        return fluid instanceof FlowingFluid flowing ? flowing.getSource() : fluid;
-        //?}
+        return fluid; // 26.4: one fluid per liquid, flowing is a state
+        //?} else {
+        /*return fluid instanceof FlowingFluid flowing ? flowing.getSource() : fluid;
+        *///?}
     }
 
     @Override

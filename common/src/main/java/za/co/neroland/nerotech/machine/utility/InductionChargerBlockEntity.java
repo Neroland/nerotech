@@ -226,10 +226,10 @@ public class InductionChargerBlockEntity extends NeroTechMachineBlockEntity {
 
     @Override
     //? if >=26.4 {
-    /*public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
-    *///?} else {
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-    //?}
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
+    //?} else {
+    /*public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    *///?}
         CompoundTag tag = super.getUpdateTag(registries);
         tag.putBoolean("IcCharging", this.charging);
         return tag;

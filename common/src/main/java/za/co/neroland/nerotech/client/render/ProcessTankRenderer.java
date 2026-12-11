@@ -104,10 +104,10 @@ public class ProcessTankRenderer implements BlockEntityRenderer<ProcessTankBlock
         }
         state.kind = medium.kind();
         //? if >=26.4 {
-        /*state.fill = Math.clamp(amount / (float) ProcessTankBlockEntity.CAPACITY_MB, 0.0F, 1.0F);
-        *///?} else {
-        state.fill = Mth.clamp(amount / (float) ProcessTankBlockEntity.CAPACITY_MB, 0.0F, 1.0F);
-        //?}
+        state.fill = Math.clamp(amount / (float) ProcessTankBlockEntity.CAPACITY_MB, 0.0F, 1.0F);
+        //?} else {
+        /*state.fill = Mth.clamp(amount / (float) ProcessTankBlockEntity.CAPACITY_MB, 0.0F, 1.0F);
+        *///?}
         Identifier id = Identifier.tryParse(medium.id());
         state.rgb = id == null ? DEFAULT_RGB : mediumColor(id.getPath());
         String column = column(tank.getBlockState());

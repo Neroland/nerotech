@@ -1,4 +1,4 @@
-"""A5 Heat + Extraction sounds: Heat Pipe, Deep Core Drill and the Survey Scanner.
+"""A5 Heat + Extraction sounds: Heat Pipe, Deep Core Drill and the Deposit Scanner.
 
 ``recipe(k, rng)``: ``k`` is the synthesis kit (gen_sounds), ``rng`` is seeded from the event id.
 All three are synthesised here from oscillators and noise; nothing is sampled.

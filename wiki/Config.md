@@ -176,7 +176,7 @@ mode may take).
 | `acceleratorEnergyScale` | `500` | 1 to 1,000,000 | permille scale in the collision energy formula E = 0.5 x speed^2 x scale; collider recipes gate on the resulting joules |
 | `solarDimensionMultipliers` | (empty) | - | per-dimension solar multiplier fallback (nerospace.api planet traits take precedence for known planets when Nerospace is installed): comma-list of dimensionId=multiplier, e.g. nerospace:greenxertz=1.5,nerospace:glacira=0.6 (Earth defaults to 1.0) |
 
-## Virtual deposits (Deep Core Drill / Survey Scanner)
+## Virtual deposits (Deep Core Drill / Deposit Scanner)
 
 | Key | Default | Range | Meaning |
 | --- | --- | --- | --- |
@@ -249,7 +249,7 @@ mode may take).
 | `drillOperationTicks` (new in 0.8.0) | `200` | 20 to 12,000 | ticks one Deep Core Drill operation takes at 1x speed; the deposit is read once per operation |
 | `drillEnergyPerTick` (new in 0.8.0) | `64` | 0 to 100,000 | NE per tick the drill draws while it works, before modules and preset |
 | `drillDepletedRetryTicks` (new in 0.8.0) | `1200` | 20 to 72,000 | ticks a drill waits before it retries a depleted or missing deposit |
-| `surveyScannerCapacity` (new in 0.8.0) | `10000` | 100 to 1,000,000 | NE the Survey Scanner holds |
+| `surveyScannerCapacity` (new in 0.8.0) | `10000` | 100 to 1,000,000 | NE the Deposit Scanner holds |
 | `surveyScannerScanCost` (new in 0.8.0) | `500` | 0 to 1,000,000 | NE one survey costs |
 | `surveyScannerCooldownTicks` (new in 0.8.0) | `40` | 0 to 1,200 | ticks between two surveys with the same scanner |
 

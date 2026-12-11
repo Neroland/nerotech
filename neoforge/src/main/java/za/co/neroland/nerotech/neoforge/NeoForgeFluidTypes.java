@@ -2,26 +2,26 @@ package za.co.neroland.nerotech.neoforge;
 
 // NeoForge 26.4 has no FluidType: the fluids carry their traits in Fluid.Properties (NeoForgeFluidHelper).
 //? if <26.4 {
-import net.minecraft.resources.Identifier;
+/*import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 //? if <26.1 {
-/*import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
-*///?}
+/^import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+^///?}
 
 import za.co.neroland.nerotech.NeroTechCommon;
 import za.co.neroland.nerotech.fluid.NeroTechLiquid;
 import za.co.neroland.nerotech.gas.NeroTechGases;
 import za.co.neroland.nerotech.registry.RegistrationProvider;
 
-/**
+/^*
  * The {@link FluidType}s behind NeroTech's gas fluids on NeoForge. A gas is never placed in the
  * world, so the properties only have to describe something light and unswimmable — the type exists
  * because NeoForge requires one per fluid, and because it carries the display name and the client
  * render extensions.
  *
  * <p>Created from the NeoForge entry point before the DeferredRegisters are flushed to the mod bus.
- */
+ ^/
 public final class NeoForgeFluidTypes {
 
     private static final RegistrationProvider<FluidType> TYPES =
@@ -33,10 +33,10 @@ public final class NeoForgeFluidTypes {
     public static final RegistrationProvider.RegistryEntry<FluidType> OXYGEN =
             TYPES.register("oxygen", key -> gasType("oxygen"));
 
-    /** 0.8.0 gases, keyed by canonical gas id (hydrogen and oxygen keep their own fields above). */
+    /^* 0.8.0 gases, keyed by canonical gas id (hydrogen and oxygen keep their own fields above). ^/
     private static final java.util.Map<Identifier, RegistrationProvider.RegistryEntry<FluidType>> GAS_TYPES =
             new java.util.HashMap<>();
-    /** 0.8.0 liquids. */
+    /^* 0.8.0 liquids. ^/
     private static final java.util.Map<NeroTechLiquid, RegistrationProvider.RegistryEntry<FluidType>> LIQUID_TYPES =
             new java.util.EnumMap<>(NeroTechLiquid.class);
 
@@ -56,22 +56,22 @@ public final class NeoForgeFluidTypes {
     private NeoForgeFluidTypes() {
     }
 
-    /** Force class-load so the types register. */
+    /^* Force class-load so the types register. ^/
     public static void init() {
     }
 
-    /** The type for one of NeroTech's gases; hydrogen is the fallback for anything unknown. */
+    /^* The type for one of NeroTech's gases; hydrogen is the fallback for anything unknown. ^/
     public static FluidType forGas(Identifier gas) {
         RegistrationProvider.RegistryEntry<FluidType> entry = GAS_TYPES.get(NeroTechGases.canonical(gas));
         return entry == null ? HYDROGEN.get() : entry.get();
     }
 
-    /** The type of one of NeroTech's liquids. */
+    /^* The type of one of NeroTech's liquids. ^/
     public static FluidType forLiquid(NeroTechLiquid liquid) {
         return LIQUID_TYPES.get(liquid).get();
     }
 
-    /** Every gas type entry (for the client's pre-26.1 render extensions). */
+    /^* Every gas type entry (for the client's pre-26.1 render extensions). ^/
     public static java.util.Map<Identifier, RegistrationProvider.RegistryEntry<FluidType>> gasTypes() {
         return java.util.Collections.unmodifiableMap(GAS_TYPES);
     }
@@ -98,17 +98,17 @@ public final class NeoForgeFluidTypes {
         //? if >=1.21 {
         return new FluidType(properties);
         //?} else {
-        /*return new FluidType(properties) {
+        /^return new FluidType(properties) {
             @Override
             public void initializeClient(java.util.function.Consumer<IClientFluidTypeExtensions> consumer) {
                 consumer.accept(textureExtensions(name));
             }
         };
-        *///?}
+        ^///?}
     }
 
     //? if <26.1 {
-    /*static IClientFluidTypeExtensions textureExtensions(String name) {
+    /^static IClientFluidTypeExtensions textureExtensions(String name) {
         Identifier still = Identifier.fromNamespaceAndPath(NeroTechCommon.MOD_ID, "block/" + name + "_still");
         Identifier flowing = Identifier.fromNamespaceAndPath(NeroTechCommon.MOD_ID, "block/" + name + "_flow");
         return new IClientFluidTypeExtensions() {
@@ -123,6 +123,6 @@ public final class NeoForgeFluidTypes {
             }
         };
     }
-    *///?}
+    ^///?}
 }
-//?}
+*///?}

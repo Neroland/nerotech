@@ -301,11 +301,11 @@ public class ProcessingScreen<T extends ProcessingMenu> extends MachineScreen<T>
             return lines;
         }
         //? if >=26.4 {
-        /*net.minecraft.client.gui.components.inventory.SlotWidget hoveredWidget = getHoveredSlot();
+        net.minecraft.client.gui.components.inventory.SlotWidget hoveredWidget = getHoveredSlot();
         Slot hovered = hoveredWidget == null ? null : hoveredWidget.slot();
-        *///?} else {
-        Slot hovered = this.hoveredSlot;
-        //?}
+        //?} else {
+        /*Slot hovered = this.hoveredSlot;
+        *///?}
         ProcessingSpec spec = this.layout.spec();
         if (hovered != null && !hovered.hasItem() && hovered.index < spec.slotCount()) {
             if (hovered.index == spec.catalystSlot()) {

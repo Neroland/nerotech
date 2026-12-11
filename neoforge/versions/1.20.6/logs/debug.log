@@ -1,12 +1,12 @@
-[28Nov2026 09:48:19.776] [Test worker/WARN] [Neroland Core/]: [Neroland Core] Data eraser 'za.co.neroland.nerolandcore.data.ErasureConformance$$Lambda/0x0000024590351448' failed during erasure; continuing with the rest. This player's data may be only partially erased.
+[11Dec2026 20:33:48.041] [Test worker/WARN] [Neroland Core/]: [Neroland Core] Data eraser 'za.co.neroland.nerolandcore.data.ErasureConformance$$Lambda/0x000002f05236e228' failed during erasure; continuing with the rest. This player's data may be only partially erased.
 java.lang.IllegalStateException: ErasureConformance canary: deliberate failure, safe to ignore
-	at za.co.neroland.nerolandcore.data.ErasureConformance.lambda$checkFailureIsolation$1(ErasureConformance.java:284) ~[nerolandcore-neoforge-1.20.6-1.25.0.jar:?]
-	at za.co.neroland.nerolandcore.data.PlayerDataErasure.eraseAll(PlayerDataErasure.java:124) ~[nerolandcore-neoforge-1.20.6-1.25.0.jar:?]
-	at za.co.neroland.nerolandcore.data.PlayerDataErasure.eraseAndReport(PlayerDataErasure.java:113) ~[nerolandcore-neoforge-1.20.6-1.25.0.jar:?]
-	at za.co.neroland.nerolandcore.data.PlayerDataErasure.erase(PlayerDataErasure.java:95) ~[nerolandcore-neoforge-1.20.6-1.25.0.jar:?]
-	at za.co.neroland.nerolandcore.data.ErasureConformance.checkFailureIsolation(ErasureConformance.java:299) ~[nerolandcore-neoforge-1.20.6-1.25.0.jar:?]
-	at za.co.neroland.nerolandcore.data.ErasureConformance.run(ErasureConformance.java:204) ~[nerolandcore-neoforge-1.20.6-1.25.0.jar:?]
-	at za.co.neroland.nerolandcore.data.ErasureConformance.verify(ErasureConformance.java:160) ~[nerolandcore-neoforge-1.20.6-1.25.0.jar:?]
+	at za.co.neroland.nerolandcore.data.ErasureConformance.lambda$checkFailureIsolation$1(ErasureConformance.java:284) ~[nerolandcore-neoforge-1.20.6-1.33.0.jar:?]
+	at za.co.neroland.nerolandcore.data.PlayerDataErasure.eraseAll(PlayerDataErasure.java:124) ~[nerolandcore-neoforge-1.20.6-1.33.0.jar:?]
+	at za.co.neroland.nerolandcore.data.PlayerDataErasure.eraseAndReport(PlayerDataErasure.java:113) ~[nerolandcore-neoforge-1.20.6-1.33.0.jar:?]
+	at za.co.neroland.nerolandcore.data.PlayerDataErasure.erase(PlayerDataErasure.java:95) ~[nerolandcore-neoforge-1.20.6-1.33.0.jar:?]
+	at za.co.neroland.nerolandcore.data.ErasureConformance.checkFailureIsolation(ErasureConformance.java:299) ~[nerolandcore-neoforge-1.20.6-1.33.0.jar:?]
+	at za.co.neroland.nerolandcore.data.ErasureConformance.run(ErasureConformance.java:204) ~[nerolandcore-neoforge-1.20.6-1.33.0.jar:?]
+	at za.co.neroland.nerolandcore.data.ErasureConformance.verify(ErasureConformance.java:160) ~[nerolandcore-neoforge-1.20.6-1.33.0.jar:?]
 	at za.co.neroland.nerotech.compliance.ErasureConformanceTest.erasurePurgesEveryPlayerStore(ErasureConformanceTest.java:71) ~[test/:?]
 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
 	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
@@ -99,17 +99,17 @@ java.lang.IllegalStateException: ErasureConformance canary: deliberate failure, 
 	at org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:72) [gradle-worker-main-9.9.1.jar:9.9.1]
 	at worker.org.gradle.process.internal.worker.GradleWorkerMain.run(GradleWorkerMain.java:69) [gradle-worker.jar:?]
 	at worker.org.gradle.process.internal.worker.GradleWorkerMain.main(GradleWorkerMain.java:74) [gradle-worker.jar:?]
-[28Nov2026 09:48:19.825] [Test worker/WARN] [Neroland Core/]: [Neroland Core] Player data erasure INCOMPLETE: 1 of 6 systems failed.
-[28Nov2026 09:48:19.827] [Test worker/INFO] [Neroland Core/]: [Neroland Core] Player data erased on request (3 systems).
-[28Nov2026 09:48:20.926] [Test worker/WARN] [Neroland Core/]: [Neroland Core] Data eraser 'za.co.neroland.nerolandcore.data.ErasureConformance$$Lambda/0x0000024590351448' failed during erasure; continuing with the rest. This player's data may be only partially erased.
+[11Dec2026 20:33:48.068] [Test worker/WARN] [Neroland Core/]: [Neroland Core] Player data erasure INCOMPLETE: 1 of 6 systems failed.
+[11Dec2026 20:33:48.071] [Test worker/INFO] [Neroland Core/]: [Neroland Core] Player data erased on request (3 systems).
+[11Dec2026 20:33:49.062] [Test worker/WARN] [Neroland Core/]: [Neroland Core] Data eraser 'za.co.neroland.nerolandcore.data.ErasureConformance$$Lambda/0x000002f05236e228' failed during erasure; continuing with the rest. This player's data may be only partially erased.
 java.lang.IllegalStateException: ErasureConformance canary: deliberate failure, safe to ignore
-	at za.co.neroland.nerolandcore.data.ErasureConformance.lambda$checkFailureIsolation$1(ErasureConformance.java:284) ~[nerolandcore-neoforge-1.20.6-1.25.0.jar:?]
-	at za.co.neroland.nerolandcore.data.PlayerDataErasure.eraseAll(PlayerDataErasure.java:124) ~[nerolandcore-neoforge-1.20.6-1.25.0.jar:?]
-	at za.co.neroland.nerolandcore.data.PlayerDataErasure.eraseAndReport(PlayerDataErasure.java:113) ~[nerolandcore-neoforge-1.20.6-1.25.0.jar:?]
-	at za.co.neroland.nerolandcore.data.PlayerDataErasure.erase(PlayerDataErasure.java:95) ~[nerolandcore-neoforge-1.20.6-1.25.0.jar:?]
-	at za.co.neroland.nerolandcore.data.ErasureConformance.checkFailureIsolation(ErasureConformance.java:299) ~[nerolandcore-neoforge-1.20.6-1.25.0.jar:?]
-	at za.co.neroland.nerolandcore.data.ErasureConformance.run(ErasureConformance.java:204) ~[nerolandcore-neoforge-1.20.6-1.25.0.jar:?]
-	at za.co.neroland.nerolandcore.data.ErasureConformance.verify(ErasureConformance.java:160) ~[nerolandcore-neoforge-1.20.6-1.25.0.jar:?]
+	at za.co.neroland.nerolandcore.data.ErasureConformance.lambda$checkFailureIsolation$1(ErasureConformance.java:284) ~[nerolandcore-neoforge-1.20.6-1.33.0.jar:?]
+	at za.co.neroland.nerolandcore.data.PlayerDataErasure.eraseAll(PlayerDataErasure.java:124) ~[nerolandcore-neoforge-1.20.6-1.33.0.jar:?]
+	at za.co.neroland.nerolandcore.data.PlayerDataErasure.eraseAndReport(PlayerDataErasure.java:113) ~[nerolandcore-neoforge-1.20.6-1.33.0.jar:?]
+	at za.co.neroland.nerolandcore.data.PlayerDataErasure.erase(PlayerDataErasure.java:95) ~[nerolandcore-neoforge-1.20.6-1.33.0.jar:?]
+	at za.co.neroland.nerolandcore.data.ErasureConformance.checkFailureIsolation(ErasureConformance.java:299) ~[nerolandcore-neoforge-1.20.6-1.33.0.jar:?]
+	at za.co.neroland.nerolandcore.data.ErasureConformance.run(ErasureConformance.java:204) ~[nerolandcore-neoforge-1.20.6-1.33.0.jar:?]
+	at za.co.neroland.nerolandcore.data.ErasureConformance.verify(ErasureConformance.java:160) ~[nerolandcore-neoforge-1.20.6-1.33.0.jar:?]
 	at za.co.neroland.nerotech.link.LinkMemoryErasureTest.erasureDropsInMemoryLinkState(LinkMemoryErasureTest.java:33) ~[test/:?]
 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
 	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
@@ -202,61 +202,83 @@ java.lang.IllegalStateException: ErasureConformance canary: deliberate failure, 
 	at org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:72) [gradle-worker-main-9.9.1.jar:9.9.1]
 	at worker.org.gradle.process.internal.worker.GradleWorkerMain.run(GradleWorkerMain.java:69) [gradle-worker.jar:?]
 	at worker.org.gradle.process.internal.worker.GradleWorkerMain.main(GradleWorkerMain.java:74) [gradle-worker.jar:?]
-[28Nov2026 09:48:20.932] [Test worker/WARN] [Neroland Core/]: [Neroland Core] Player data erasure INCOMPLETE: 1 of 6 systems failed.
-[28Nov2026 09:48:20.933] [Test worker/INFO] [Neroland Core/]: [Neroland Core] Player data erased on request (3 systems).
-[28Nov2026 09:48:20.949] [Test worker/DEBUG] [NeroTech/]: Loaded service IPlatformHelper -> za.co.neroland.nerotech.platform.NeoForgePlatformHelper
-[28Nov2026 09:48:20.953] [Test worker/DEBUG] [NeroTech/]: Loaded service INetworkHelper -> za.co.neroland.nerotech.neoforge.NeoForgeNetwork
-[28Nov2026 09:48:20.986] [Test worker/DEBUG] [NeroTech/]: Loaded service IFluidHelper -> za.co.neroland.nerotech.platform.NeoForgeFluidHelper
-[28Nov2026 09:48:20.989] [Test worker/INFO] [Neroland Core/]: [Neroland Core] NeroLink module 'nerotech' registered a snapshot provider (schema 2, 5 section(s)).
-[28Nov2026 09:48:20.990] [Test worker/INFO] [Neroland Core/]: [Neroland Core] NeroLink module 'nerotech' registered an action handler (2 action(s)).
-[28Nov2026 09:48:21.013] [Test worker/WARN] [Neroland Core/]: [Neroland Core] NeroLink snapshot provider for module 'nerotech' replaced.
-[28Nov2026 09:48:21.013] [Test worker/INFO] [Neroland Core/]: [Neroland Core] NeroLink module 'nerotech' registered a snapshot provider (schema 2, 5 section(s)).
-[28Nov2026 09:48:21.013] [Test worker/WARN] [Neroland Core/]: [Neroland Core] NeroLink action handler for module 'nerotech' replaced.
-[28Nov2026 09:48:21.014] [Test worker/INFO] [Neroland Core/]: [Neroland Core] NeroLink module 'nerotech' registered an action handler (2 action(s)).
-[28Nov2026 09:48:21.035] [Test worker/WARN] [Neroland Core/]: [Neroland Core] NeroLink snapshot provider for module 'nerotech' replaced.
-[28Nov2026 09:48:21.036] [Test worker/INFO] [Neroland Core/]: [Neroland Core] NeroLink module 'nerotech' registered a snapshot provider (schema 2, 5 section(s)).
-[28Nov2026 09:48:21.037] [Test worker/WARN] [Neroland Core/]: [Neroland Core] NeroLink action handler for module 'nerotech' replaced.
-[28Nov2026 09:48:21.037] [Test worker/INFO] [Neroland Core/]: [Neroland Core] NeroLink module 'nerotech' registered an action handler (2 action(s)).
-[28Nov2026 09:48:21.114] [Test worker/INFO] [Neroland Core/]: [Neroland Core] Player data erased on request (4 systems).
-[28Nov2026 09:48:22.387] [Test worker/INFO] [Neroland Core/]: [Neroland Core] Map layer provider 'nerotech' registered (1 layer(s)).
-[28Nov2026 09:48:22.421] [Test worker/INFO] [Neroland Core/]: [Neroland Core] Player data erased on request (5 systems).
-[28Nov2026 09:48:22.621] [Test worker/DEBUG] [io.netty.util.internal.logging.InternalLoggerFactory/]: Using SLF4J as the default logging framework
-[28Nov2026 09:48:22.624] [Test worker/DEBUG] [io.netty.util.ResourceLeakDetector/]: -Dio.netty.leakDetection.level: simple
-[28Nov2026 09:48:22.625] [Test worker/DEBUG] [io.netty.util.ResourceLeakDetector/]: -Dio.netty.leakDetection.targetRecords: 4
-[28Nov2026 09:48:22.659] [Test worker/DEBUG] [io.netty.util.internal.PlatformDependent0/]: -Dio.netty.noUnsafe: false
-[28Nov2026 09:48:22.659] [Test worker/DEBUG] [io.netty.util.internal.PlatformDependent0/]: Java version: 21
-[28Nov2026 09:48:22.661] [Test worker/DEBUG] [io.netty.util.internal.PlatformDependent0/]: sun.misc.Unsafe.theUnsafe: available
-[28Nov2026 09:48:22.662] [Test worker/DEBUG] [io.netty.util.internal.PlatformDependent0/]: sun.misc.Unsafe.copyMemory: available
-[28Nov2026 09:48:22.662] [Test worker/DEBUG] [io.netty.util.internal.PlatformDependent0/]: sun.misc.Unsafe.storeFence: available
-[28Nov2026 09:48:22.663] [Test worker/DEBUG] [io.netty.util.internal.PlatformDependent0/]: java.nio.Buffer.address: available
-[28Nov2026 09:48:22.664] [Test worker/DEBUG] [io.netty.util.internal.PlatformDependent0/]: java.nio.Bits.unaligned: available, true
-[28Nov2026 09:48:22.667] [Test worker/DEBUG] [io.netty.util.internal.PlatformDependent0/]: java.nio.DirectByteBuffer.<init>(long, {int,long}): unavailable
-[28Nov2026 09:48:22.667] [Test worker/DEBUG] [io.netty.util.internal.PlatformDependent/]: sun.misc.Unsafe: available
-[28Nov2026 09:48:22.667] [Test worker/DEBUG] [io.netty.util.internal.PlatformDependent/]: maxDirectMemory: 536870912 bytes (maybe)
-[28Nov2026 09:48:22.668] [Test worker/DEBUG] [io.netty.util.internal.PlatformDependent/]: -Dio.netty.tmpdir: C:\Users\dario\AppData\Local\Temp (java.io.tmpdir)
-[28Nov2026 09:48:22.668] [Test worker/DEBUG] [io.netty.util.internal.PlatformDependent/]: -Dio.netty.bitMode: 64 (sun.arch.data.model)
-[28Nov2026 09:48:22.669] [Test worker/DEBUG] [io.netty.util.internal.PlatformDependent/]: Platform: Windows
-[28Nov2026 09:48:22.670] [Test worker/DEBUG] [io.netty.util.internal.PlatformDependent/]: -Dio.netty.maxDirectMemory: -1 bytes
-[28Nov2026 09:48:22.670] [Test worker/DEBUG] [io.netty.util.internal.PlatformDependent/]: -Dio.netty.uninitializedArrayAllocationThreshold: -1
-[28Nov2026 09:48:22.671] [Test worker/DEBUG] [io.netty.util.internal.CleanerJava9/]: java.nio.ByteBuffer.cleaner(): available
-[28Nov2026 09:48:22.672] [Test worker/DEBUG] [io.netty.util.internal.PlatformDependent/]: -Dio.netty.noPreferDirect: false
-[28Nov2026 09:48:22.681] [Test worker/DEBUG] [io.netty.buffer.AbstractByteBuf/]: -Dio.netty.buffer.checkAccessible: true
-[28Nov2026 09:48:22.682] [Test worker/DEBUG] [io.netty.buffer.AbstractByteBuf/]: -Dio.netty.buffer.checkBounds: true
-[28Nov2026 09:48:22.683] [Test worker/DEBUG] [io.netty.util.ResourceLeakDetectorFactory/]: Loaded default ResourceLeakDetector: io.netty.util.ResourceLeakDetector@54a2d96e
-[28Nov2026 09:48:22.690] [Test worker/DEBUG] [io.netty.util.internal.InternalThreadLocalMap/]: -Dio.netty.threadLocalMap.stringBuilder.initialSize: 1024
-[28Nov2026 09:48:22.690] [Test worker/DEBUG] [io.netty.util.internal.InternalThreadLocalMap/]: -Dio.netty.threadLocalMap.stringBuilder.maxSize: 4096
-[28Nov2026 09:48:22.694] [Test worker/DEBUG] [io.netty.buffer.PooledByteBufAllocator/]: -Dio.netty.allocator.numHeapArenas: 21
-[28Nov2026 09:48:22.694] [Test worker/DEBUG] [io.netty.buffer.PooledByteBufAllocator/]: -Dio.netty.allocator.numDirectArenas: 21
-[28Nov2026 09:48:22.694] [Test worker/DEBUG] [io.netty.buffer.PooledByteBufAllocator/]: -Dio.netty.allocator.pageSize: 8192
-[28Nov2026 09:48:22.694] [Test worker/DEBUG] [io.netty.buffer.PooledByteBufAllocator/]: -Dio.netty.allocator.maxOrder: 9
-[28Nov2026 09:48:22.694] [Test worker/DEBUG] [io.netty.buffer.PooledByteBufAllocator/]: -Dio.netty.allocator.chunkSize: 4194304
-[28Nov2026 09:48:22.694] [Test worker/DEBUG] [io.netty.buffer.PooledByteBufAllocator/]: -Dio.netty.allocator.smallCacheSize: 256
-[28Nov2026 09:48:22.695] [Test worker/DEBUG] [io.netty.buffer.PooledByteBufAllocator/]: -Dio.netty.allocator.normalCacheSize: 64
-[28Nov2026 09:48:22.695] [Test worker/DEBUG] [io.netty.buffer.PooledByteBufAllocator/]: -Dio.netty.allocator.maxCachedBufferCapacity: 32768
-[28Nov2026 09:48:22.695] [Test worker/DEBUG] [io.netty.buffer.PooledByteBufAllocator/]: -Dio.netty.allocator.cacheTrimInterval: 8192
-[28Nov2026 09:48:22.695] [Test worker/DEBUG] [io.netty.buffer.PooledByteBufAllocator/]: -Dio.netty.allocator.cacheTrimIntervalMillis: 0
-[28Nov2026 09:48:22.695] [Test worker/DEBUG] [io.netty.buffer.PooledByteBufAllocator/]: -Dio.netty.allocator.useCacheForAllThreads: false
-[28Nov2026 09:48:22.695] [Test worker/DEBUG] [io.netty.buffer.PooledByteBufAllocator/]: -Dio.netty.allocator.maxCachedByteBuffersPerChunk: 1023
-[28Nov2026 09:48:22.705] [Test worker/DEBUG] [io.netty.buffer.ByteBufUtil/]: -Dio.netty.allocator.type: pooled
-[28Nov2026 09:48:22.706] [Test worker/DEBUG] [io.netty.buffer.ByteBufUtil/]: -Dio.netty.threadLocalDirectBufferSize: 0
-[28Nov2026 09:48:22.706] [Test worker/DEBUG] [io.netty.buffer.ByteBufUtil/]: -Dio.netty.maxThreadLocalCharBufferSize: 16384
+[11Dec2026 20:33:49.068] [Test worker/WARN] [Neroland Core/]: [Neroland Core] Player data erasure INCOMPLETE: 1 of 6 systems failed.
+[11Dec2026 20:33:49.068] [Test worker/INFO] [Neroland Core/]: [Neroland Core] Player data erased on request (3 systems).
+[11Dec2026 20:33:49.102] [Test worker/DEBUG] [NeroTech/]: Loaded service IPlatformHelper -> za.co.neroland.nerotech.platform.NeoForgePlatformHelper
+[11Dec2026 20:33:49.112] [Test worker/DEBUG] [NeroTech/]: Loaded service INetworkHelper -> za.co.neroland.nerotech.neoforge.NeoForgeNetwork
+[11Dec2026 20:33:49.161] [Test worker/DEBUG] [NeroTech/]: Loaded service IFluidHelper -> za.co.neroland.nerotech.platform.NeoForgeFluidHelper
+[11Dec2026 20:33:49.163] [Test worker/INFO] [Neroland Core/]: [Neroland Core] NeroLink module 'nerotech' registered a snapshot provider (schema 2, 5 section(s)).
+[11Dec2026 20:33:49.164] [Test worker/INFO] [Neroland Core/]: [Neroland Core] NeroLink module 'nerotech' registered an action handler (2 action(s)).
+[11Dec2026 20:33:49.207] [Test worker/WARN] [Neroland Core/]: [Neroland Core] NeroLink snapshot provider for module 'nerotech' replaced.
+[11Dec2026 20:33:49.209] [Test worker/INFO] [Neroland Core/]: [Neroland Core] NeroLink module 'nerotech' registered a snapshot provider (schema 2, 5 section(s)).
+[11Dec2026 20:33:49.209] [Test worker/WARN] [Neroland Core/]: [Neroland Core] NeroLink action handler for module 'nerotech' replaced.
+[11Dec2026 20:33:49.210] [Test worker/INFO] [Neroland Core/]: [Neroland Core] NeroLink module 'nerotech' registered an action handler (2 action(s)).
+[11Dec2026 20:33:49.237] [Test worker/WARN] [Neroland Core/]: [Neroland Core] NeroLink snapshot provider for module 'nerotech' replaced.
+[11Dec2026 20:33:49.238] [Test worker/INFO] [Neroland Core/]: [Neroland Core] NeroLink module 'nerotech' registered a snapshot provider (schema 2, 5 section(s)).
+[11Dec2026 20:33:49.239] [Test worker/WARN] [Neroland Core/]: [Neroland Core] NeroLink action handler for module 'nerotech' replaced.
+[11Dec2026 20:33:49.239] [Test worker/INFO] [Neroland Core/]: [Neroland Core] NeroLink module 'nerotech' registered an action handler (2 action(s)).
+[11Dec2026 20:33:49.281] [Test worker/INFO] [Neroland Core/]: [Neroland Core] Player data erased on request (4 systems).
+[11Dec2026 20:33:50.714] [Test worker/INFO] [Neroland Core/]: [Neroland Core] Map layer provider 'nerotech' registered (1 layer(s)).
+[11Dec2026 20:33:50.718] [Test worker/WARN] [Neroland Core/]: [Neroland Core] Map layer provider for 'nerotech' replaced.
+[11Dec2026 20:33:50.719] [Test worker/INFO] [Neroland Core/]: [Neroland Core] Map layer provider 'nerotech' registered (1 layer(s)).
+[11Dec2026 20:33:50.722] [Test worker/WARN] [Neroland Core/]: [Neroland Core] Map layer provider for 'nerotech' replaced.
+[11Dec2026 20:33:50.723] [Test worker/INFO] [Neroland Core/]: [Neroland Core] Map layer provider 'nerotech' registered (1 layer(s)).
+[11Dec2026 20:33:50.823] [Test worker/WARN] [Neroland Core/]: [Neroland Core] Map layer provider for 'nerotech' replaced.
+[11Dec2026 20:33:50.825] [Test worker/INFO] [Neroland Core/]: [Neroland Core] Map layer provider 'nerotech' registered (1 layer(s)).
+[11Dec2026 20:33:50.835] [Test worker/WARN] [Neroland Core/]: [Neroland Core] Map layer provider for 'nerotech' replaced.
+[11Dec2026 20:33:50.836] [Test worker/INFO] [Neroland Core/]: [Neroland Core] Map layer provider 'nerotech' registered (1 layer(s)).
+[11Dec2026 20:33:50.840] [Test worker/WARN] [Neroland Core/]: [Neroland Core] Map layer provider for 'nerotech' replaced.
+[11Dec2026 20:33:50.842] [Test worker/INFO] [Neroland Core/]: [Neroland Core] Map layer provider 'nerotech' registered (1 layer(s)).
+[11Dec2026 20:33:50.865] [Test worker/WARN] [Neroland Core/]: [Neroland Core] Map layer provider for 'nerotech' replaced.
+[11Dec2026 20:33:50.866] [Test worker/INFO] [Neroland Core/]: [Neroland Core] Map layer provider 'nerotech' registered (1 layer(s)).
+[11Dec2026 20:33:50.876] [Test worker/WARN] [Neroland Core/]: [Neroland Core] Map layer provider for 'nerotech' replaced.
+[11Dec2026 20:33:50.877] [Test worker/INFO] [Neroland Core/]: [Neroland Core] Map layer provider 'nerotech' registered (1 layer(s)).
+[11Dec2026 20:33:50.887] [Test worker/WARN] [Neroland Core/]: [Neroland Core] Map layer provider for 'nerotech' replaced.
+[11Dec2026 20:33:50.887] [Test worker/INFO] [Neroland Core/]: [Neroland Core] Map layer provider 'nerotech' registered (1 layer(s)).
+[11Dec2026 20:33:50.893] [Test worker/WARN] [Neroland Core/]: [Neroland Core] Map layer provider for 'nerotech' replaced.
+[11Dec2026 20:33:50.893] [Test worker/INFO] [Neroland Core/]: [Neroland Core] Map layer provider 'nerotech' registered (1 layer(s)).
+[11Dec2026 20:33:50.937] [Test worker/WARN] [Neroland Core/]: [Neroland Core] Map layer provider for 'nerotech' replaced.
+[11Dec2026 20:33:50.937] [Test worker/INFO] [Neroland Core/]: [Neroland Core] Map layer provider 'nerotech' registered (1 layer(s)).
+[11Dec2026 20:33:50.939] [Test worker/WARN] [Neroland Core/]: [Neroland Core] Map layer provider for 'nerotech' replaced.
+[11Dec2026 20:33:50.940] [Test worker/INFO] [Neroland Core/]: [Neroland Core] Map layer provider 'nerotech' registered (1 layer(s)).
+[11Dec2026 20:33:50.961] [Test worker/INFO] [Neroland Core/]: [Neroland Core] Player data erased on request (5 systems).
+[11Dec2026 20:33:51.339] [Test worker/DEBUG] [io.netty.util.internal.logging.InternalLoggerFactory/]: Using SLF4J as the default logging framework
+[11Dec2026 20:33:51.344] [Test worker/DEBUG] [io.netty.util.ResourceLeakDetector/]: -Dio.netty.leakDetection.level: simple
+[11Dec2026 20:33:51.344] [Test worker/DEBUG] [io.netty.util.ResourceLeakDetector/]: -Dio.netty.leakDetection.targetRecords: 4
+[11Dec2026 20:33:51.384] [Test worker/DEBUG] [io.netty.util.internal.PlatformDependent0/]: -Dio.netty.noUnsafe: false
+[11Dec2026 20:33:51.386] [Test worker/DEBUG] [io.netty.util.internal.PlatformDependent0/]: Java version: 21
+[11Dec2026 20:33:51.388] [Test worker/DEBUG] [io.netty.util.internal.PlatformDependent0/]: sun.misc.Unsafe.theUnsafe: available
+[11Dec2026 20:33:51.393] [Test worker/DEBUG] [io.netty.util.internal.PlatformDependent0/]: sun.misc.Unsafe.copyMemory: available
+[11Dec2026 20:33:51.397] [Test worker/DEBUG] [io.netty.util.internal.PlatformDependent0/]: sun.misc.Unsafe.storeFence: available
+[11Dec2026 20:33:51.397] [Test worker/DEBUG] [io.netty.util.internal.PlatformDependent0/]: java.nio.Buffer.address: available
+[11Dec2026 20:33:51.402] [Test worker/DEBUG] [io.netty.util.internal.PlatformDependent0/]: java.nio.Bits.unaligned: available, true
+[11Dec2026 20:33:51.404] [Test worker/DEBUG] [io.netty.util.internal.PlatformDependent0/]: java.nio.DirectByteBuffer.<init>(long, {int,long}): unavailable
+[11Dec2026 20:33:51.404] [Test worker/DEBUG] [io.netty.util.internal.PlatformDependent/]: sun.misc.Unsafe: available
+[11Dec2026 20:33:51.406] [Test worker/DEBUG] [io.netty.util.internal.PlatformDependent/]: maxDirectMemory: 536870912 bytes (maybe)
+[11Dec2026 20:33:51.407] [Test worker/DEBUG] [io.netty.util.internal.PlatformDependent/]: -Dio.netty.tmpdir: C:\Users\dario\AppData\Local\Temp (java.io.tmpdir)
+[11Dec2026 20:33:51.407] [Test worker/DEBUG] [io.netty.util.internal.PlatformDependent/]: -Dio.netty.bitMode: 64 (sun.arch.data.model)
+[11Dec2026 20:33:51.412] [Test worker/DEBUG] [io.netty.util.internal.PlatformDependent/]: Platform: Windows
+[11Dec2026 20:33:51.413] [Test worker/DEBUG] [io.netty.util.internal.PlatformDependent/]: -Dio.netty.maxDirectMemory: -1 bytes
+[11Dec2026 20:33:51.413] [Test worker/DEBUG] [io.netty.util.internal.PlatformDependent/]: -Dio.netty.uninitializedArrayAllocationThreshold: -1
+[11Dec2026 20:33:51.416] [Test worker/DEBUG] [io.netty.util.internal.CleanerJava9/]: java.nio.ByteBuffer.cleaner(): available
+[11Dec2026 20:33:51.416] [Test worker/DEBUG] [io.netty.util.internal.PlatformDependent/]: -Dio.netty.noPreferDirect: false
+[11Dec2026 20:33:51.450] [Test worker/DEBUG] [io.netty.buffer.AbstractByteBuf/]: -Dio.netty.buffer.checkAccessible: true
+[11Dec2026 20:33:51.450] [Test worker/DEBUG] [io.netty.buffer.AbstractByteBuf/]: -Dio.netty.buffer.checkBounds: true
+[11Dec2026 20:33:51.452] [Test worker/DEBUG] [io.netty.util.ResourceLeakDetectorFactory/]: Loaded default ResourceLeakDetector: io.netty.util.ResourceLeakDetector@7fad214a
+[11Dec2026 20:33:51.462] [Test worker/DEBUG] [io.netty.util.internal.InternalThreadLocalMap/]: -Dio.netty.threadLocalMap.stringBuilder.initialSize: 1024
+[11Dec2026 20:33:51.462] [Test worker/DEBUG] [io.netty.util.internal.InternalThreadLocalMap/]: -Dio.netty.threadLocalMap.stringBuilder.maxSize: 4096
+[11Dec2026 20:33:51.467] [Test worker/DEBUG] [io.netty.buffer.PooledByteBufAllocator/]: -Dio.netty.allocator.numHeapArenas: 21
+[11Dec2026 20:33:51.468] [Test worker/DEBUG] [io.netty.buffer.PooledByteBufAllocator/]: -Dio.netty.allocator.numDirectArenas: 21
+[11Dec2026 20:33:51.468] [Test worker/DEBUG] [io.netty.buffer.PooledByteBufAllocator/]: -Dio.netty.allocator.pageSize: 8192
+[11Dec2026 20:33:51.468] [Test worker/DEBUG] [io.netty.buffer.PooledByteBufAllocator/]: -Dio.netty.allocator.maxOrder: 9
+[11Dec2026 20:33:51.468] [Test worker/DEBUG] [io.netty.buffer.PooledByteBufAllocator/]: -Dio.netty.allocator.chunkSize: 4194304
+[11Dec2026 20:33:51.468] [Test worker/DEBUG] [io.netty.buffer.PooledByteBufAllocator/]: -Dio.netty.allocator.smallCacheSize: 256
+[11Dec2026 20:33:51.468] [Test worker/DEBUG] [io.netty.buffer.PooledByteBufAllocator/]: -Dio.netty.allocator.normalCacheSize: 64
+[11Dec2026 20:33:51.468] [Test worker/DEBUG] [io.netty.buffer.PooledByteBufAllocator/]: -Dio.netty.allocator.maxCachedBufferCapacity: 32768
+[11Dec2026 20:33:51.468] [Test worker/DEBUG] [io.netty.buffer.PooledByteBufAllocator/]: -Dio.netty.allocator.cacheTrimInterval: 8192
+[11Dec2026 20:33:51.468] [Test worker/DEBUG] [io.netty.buffer.PooledByteBufAllocator/]: -Dio.netty.allocator.cacheTrimIntervalMillis: 0
+[11Dec2026 20:33:51.468] [Test worker/DEBUG] [io.netty.buffer.PooledByteBufAllocator/]: -Dio.netty.allocator.useCacheForAllThreads: false
+[11Dec2026 20:33:51.468] [Test worker/DEBUG] [io.netty.buffer.PooledByteBufAllocator/]: -Dio.netty.allocator.maxCachedByteBuffersPerChunk: 1023
+[11Dec2026 20:33:51.487] [Test worker/DEBUG] [io.netty.buffer.ByteBufUtil/]: -Dio.netty.allocator.type: pooled
+[11Dec2026 20:33:51.488] [Test worker/DEBUG] [io.netty.buffer.ByteBufUtil/]: -Dio.netty.threadLocalDirectBufferSize: 0
+[11Dec2026 20:33:51.488] [Test worker/DEBUG] [io.netty.buffer.ByteBufUtil/]: -Dio.netty.maxThreadLocalCharBufferSize: 16384

@@ -7,9 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-11
+
 ### Changed
 
+- The Configurator and the Speed, Efficiency, Range and Capacity Modules now come from Neroland Core
+  (`nerolandcore:configurator`, `nerolandcore:*_module`), the same wrench and modules every Nero mod uses. NeroTech
+  no longer registers its own, and its recipes for them are gone (Core's recipes use a Nero Alloy ingot). NeroTech
+  Configurators and modules in existing worlds, in inventories, chests and machine upgrade slots, turn into Core's
+  automatically when the world loads.
+- Machine upgrade slots take Core's four modules and anything in Core's `neroland:upgrades/*` item tags, plus
+  NeroTech's own Heat Sink and Scrubber Modules.
+- Wireless Power Node pairing works with Core's Configurator: in Configure mode, crouch-use one node, then the
+  other; crouch-use a linked node to unlink it. The ownership and protection checks are unchanged.
+- Copy/paste with Core's Configurator carries a machine's overclock preset along with its side config, as before.
+- The Survey Scanner is now called the Deposit Scanner. Its id (`nerotech:survey_scanner`), recipe and behaviour
+  are unchanged.
+- The Tech Guide's Fine Tuning step and its advancement now ask for Core's Configurator. The gallery shows Core's
+  Configurator on the tool rack and Core's modules in the catalogue.
+- API: `item.ConfiguratorItem` is removed and `item.ConfiguratorState` is no longer part of the API (it stays only
+  so old Configurator stacks load, and goes at 1.0). `api.Configurator` now answers for Core's Configurator.
 - Store page: the NeroLink app is out of beta, so the description now links to the app instead of the beta sign-up.
+- Dependencies: Neroland Core 1.33.0 (required), NeroEconomy 0.12.1 (optional, compile only), NeoForge
+  26.4.0.16-beta, Forge 26.4-67.0.2.
+- Build: the main development target is now Minecraft 26.4 (settings plugin 0.4.0); older lines are backports.
 
 ## [0.15.1] - 2026-12-10
 

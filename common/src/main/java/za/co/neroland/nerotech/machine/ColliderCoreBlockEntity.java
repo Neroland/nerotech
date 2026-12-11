@@ -504,10 +504,10 @@ public class ColliderCoreBlockEntity extends NeroTechMachineBlockEntity {
         Segment segment = current.segments().get(this.segmentIndex);
         double travelled = this.speed * NeroTechConfig.acceleratorTickScale();
         //? if >=26.4 {
-        /*int samples = Math.clamp((int) (travelled / TRAIL_SPACING), 1, MAX_TRAIL_PARTICLES);
-        *///?} else {
-        int samples = Mth.clamp((int) (travelled / TRAIL_SPACING), 1, MAX_TRAIL_PARTICLES);
-        //?}
+        int samples = Math.clamp((int) (travelled / TRAIL_SPACING), 1, MAX_TRAIL_PARTICLES);
+        //?} else {
+        /*int samples = Mth.clamp((int) (travelled / TRAIL_SPACING), 1, MAX_TRAIL_PARTICLES);
+        *///?}
         for (int i = 0; i < samples; i++) {
             double back = Math.min(this.segmentProgress, i * TRAIL_SPACING);
             double along = this.segmentProgress - back;
@@ -545,15 +545,15 @@ public class ColliderCoreBlockEntity extends NeroTechMachineBlockEntity {
         AcceleratorPath current = this.path;
         return switch (index) {
             //? if >=26.4 {
-            /*case 0 -> Math.clamp((int) Math.round(this.speed * 10.0D), 0, 32_000);
-            *///?} else {
-            case 0 -> Mth.clamp((int) Math.round(this.speed * 10.0D), 0, 32_000);
-            //?}
+            case 0 -> Math.clamp((int) Math.round(this.speed * 10.0D), 0, 32_000);
+            //?} else {
+            /*case 0 -> Mth.clamp((int) Math.round(this.speed * 10.0D), 0, 32_000);
+            *///?}
             //? if >=26.4 {
-            /*case 1 -> Math.clamp(collisionEnergy() / 10, 0, 32_000);
-            *///?} else {
-            case 1 -> Mth.clamp(collisionEnergy() / 10, 0, 32_000);
-            //?}
+            case 1 -> Math.clamp(collisionEnergy() / 10, 0, 32_000);
+            //?} else {
+            /*case 1 -> Mth.clamp(collisionEnergy() / 10, 0, 32_000);
+            *///?}
             case 2 -> current == null ? 0 : Math.min(32_000, current.guides());
             case 3 -> current != null && current.closed() ? 1 : 0;
             case 4 -> this.status.ordinal();

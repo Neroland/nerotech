@@ -148,10 +148,10 @@ public class BlastFoundryRenderer
         state.facing = foundry.getBlockState().getValue(NeroTechMachineBlock.FACING);
         state.size = foundry.formedSize();
         //? if >=26.4 {
-        /*state.fill = Math.clamp(foundry.batchFill(), 0.0F, 1.0F);
-        *///?} else {
-        state.fill = Mth.clamp(foundry.batchFill(), 0.0F, 1.0F);
-        //?}
+        state.fill = Math.clamp(foundry.batchFill(), 0.0F, 1.0F);
+        //?} else {
+        /*state.fill = Mth.clamp(foundry.batchFill(), 0.0F, 1.0F);
+        *///?}
         state.active = foundry.renderActive();
         state.wave = -1.0F;
         state.pour = -1.0F;
@@ -285,20 +285,20 @@ public class BlastFoundryRenderer
         if (state.pour >= 0.0F) {
             float t = state.pour;
             //? if >=26.4 {
-            /*float head = 3.0F * PX * (1.0F - Math.clamp(t / 4.0F, 0.0F, 1.0F));
-            *///?} else {
-            float head = 3.0F * PX * (1.0F - Mth.clamp(t / 4.0F, 0.0F, 1.0F));
-            //?}
+            float head = 3.0F * PX * (1.0F - Math.clamp(t / 4.0F, 0.0F, 1.0F));
+            //?} else {
+            /*float head = 3.0F * PX * (1.0F - Mth.clamp(t / 4.0F, 0.0F, 1.0F));
+            *///?}
             //? if >=26.4 {
-            /*float tail = 3.0F * PX * (1.0F - Math.clamp((t - (POUR_TICKS - 5)) / 5.0F, 0.0F, 1.0F));
-            *///?} else {
-            float tail = 3.0F * PX * (1.0F - Mth.clamp((t - (POUR_TICKS - 5)) / 5.0F, 0.0F, 1.0F));
-            //?}
+            float tail = 3.0F * PX * (1.0F - Math.clamp((t - (POUR_TICKS - 5)) / 5.0F, 0.0F, 1.0F));
+            //?} else {
+            /*float tail = 3.0F * PX * (1.0F - Mth.clamp((t - (POUR_TICKS - 5)) / 5.0F, 0.0F, 1.0F));
+            *///?}
             //? if >=26.4 {
-            /*int stream = MachineRenderHelper.lerpColor(Math.clamp(t / POUR_TICKS, 0.0F, 1.0F), WHITE_HOT_RGB, WARN_RGB);
-            *///?} else {
-            int stream = MachineRenderHelper.lerpColor(Mth.clamp(t / POUR_TICKS, 0.0F, 1.0F), WHITE_HOT_RGB, WARN_RGB);
-            //?}
+            int stream = MachineRenderHelper.lerpColor(Math.clamp(t / POUR_TICKS, 0.0F, 1.0F), WHITE_HOT_RGB, WARN_RGB);
+            //?} else {
+            /*int stream = MachineRenderHelper.lerpColor(Mth.clamp(t / POUR_TICKS, 0.0F, 1.0F), WHITE_HOT_RGB, WARN_RGB);
+            *///?}
             float fall = -t * 0.12F;
             boolean channel = t < POUR_TICKS - 5;
             collector.order(2).submitCustomGeometry(poseStack, RenderTypes.entityCutout(POUR_TEX), (pose, c) -> {

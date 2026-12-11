@@ -181,10 +181,10 @@ public class FilamentSpoolerRenderer
 
     private static void rotateZ(PoseStack poseStack, float degrees) {
         //? if >=26.3 {
-        /*poseStack.rotate(Axis.ZP.rotationDegrees(degrees));
-        *///?} else {
-        poseStack.mulPose(Axis.ZP.rotationDegrees(degrees));
-        //?}
+        poseStack.rotate(Axis.ZP.rotationDegrees(degrees));
+        //?} else {
+        /*poseStack.mulPose(Axis.ZP.rotationDegrees(degrees));
+        *///?}
     }
 
     /** One round flange: the cutout disc sprite on a quad across the axle, seen from both ends. */

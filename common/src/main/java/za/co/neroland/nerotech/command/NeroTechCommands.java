@@ -164,11 +164,11 @@ public final class NeroTechCommands {
     static boolean isOperator(CommandSourceStack source) {
         //? if >=1.21.11 {
         //? if >=26.4 {
-        /*return Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(
+        return Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(
                 net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)).test(source);
-        *///?} else {
-        return Commands.hasPermission(Commands.LEVEL_GAMEMASTERS).test(source);
-        //?}
+        //?} else {
+        /*return Commands.hasPermission(Commands.LEVEL_GAMEMASTERS).test(source);
+        *///?}
         //?} else {
         /*return source.hasPermission(Commands.LEVEL_GAMEMASTERS);
         *///?}
@@ -915,10 +915,10 @@ public final class NeroTechCommands {
         stand.setInvisible(true);
         stand.setNoGravity(true);
         //? if >=26.3 {
-        /*stand.setPermanentlyInvulnerable(true);
-        *///?} else {
-        stand.setInvulnerable(true);
-        //?}
+        stand.setPermanentlyInvulnerable(true);
+        //?} else {
+        /*stand.setInvulnerable(true);
+        *///?}
         level.addFreshEntity(stand);
     }
 }

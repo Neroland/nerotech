@@ -16,7 +16,8 @@ import za.co.neroland.nerotech.registry.ModBlockEntities;
 
 /**
  * Wireless Power Node block (Stage D) — directional, ticks its {@link WirelessNodeBlockEntity}.
- * Pairing lives on the Configurator (crouch-use one node, then the other); the node itself only
+ * Pairing uses Neroland Core's Configurator (crouch-use one node, then the other; the hook is on the block
+ * entity, {@code WirelessNodeBlockEntity#configure}); the node itself only
  * validates and services the link.
  */
 public class WirelessNodeBlock extends NeroTechMachineBlock {

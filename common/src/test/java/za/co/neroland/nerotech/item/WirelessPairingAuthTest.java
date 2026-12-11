@@ -14,7 +14,7 @@ import za.co.neroland.nerotech.item.LinkAuth.Endpoint;
 /**
  * Locks the Wireless Power Node pairing rule ({@link LinkAuth#allowed}): every endpoint an action
  * touches must be loaded and interactable, and every owned endpoint must belong to the actor unless
- * they are a gamemaster. Pure JVM — {@link ConfiguratorItem} only builds the endpoint list.
+ * they are a gamemaster. Pure JVM — {@code WirelessNodeBlockEntity} only builds the endpoint list.
  */
 class WirelessPairingAuthTest {
 

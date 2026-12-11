@@ -181,8 +181,8 @@ public final class ModRecipeTypes {
                     ProcessRecipe.mapCodec(type::get, self::get).codec(),
                     ProcessRecipe.legacyStreamCodec(type::get, self::get),
                     //? if <1.20.2 {
-                    ProcessRecipe::bindRecipeId
-                    //?} else {
+                    /^ProcessRecipe::bindRecipeId
+                    ^///?} else {
                     null
                     //?}
             );
@@ -275,8 +275,8 @@ public final class ModRecipeTypes {
                     ColliderRecipe.mapCodec(type::get, self::get).codec(),
                     ColliderRecipe.legacyStreamCodec(type::get, self::get),
                     //? if <1.20.2 {
-                    ColliderRecipe::bindRecipeId
-                    //?} else {
+                    /^ColliderRecipe::bindRecipeId
+                    ^///?} else {
                     null
                     //?}
             );

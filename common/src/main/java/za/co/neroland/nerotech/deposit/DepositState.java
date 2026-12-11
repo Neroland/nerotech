@@ -91,7 +91,7 @@ public final class DepositState extends SavedData {
         return value;
     }
 
-    /** Like {@link #remaining} but never modifies the store (the Survey Scanner's read). */
+    /** Like {@link #remaining} but never modifies the store (the Deposit Scanner's read). */
     public int peek(String key, int capacity, long now, int recoveryPerDay) {
         Depletion r = this.records.get(key);
         return r == null ? capacity : r.recovered(now, recoveryPerDay);

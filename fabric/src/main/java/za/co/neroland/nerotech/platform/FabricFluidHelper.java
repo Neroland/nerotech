@@ -19,10 +19,10 @@ public final class FabricFluidHelper implements IFluidHelper {
     @Override
     public Fluid createLiquid(za.co.neroland.nerotech.fluid.NeroTechLiquid liquid, boolean source) {
         //? if >=26.4 {
-        /*return new za.co.neroland.nerotech.fluid.NeroTechLiquidFluid(liquid,
+        return new za.co.neroland.nerotech.fluid.NeroTechLiquidFluid(liquid,
                 za.co.neroland.nerotech.fluid.NeroTechLiquidFluid.properties(liquid));
-        *///?} else {
-        return source ? new FabricLiquidFluid.Source(liquid) : new FabricLiquidFluid.Flowing(liquid);
-        //?}
+        //?} else {
+        /*return source ? new FabricLiquidFluid.Source(liquid) : new FabricLiquidFluid.Flowing(liquid);
+        *///?}
     }
 }

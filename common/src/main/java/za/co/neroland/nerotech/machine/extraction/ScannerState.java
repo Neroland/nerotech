@@ -4,7 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 /**
- * The Survey Scanner's item data: stored NE and the game time it may scan again. Item data only,
+ * The Deposit Scanner's item data: stored NE and the game time it may scan again. Item data only,
  * no player data.
  */
 public record ScannerState(int energy, long readyAt) {

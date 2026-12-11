@@ -38,7 +38,7 @@ public final class FieldReadings {
     }
 
     /**
-     * A Survey Scanner reading of the deposit in chunk {@code (chunkX, chunkZ)}: the scanner reads only that chunk,
+     * A Deposit Scanner reading of the deposit in chunk {@code (chunkX, chunkZ)}: the scanner reads only that chunk,
      * so the reading has radius {@link FieldRules#SURVEY_SCANNER_RADIUS} (0).
      */
     public static void surveyed(ServerPlayer player, ServerLevel level, int chunkX, int chunkZ) {

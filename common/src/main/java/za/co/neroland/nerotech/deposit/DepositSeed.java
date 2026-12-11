@@ -8,7 +8,7 @@ import org.jetbrains.annotations.Nullable;
 /**
  * Pure, deterministic deposit seeding: one virtual deposit per chunk, picked from the dimension's table by
  * a {@link SplittableRandom} keyed on the world seed, dimension id, chunk x/z and {@link #SEED_VERSION}.
- * Nothing is stored for an untapped chunk; the Survey Scanner and the Deep Core Drill both re-derive it.
+ * Nothing is stored for an untapped chunk; the Deposit Scanner and the Deep Core Drill both re-derive it.
  *
  * <p>The function is frozen at release: changing it reshuffles every world's deposits, so any change must
  * bump {@link #SEED_VERSION} (the store drops depletion records written under another version).

@@ -47,7 +47,7 @@ pages on the left of the screen.
 - **13. Chemistry** — [acid, resin and gases](Chain-Chemistry.md).
 - **14. Fuel Gases** — [deuterium, helium-3 and europium](Chain-Fusion-Fuel.md).
 - **15. Heat** — [Heat Pipes, the Heat Exchanger and heat loops](Heat-as-a-Resource.md).
-- **16. Drilling** — [deposits, the Deep Core Drill and the Survey Scanner](Deposits-and-Drilling.md).
+- **16. Drilling** — [deposits, the Deep Core Drill and the Deposit Scanner](Deposits-and-Drilling.md).
 - **17. Gas Fusion** — [Fuel Injectors and Flux Lattices](Fusion-Fuel.md).
 - **18. Tools** — the [powered tools](Tools.md) and the Induction Charger.
 

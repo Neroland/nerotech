@@ -20,7 +20,8 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
 import za.co.neroland.nerolandcore.registry.BlockCodecs;
-import za.co.neroland.nerotech.item.ConfiguratorItem;
+import za.co.neroland.nerolandcore.sideconfig.ConfiguratorTool;
+
 import za.co.neroland.nerotech.machine.AcceleratorMath.Heading;
 import za.co.neroland.nerotech.registry.ModBlocks;
 
@@ -146,7 +147,7 @@ public class AcceleratorGuideBlock extends Block {
             Player player, InteractionHand hand, BlockHitResult hit) {
         ItemStack stack = player.getItemInHand(hand);
     *///?}
-        if (stack.getItem() instanceof ConfiguratorItem) {
+        if (stack.getItem() instanceof ConfiguratorTool) {
             //? if >=1.21.2 {
             return cycle(state, level, pos, player);
             //?} else if >=1.20.5 {

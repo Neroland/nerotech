@@ -27,9 +27,9 @@ NeroTech is the **industry & automation** mod of the Neroland ecosystem. Start w
   - **Fusion fuel**: deuterium, helium-3 and the Europium Flux Lattice.
 - ⚙️ **22 new machines and blocks**: Plasma Crucible, Plate Press, Filament Spooler, the **Blast Foundry** multiblock (3³ and 5³), Centrifuge cascades, Cryo Distiller, Atmospheric Condenser, Reaction Vat, stackable Process Tanks, Component Forge, Laser Etcher, Crystal Grower, Heat Pipes and the Heat Exchanger, the **Deep Core Drill**, Fuel Injector, Europium Flux Lattice, Induction Charger and Annunciator Panel.
 - 🔥 **Heat as a resource**: pipe a reactor's waste heat into a Blast Foundry instead of fighting it.
-- ⛏️ **Virtual deposits**: every chunk has an ore body deep below. The Deep Core Drill mines it without breaking any ground, the deposit runs down and slowly recovers, and the Survey Scanner tells you what is left.
+- ⛏️ **Virtual deposits**: every chunk has an ore body deep below. The Deep Core Drill mines it without breaking any ground, the deposit runs down and slowly recovers, and the Deposit Scanner tells you what is left.
 - ☢️ **Gas-fed fusion**: pipe deuterium and helium-3 into a 7³ reactor, no cells to craft, and calm it with Flux Lattices.
-- 🧰 **Seven powered tools**: Power Drill, Cutting Lance, Arc Wrench, Multimeter, Survey Scanner, Thermal Goggles and Filter Mask. Tools respect claims and protected ground, and charge at the Induction Charger.
+- 🧰 **Seven powered tools**: Power Drill, Cutting Lance, Arc Wrench, Multimeter, Deposit Scanner, Thermal Goggles and Filter Mask. Tools respect claims and protected ground, and charge at the Induction Charger.
 - 🚨 **Readable bases**: an Annunciator Panel lights one lamp per alarm with a comparator output, every machine shows its state on its model, and hovering any gauge tells you what it is, how much, and the rate.
 - 📱 **NeroLink app module**: machines near you, a chain planner with both routes, your Tech Guide progress and your own pollution, on your phone.
 - 🏛️ **A walkable gallery**: `/nerotech gallery` builds every machine and chain running, with a guided tour.

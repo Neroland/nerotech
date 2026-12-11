@@ -16,9 +16,8 @@ import za.co.neroland.nerotech.registry.RegistrationProvider.RegistryEntry;
  * NeroTech's item data components, registered cross-loader through the {@link RegistrationProvider}
  * seam over the vanilla data-component registry — 26.x's replacement for ad-hoc stack NBT.
  *
- * <p>V1 ships one component: the Configurator's tool mode + copied side-config clipboard. The
- * network stream codec is derived from the persistent codec by the builder, so the component
- * syncs with the stack automatically.
+ * <p>The Configurator is Neroland Core's since 0.16.0; {@link #CONFIGURATOR_STATE} stays registered only so
+ * old stacks that still carry it load.
  */
 public final class ModDataComponents {
 
@@ -27,7 +26,11 @@ public final class ModDataComponents {
             RegistrationProvider.get(Registries.DATA_COMPONENT_TYPE, NeroTechCommon.MOD_ID);
     //?}
 
-    /** Configurator tool mode + clipboard; routing modes only, no player data (POPIA/GDPR). */
+    /**
+     * The old NeroTech Configurator's state. Kept ONLY so saves from before 0.16.0 load: Core converts
+     * {@code nerotech:configurator} stacks to {@code nerolandcore:configurator}, and those stacks still carry
+     * this component; an unknown component would fail the stack. Nothing reads or writes it. Remove at 1.0.
+     */
     //? if >=1.20.5 {
     public static final RegistryEntry<DataComponentType<ConfiguratorState>> CONFIGURATOR_STATE =
             COMPONENTS.register("configurator_state", key -> DataComponentType.<ConfiguratorState>builder()

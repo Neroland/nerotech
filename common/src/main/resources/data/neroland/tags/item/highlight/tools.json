@@ -1,7 +1,6 @@
 {
   "replace": false,
   "values": [
-    "nerotech:configurator",
     "nerotech:tech_guide",
     "nerotech:tech_guide_datapad",
     "nerotech:survey_scanner",

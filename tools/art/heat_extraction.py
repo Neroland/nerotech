@@ -1,5 +1,5 @@
 """A5 Heat + Extraction art package: Heat Pipe, Heat Exchanger, Deep Core Drill, Drill Derrick and
-the Survey Scanner item.
+the Deposit Scanner item.
 
 Family trim: lagged copper (Heat) and bare lattice steel (Extraction), both non-emissive. The one
 hazard band is the collar round the Deep Core Drill's deck (moving machinery).
@@ -433,7 +433,7 @@ def _derrick():
     K.save_block(img, "drill_derrick")
 
 
-# ---- Survey Scanner (item; one 32x atlas for the hand-written element model) -----------------------
+# ---- Deposit Scanner (item; one 32x atlas for the hand-written element model) -----------------------
 def _scanner():
     img = K.new_img()
     px = img.load()

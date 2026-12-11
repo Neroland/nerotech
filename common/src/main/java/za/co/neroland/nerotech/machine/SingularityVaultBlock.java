@@ -25,8 +25,8 @@ import org.jetbrains.annotations.Nullable;
 
 import za.co.neroland.nerolandcore.registry.BlockCodecs;
 import za.co.neroland.nerolandcore.machine.AbstractMachineBlockEntity;
+import za.co.neroland.nerolandcore.sideconfig.ConfiguratorTool;
 
-import za.co.neroland.nerotech.item.ConfiguratorItem;
 import za.co.neroland.nerotech.registry.ModBlockEntities;
 
 /**
@@ -88,7 +88,7 @@ public class SingularityVaultBlock extends NeroTechMachineBlock {
         ItemStack stack = player.getItemInHand(hand);
     *///?}
         // The Configurator still reaches its own useOn (the machine base's rule).
-        if (stack.getItem() instanceof ConfiguratorItem) {
+        if (stack.getItem() instanceof ConfiguratorTool) {
             //? if >=1.21.2 {
             return InteractionResult.PASS;
             //?} else if >=1.20.5 {
@@ -199,10 +199,10 @@ public class SingularityVaultBlock extends NeroTechMachineBlock {
         }
         if (!player.getInventory().add(stack)) {
             //? if >=26.3 {
-            /*player.drop(stack, false, net.minecraft.util.Prediction.SERVER_ONLY);
-            *///?} else {
-            player.drop(stack, false);
-            //?}
+            player.drop(stack, false, net.minecraft.util.Prediction.SERVER_ONLY);
+            //?} else {
+            /*player.drop(stack, false);
+            *///?}
         }
     }
 

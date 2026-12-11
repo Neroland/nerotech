@@ -77,10 +77,10 @@ final class RecipeMedia {
                     && in.fluid().get().satisfiedBy(id, Long.MAX_VALUE / 4, 1L, tag -> {
                         Identifier tagId = Identifier.tryParse(tag);
                         //? if >=26.4 {
-                        /*return tagId != null && source.builtInRegistryHolder().is(TagKey.create(Registries.FLUID, tagId));
-                        *///?} else {
-                        return tagId != null && source.is(TagKey.create(Registries.FLUID, tagId));
-                        //?}
+                        return tagId != null && source.builtInRegistryHolder().is(TagKey.create(Registries.FLUID, tagId));
+                        //?} else {
+                        /*return tagId != null && source.is(TagKey.create(Registries.FLUID, tagId));
+                        *///?}
                     })) {
                 return true;
             }

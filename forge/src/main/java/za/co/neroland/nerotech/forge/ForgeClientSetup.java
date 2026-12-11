@@ -6,8 +6,8 @@ import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 //? if <26.4 {
-import net.minecraftforge.client.event.EntityRenderersEvent;
-//?}
+/*import net.minecraftforge.client.event.EntityRenderersEvent;
+*///?}
 //? if >=1.21.6 {
 import net.minecraftforge.eventbus.api.bus.BusGroup;
 //?} else {
@@ -46,7 +46,7 @@ public final class ForgeClientSetup {
     }
 
     //? if >=26.4 {
-    /*public static void init(BusGroup modBusGroup) {
+    public static void init(BusGroup modBusGroup) {
         FMLClientSetupEvent.getBus(modBusGroup).addListener(ForgeClientSetup::onClientSetup);
         // Particle providers are read once, when vanilla builds its particle resources, so they go in as soon as
         // NeroTech's particle types exist (after its own DeferredRegister, hence LOWEST) instead of at client setup.
@@ -58,8 +58,8 @@ public final class ForgeClientSetup {
                 });
         net.minecraftforge.client.event.ModelEvent.BakeFluidModels.BUS.addListener(ForgeClientSetup::onBakeFluidModels);
     }
-    *///?} else if >=1.21.9 {
-    public static void init(BusGroup modBusGroup) {
+    //?} else if >=1.21.9 {
+    /*public static void init(BusGroup modBusGroup) {
         FMLClientSetupEvent.getBus(modBusGroup).addListener(ForgeClientSetup::onClientSetup);
         EntityRenderersEvent.RegisterRenderers.BUS.addListener(ForgeClientSetup::onRegisterEntityRenderers);
         net.minecraftforge.client.event.RegisterParticleProvidersEvent.BUS.addListener(ForgeClientSetup::onRegisterParticles);
@@ -67,7 +67,7 @@ public final class ForgeClientSetup {
         net.minecraftforge.client.event.ModelEvent.BakeFluidModels.BUS.addListener(ForgeClientSetup::onBakeFluidModels);
         //?}
     }
-    //?}
+    *///?}
     //? if >=1.21.6 && <1.21.9 {
     /*public static void init(BusGroup modBusGroup) {
         FMLClientSetupEvent.getBus(modBusGroup).addListener(ForgeClientSetup::onClientSetup);
@@ -84,7 +84,7 @@ public final class ForgeClientSetup {
     *///?}
 
     //? if >=26.4 {
-    /*// 26.4 keeps screens, renderers and particle providers in client registries. Forge 26.4 freezes them before
+    // 26.4 keeps screens, renderers and particle providers in client registries. Forge 26.4 freezes them before
     // mods load and fires no register event for them, so each registry is opened just long enough to add this
     // mod's entries.
     @SuppressWarnings("unchecked")
@@ -152,14 +152,14 @@ public final class ForgeClientSetup {
             throw new IllegalStateException("Could not register NeroTech's particle providers", e);
         }
     }
-    *///?} else {
-    /** Machine particle providers (sprite sets from {@code particles/<id>.json}). */
+    //?} else {
+    /*/^* Machine particle providers (sprite sets from {@code particles/<id>.json}). ^/
     private static void onRegisterParticles(net.minecraftforge.client.event.RegisterParticleProvidersEvent event) {
         za.co.neroland.nerotech.client.particle.NeroTechParticles.registerAll(
                 (type, factory) -> event.registerSpriteSet(type, factory::apply));
     }
 
-    /** Machine BERs through the shared cross-loader seam (Nerospace pattern). */
+    /^* Machine BERs through the shared cross-loader seam (Nerospace pattern). ^/
     private static void onRegisterEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
         ClientBlockEntityRenderers.registerAll(new ClientBlockEntityRenderers.Sink() {
             //? if >=1.21.9 {
@@ -169,15 +169,15 @@ public final class ForgeClientSetup {
                 event.registerBlockEntityRenderer(type, provider);
             }
             //?} else {
-            /*@Override
+            /^@Override
             public <T extends BlockEntity> void register(
                     BlockEntityType<? extends T> type, BlockEntityRendererProvider<T> provider) {
                 event.registerBlockEntityRenderer(type, provider);
             }
-            *///?}
+            ^///?}
         });
     }
-    //?}
+    *///?}
 
     /**
      * From 26.1 Forge takes a fluid's sprites from a baked fluid model, not its type's client extension:
@@ -214,13 +214,13 @@ public final class ForgeClientSetup {
     private static void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(ForgeClientSetup::registerScreens);
         //? if >=26.4 {
-        /*event.enqueueWork(ForgeClientSetup::registerRenderers);
-        *///?}
+        event.enqueueWork(ForgeClientSetup::registerRenderers);
+        //?}
     }
 
     private static void registerScreens() {
         //? if >=26.4 {
-        /*screen(ModMenuTypes.NERO_GENERATOR.get(), NeroGeneratorScreen::new);
+        screen(ModMenuTypes.NERO_GENERATOR.get(), NeroGeneratorScreen::new);
         screen(ModMenuTypes.SOLAR_ARRAY.get(), SolarArrayScreen::new);
         screen(ModMenuTypes.ORE_PROCESSOR.get(), OreProcessorScreen::new);
         screen(ModMenuTypes.FABRICATOR.get(), FabricatorScreen::new);
@@ -241,8 +241,8 @@ public final class ForgeClientSetup {
         screen(ModMenuTypes.REMEDIATOR.get(), RemediatorScreen::new);
         screen(ModMenuTypes.ANALYTICS_TERMINAL.get(), AnalyticsTerminalScreen::new);
         screen(ModMenuTypes.TECH_GUIDE.get(), TechGuideScreen::new);
-        *///?} else {
-        MenuScreens.register(ModMenuTypes.NERO_GENERATOR.get(), NeroGeneratorScreen::new);
+        //?} else {
+        /*MenuScreens.register(ModMenuTypes.NERO_GENERATOR.get(), NeroGeneratorScreen::new);
         MenuScreens.register(ModMenuTypes.SOLAR_ARRAY.get(), SolarArrayScreen::new);
         MenuScreens.register(ModMenuTypes.ORE_PROCESSOR.get(), OreProcessorScreen::new);
         MenuScreens.register(ModMenuTypes.FABRICATOR.get(), FabricatorScreen::new);
@@ -263,7 +263,7 @@ public final class ForgeClientSetup {
         MenuScreens.register(ModMenuTypes.REMEDIATOR.get(), RemediatorScreen::new);
         MenuScreens.register(ModMenuTypes.ANALYTICS_TERMINAL.get(), AnalyticsTerminalScreen::new);
         MenuScreens.register(ModMenuTypes.TECH_GUIDE.get(), TechGuideScreen::new);
-        //?}
+        *///?}
         // 0.8.0 machine families: each family's Content.screens(...) registers its own screens.
         za.co.neroland.nerotech.registry.FamilyRegistry.screens(new za.co.neroland.nerotech.client.ScreenSink() {
             @Override
@@ -273,10 +273,10 @@ public final class ForgeClientSetup {
                     net.minecraft.world.inventory.MenuType<? extends M> type,
                     net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor<M, U> constructor) {
                 //? if >=26.4 {
-                /*screen(type, constructor);
-                *///?} else {
-                MenuScreens.register(type, constructor);
-                //?}
+                screen(type, constructor);
+                //?} else {
+                /*MenuScreens.register(type, constructor);
+                *///?}
             }
         });
     }

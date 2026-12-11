@@ -120,10 +120,10 @@ public final class StatusLampRenderer {
         // Machine contract C1: the synced readout, heat bucket and lamp-dark flag (NO_ENERGY).
         lamp.readout = machine.readout().ordinal();
         //? if >=26.4 {
-        /*lamp.heatBucket = Math.clamp(machine.heatBucket(), 0, TOP_HEAT_BUCKET);
-        *///?} else {
-        lamp.heatBucket = Mth.clamp(machine.heatBucket(), 0, TOP_HEAT_BUCKET);
-        //?}
+        lamp.heatBucket = Math.clamp(machine.heatBucket(), 0, TOP_HEAT_BUCKET);
+        //?} else {
+        /*lamp.heatBucket = Mth.clamp(machine.heatBucket(), 0, TOP_HEAT_BUCKET);
+        *///?}
         lamp.dark = machine.lampDark();
         lamp.animate = NeroTechConfig.renderAnimationsEnabled();
         Level level = machine.getLevel();
@@ -145,15 +145,15 @@ public final class StatusLampRenderer {
      */
     public static void set(Lamp lamp, int readout, int heatBucket) {
         //? if >=26.4 {
-        /*lamp.readout = Math.clamp(readout, REST, HOT);
-        *///?} else {
-        lamp.readout = Mth.clamp(readout, REST, HOT);
-        //?}
+        lamp.readout = Math.clamp(readout, REST, HOT);
+        //?} else {
+        /*lamp.readout = Mth.clamp(readout, REST, HOT);
+        *///?}
         //? if >=26.4 {
-        /*lamp.heatBucket = Math.clamp(heatBucket, 0, TOP_HEAT_BUCKET);
-        *///?} else {
-        lamp.heatBucket = Mth.clamp(heatBucket, 0, TOP_HEAT_BUCKET);
-        //?}
+        lamp.heatBucket = Math.clamp(heatBucket, 0, TOP_HEAT_BUCKET);
+        //?} else {
+        /*lamp.heatBucket = Mth.clamp(heatBucket, 0, TOP_HEAT_BUCKET);
+        *///?}
     }
 
     /** Whether the signature motion should run at all (WORK, or HOT at reduced speed). */

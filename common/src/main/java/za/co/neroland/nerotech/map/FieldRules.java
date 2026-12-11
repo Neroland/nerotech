@@ -25,7 +25,7 @@ public final class FieldRules {
     /** Chunks one Multimeter reading covers: the clicked block's whole pollution region. */
     public static final int MULTIMETER_REGION_CHUNKS = CHUNKS_PER_REGION * CHUNKS_PER_REGION;
 
-    /** The Survey Scanner's reading radius in chunks: it reads only the chunk the player stands in. */
+    /** The Deposit Scanner's reading radius in chunks: it reads only the chunk the player stands in. */
     public static final int SURVEY_SCANNER_RADIUS = 0;
 
     private FieldRules() {

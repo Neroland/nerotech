@@ -38,7 +38,7 @@ public final class LegacyRecipeSerializer<R extends Recipe<?>> implements Recipe
         return this.wire.decode(buffer);
     }
     //?} else {
-    @Override
+    /^@Override
     public R fromJson(ResourceLocation id, JsonObject data) {
         R recipe = this.json.parse(JsonOps.INSTANCE, data).getOrThrow(false, message -> {
             throw new JsonSyntaxException(message);
@@ -53,7 +53,7 @@ public final class LegacyRecipeSerializer<R extends Recipe<?>> implements Recipe
         this.bindId.accept(recipe, id);
         return recipe;
     }
-    //?}
+    ^///?}
 
     @Override
     public void toNetwork(FriendlyByteBuf buffer, R recipe) {

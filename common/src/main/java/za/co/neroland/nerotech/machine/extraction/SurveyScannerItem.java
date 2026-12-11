@@ -27,7 +27,7 @@ import za.co.neroland.nerotech.pollution.PollutionManager;
 import za.co.neroland.nerotech.registry.ModSounds;
 
 /**
- * Survey Scanner — a hand tool that reads the virtual deposit under the chunk you stand in
+ * Deposit Scanner — a hand tool that reads the virtual deposit under the chunk you stand in
  * ({@link DepositService#survey}, read-only): what ore, roughly how much is left (a 20 % band) and
  * whether it is untouched, recovering or exhausted. Shown on the action bar only, never logged, and
  * it names no coordinates.

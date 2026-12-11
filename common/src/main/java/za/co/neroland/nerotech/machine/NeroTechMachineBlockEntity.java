@@ -30,6 +30,7 @@ import org.jetbrains.annotations.Nullable;
 import za.co.neroland.nerolandcore.fluid.GatedFluidView;
 import za.co.neroland.nerolandcore.machine.AbstractMachineBlockEntity;
 import za.co.neroland.nerolandcore.sideconfig.Channel;
+import za.co.neroland.nerolandcore.sideconfig.ConfiguratorTool;
 import za.co.neroland.nerolandcore.sideconfig.SideConfig;
 import za.co.neroland.nerolandcore.sideconfig.SideConfigComponent;
 import za.co.neroland.nerolandcore.sideconfig.SideMode;
@@ -62,7 +63,7 @@ import za.co.neroland.nerotech.upgrade.UpgradeModuleItem;
  * change bumps the minor and is called out in {@code CHANGELOG.md}. New members may be added.
  */
 public abstract class NeroTechMachineBlockEntity extends AbstractMachineBlockEntity
-        implements WorldlyContainer, MenuProvider, PowerMachine {
+        implements WorldlyContainer, MenuProvider, PowerMachine, ConfiguratorTool.Tunable {
 
     public static final int UPGRADE_SLOTS = 4;
 
@@ -614,10 +615,10 @@ public abstract class NeroTechMachineBlockEntity extends AbstractMachineBlockEnt
 
     @Override
     //? if >=26.4 {
-    /*public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
-    *///?} else {
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-    //?}
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
+    //?} else {
+    /*public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    *///?}
         // The full custom save: active + heat for every BER, the machine items (the Auto Crafter
         // hologram reads its grid), and Core's packed side config (super.saveAdditional writes it —
         // the Item Sorter's port-cap tints read it back on the client).
@@ -662,6 +663,23 @@ public abstract class NeroTechMachineBlockEntity extends AbstractMachineBlockEnt
         if (this.level != null && !this.level.isClientSide()) {
             BlockState state = getBlockState();
             this.level.sendBlockUpdated(this.worldPosition, state, state, Block.UPDATE_CLIENTS);
+        }
+    }
+
+    /**
+     * Core's Configurator copies the overclock preset alongside the side config: the value is the preset's
+     * ordinal ({@link MachinePreset}). Server side only.
+     */
+    @Override
+    public int configuratorTuning() {
+        return this.preset.ordinal();
+    }
+
+    /** Applies a preset copied with Core's Configurator; an ordinal this machine does not know is ignored. */
+    @Override
+    public void applyConfiguratorTuning(int tuning) {
+        if (tuning >= 0 && tuning < MachinePreset.values().length) {
+            setPreset(MachinePreset.byOrdinal(tuning));
         }
     }
 

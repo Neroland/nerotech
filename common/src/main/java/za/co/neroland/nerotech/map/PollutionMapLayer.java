@@ -46,8 +46,8 @@ import za.co.neroland.nerotech.pollution.PollutionState;
  *
  * <p><b>Field</b> {@code nerotech:deposit_richness} (ramp RESOURCE, percent, 0 to 300, always measured only):
  * the richness of each chunk's virtual deposit, re-derived from the world seed and the deposit table exactly as
- * the Survey Scanner and the Deep Core Drill derive it. It never reads or writes the depletion store, so it
- * shows the deposit's seeded richness, not how much a drill has taken. A Survey Scanner reading measures the
+ * the Deposit Scanner and the Deep Core Drill derive it. It never reads or writes the depletion store, so it
+ * shows the deposit's seeded richness, not how much a drill has taken. A Deposit Scanner reading measures the
  * chunk it read ({@link FieldReadings#surveyed}). Every chunk has at most one deposit, so one field covers every
  * ore kind (the kind stays on the scanner).
  *
@@ -105,7 +105,7 @@ public final class PollutionMapLayer implements MapLayerProvider {
 
     /**
      * The live deposits: {@link DepositSeed} over this server's deposit table and the world seed, the same
-     * derivation the Survey Scanner reads through {@link DepositService#survey}. Read-only: the depletion store
+     * derivation the Deposit Scanner reads through {@link DepositService#survey}. Read-only: the depletion store
      * ({@code DepositState}) and the gallery store are never touched, and no chunk is looked at.
      */
     static final class ServerDeposits implements Deposits {

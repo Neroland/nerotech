@@ -271,7 +271,7 @@ public final class NeroTechConfig {
             + "precedence for known planets when Nerospace is installed): comma-list of dimensionId=multiplier, "
             + "e.g. nerospace:greenxertz=1.5,nerospace:glacira=0.6 (Earth defaults to 1.0)");
 
-    // --- virtual deposits (Deep Core Drill / Survey Scanner) -------------------------------
+    // --- virtual deposits (Deep Core Drill / Deposit Scanner) -------------------------------
     private static final ConfigValue<Integer> DEPOSIT_YIELD_PERMILLE = SCHEMA.intRange("depositYieldPermille",
             1_000, 0, 100_000, true, "permille scale on what a drilled deposit unit yields (1000 = the table's "
             + "richness as written; 0 = drills extract nothing)");
@@ -374,7 +374,7 @@ public final class NeroTechConfig {
     private static final ConfigValue<Integer> DRILL_DEPLETED_RETRY_TICKS = SCHEMA.intRange("drillDepletedRetryTicks",
             1_200, 20, 72_000, true, "ticks a drill waits before it retries a depleted or missing deposit");
     private static final ConfigValue<Integer> SURVEY_SCANNER_CAPACITY = SCHEMA.intRange("surveyScannerCapacity",
-            10_000, 100, 1_000_000, true, "NE the Survey Scanner holds");
+            10_000, 100, 1_000_000, true, "NE the Deposit Scanner holds");
     private static final ConfigValue<Integer> SURVEY_SCANNER_SCAN_COST = SCHEMA.intRange("surveyScannerScanCost",
             500, 0, 1_000_000, true, "NE one survey costs");
     private static final ConfigValue<Integer> SURVEY_SCANNER_COOLDOWN_TICKS = SCHEMA.intRange("surveyScannerCooldownTicks",

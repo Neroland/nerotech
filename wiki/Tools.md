@@ -14,7 +14,7 @@ special. Nothing about you is stored on a tool, and readings are shown only to y
 | **Cutting Lance** | Use it to cut the block you look at, up to 16 blocks away. The fitted focus lens sets what a cut does. |
 | **Arc Wrench** | Use on a machine to rotate it; sneak-use to pick it up with its contents and settings, then use on a block face to put it down. |
 | **Multimeter** | Right-click any block: energy, heat, tank levels and the pollution band of the region. Also measures the region for the map's [pollution heat map](Pollution-and-Mitigation.md#pollution-heat-map). |
-| **Survey Scanner** | Reads the deposit under the chunk you stand in (see [Deposits and Drilling](Deposits-and-Drilling.md#survey-scanner)). Also measures that chunk for the map's [deposit richness](Deposits-and-Drilling.md#deposit-richness-on-the-map). |
+| **Deposit Scanner** | Reads the deposit under the chunk you stand in (see [Deposits and Drilling](Deposits-and-Drilling.md#deposit-scanner)). Also measures that chunk for the map's [deposit richness](Deposits-and-Drilling.md#deposit-richness-on-the-map). |
 | **Thermal Goggles** | Worn on your head: machines and Heat Pipes in view show their heat as a coloured mote, blue (cold) to red (at the ceiling). |
 | **Filter Mask** | Worn on your head with a Filter Cartridge fitted: blocks the effects of severe pollution. |
 
@@ -72,7 +72,7 @@ Process Tank column, and the region's pollution band (none, low, high, severe).
 
 With a map mod that reads Neroland Core's map fields (NeroMaps 1.0.0 or later), each reading also measures the
 pollution of the clicked block's whole 64x64 region (16 chunks) for you, so the
-[pollution heat map](Pollution-and-Mitigation.md#pollution-heat-map) shows there. The Survey Scanner does the
+[pollution heat map](Pollution-and-Mitigation.md#pollution-heat-map) shows there. The Deposit Scanner does the
 same for the [deposit richness](Deposits-and-Drilling.md#deposit-richness-on-the-map) of the chunk it surveys.
 Nothing about the reading is stored by NeroTech.
 
@@ -103,7 +103,7 @@ move machines with.
 `arcWrenchEnergyPerUse`, `arcWrenchCooldownTicks`, `multimeterCapacity`, `multimeterEnergyPerReading`,
 `multimeterCooldownTicks`, `thermalGogglesCapacity`, `thermalGogglesDrainPerSecond`,
 `filterMaskCapacity`, `filterMaskEnergyPerPulse`, `filterMaskPulsesPerCartridge`,
-`pollutionExposureEffects`, `pollutionExposureIntervalTicks`, and the Survey Scanner's
+`pollutionExposureEffects`, `pollutionExposureIntervalTicks`, and the Deposit Scanner's
 `surveyScannerCapacity`, `surveyScannerScanCost`, `surveyScannerCooldownTicks`.
 
 ## See also

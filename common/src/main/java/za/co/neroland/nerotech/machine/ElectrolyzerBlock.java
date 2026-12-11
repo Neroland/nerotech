@@ -94,10 +94,10 @@ public class ElectrolyzerBlock extends NeroTechMachineBlock {
                     player.setItemInHand(hand, empty);
                 } else if (!player.getInventory().add(empty)) {
                     //? if >=26.3 {
-                    /*player.drop(empty, false, net.minecraft.util.Prediction.SERVER_ONLY);
-                    *///?} else {
-                    player.drop(empty, false);
-                    //?}
+                    player.drop(empty, false, net.minecraft.util.Prediction.SERVER_ONLY);
+                    //?} else {
+                    /*player.drop(empty, false);
+                    *///?}
                 }
             }
             //? if >=1.21.2 {

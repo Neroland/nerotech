@@ -135,7 +135,7 @@ currently in force.
 
 A pair of nodes moves power across a gap without a cable run.
 
-**Pairing** uses the [Configurator](Side-Config-and-Configurator.md):
+**Pairing** uses Neroland Core's [Configurator](Side-Config-and-Configurator.md), in Configure mode:
 
 1. Crouch-use node **A** — the tool stores it.
 2. Crouch-use node **B** — the two are paired.
