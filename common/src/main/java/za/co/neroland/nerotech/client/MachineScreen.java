@@ -20,6 +20,7 @@ import net.minecraft.world.phys.HitResult;
 import org.jetbrains.annotations.Nullable;
 
 import za.co.neroland.nerolandcore.client.SideConfigWidget;
+import za.co.neroland.nerolandcore.client.UpgradeSlotTooltip;
 import za.co.neroland.nerolandcore.sideconfig.SideConfigComponent;
 import za.co.neroland.nerolandcore.sideconfig.SideConfigured;
 
@@ -465,7 +466,10 @@ public class MachineScreen<T extends MachineMenu> extends AbstractContainerScree
         return lines;
     }
 
-    /** Emit the gauge tooltip under the mouse, unless an item tooltip owns that spot. */
+    /**
+     * Emit the gauge tooltip under the mouse, unless an item tooltip owns that spot; over an empty upgrade slot,
+     * emit that slot's hint instead.
+     */
     private void emitGaugeTooltip(GuiGraphicsExtractor extractor, int mouseX, int mouseY) {
         //? if >=26.4 {
         net.minecraft.client.gui.components.inventory.SlotWidget hoveredWidget = getHoveredSlot();
@@ -474,6 +478,10 @@ public class MachineScreen<T extends MachineMenu> extends AbstractContainerScree
         /*Slot hovered = this.hoveredSlot;
         *///?}
         if (hovered != null && hovered.hasItem()) {
+            return;
+        }
+        // An empty upgrade slot names the modules this machine reads (the menu's upgradeSlotHint()).
+        if (UpgradeSlotTooltip.show(extractor, this.font, hovered, mouseX, mouseY)) {
             return;
         }
         List<Component> lines = gaugeTooltip(mouseX - this.leftPos, mouseY - this.topPos);

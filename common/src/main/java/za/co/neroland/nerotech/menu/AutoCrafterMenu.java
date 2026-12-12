@@ -1,5 +1,7 @@
 package za.co.neroland.nerotech.menu;
 
+import java.util.List;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -96,5 +98,11 @@ public class AutoCrafterMenu extends MachineMenu {
             }
             return super.mayPlace(stack);
         }
+    }
+
+    /** Upgrade-slot hover hint: the modules this machine reads. */
+    @Override
+    protected List<Component> upgradeSlotHint() {
+        return UpgradeSlotHints.noEffect();
     }
 }

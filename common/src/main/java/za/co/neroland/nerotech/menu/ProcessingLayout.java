@@ -1,7 +1,9 @@
 package za.co.neroland.nerotech.menu;
 
+import java.util.List;
 import java.util.function.Supplier;
 
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
 import org.jetbrains.annotations.Nullable;
@@ -62,6 +64,8 @@ public final class ProcessingLayout {
     private final int upgradeColumns;
     private final int presetX;
     private final int presetY;
+    @Nullable
+    private final Supplier<List<Component>> upgradeHint;
 
     private ProcessingLayout(Builder b) {
         this.spec = b.spec;
@@ -84,6 +88,7 @@ public final class ProcessingLayout {
         this.upgradeColumns = b.upgradeColumns;
         this.presetX = b.presetX;
         this.presetY = b.presetY;
+        this.upgradeHint = b.upgradeHint;
     }
 
     /** A layout on the default grid for {@code spec}. */
@@ -175,6 +180,15 @@ public final class ProcessingLayout {
         return this.presetY;
     }
 
+    /**
+     * The upgrade-slot hover hint for this machine, or {@code null} for {@link MachineMenu}'s default
+     * (Speed, Efficiency, Heat Sink, Scrubber).
+     */
+    @Nullable
+    public List<Component> upgradeHint() {
+        return this.upgradeHint == null ? null : this.upgradeHint.get();
+    }
+
     /** Builder on the default grid; every setter overrides one piece. */
     public static final class Builder {
         private final ProcessingSpec spec;
@@ -201,6 +215,8 @@ public final class ProcessingLayout {
         private int upgradeColumns = 4;
         private int presetX = 136;
         private int presetY = 4;
+        @Nullable
+        private Supplier<List<Component>> upgradeHint;
 
         private Builder(ProcessingSpec spec) {
             this.spec = spec;
@@ -295,6 +311,15 @@ public final class ProcessingLayout {
         public Builder preset(int x, int y) {
             this.presetX = x;
             this.presetY = y;
+            return this;
+        }
+
+        /**
+         * The upgrade-slot hover hint, for a machine that reads a different set of modules than the processing
+         * default (see {@link UpgradeSlotHints}). Built lazily, on first hover.
+         */
+        public Builder upgradeHint(Supplier<List<Component>> hint) {
+            this.upgradeHint = hint;
             return this;
         }
 

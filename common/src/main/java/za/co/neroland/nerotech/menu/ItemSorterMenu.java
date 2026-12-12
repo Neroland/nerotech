@@ -1,5 +1,7 @@
 package za.co.neroland.nerotech.menu;
 
+import java.util.List;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -30,5 +32,11 @@ public class ItemSorterMenu extends MachineMenu {
             this.addSlot(new OutputSlot(container, 5 + i, 58 + i * 19, 44));
         }
         addUpgradeAndPlayerSlots(playerInventory);
+    }
+
+    /** Upgrade-slot hover hint: the modules this machine reads. */
+    @Override
+    protected List<Component> upgradeSlotHint() {
+        return UpgradeSlotHints.noEffect();
     }
 }

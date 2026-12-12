@@ -1,5 +1,7 @@
 package za.co.neroland.nerotech.menu;
 
+import java.util.List;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -47,7 +49,7 @@ public class AnalyticsTerminalMenu extends MachineMenu {
         captureStatsTarget(playerInventory);
         int upgrades = this.totalNonPlayer - this.machineSlots;
         for (int i = 0; i < upgrades; i++) {
-            this.addSlot(new PredicateSlot(this.container, this.machineSlots + i, 102 + i * 18, 112));
+            this.addSlot(createUpgradeSlot(this.machineSlots + i, 102 + i * 18, 112));
         }
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
@@ -76,5 +78,11 @@ public class AnalyticsTerminalMenu extends MachineMenu {
             return AnalyticsTerminalPayload.of(this.containerId, terminal);
         }
         return MachineStatsPayload.of(this.containerId, machine); // unreachable in practice
+    }
+
+    /** Upgrade-slot hover hint: the modules this machine reads. */
+    @Override
+    protected List<Component> upgradeSlotHint() {
+        return UpgradeSlotHints.noEffect();
     }
 }

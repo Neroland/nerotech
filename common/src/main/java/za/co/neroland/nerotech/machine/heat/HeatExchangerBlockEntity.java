@@ -30,6 +30,7 @@ import za.co.neroland.nerotech.machine.tank.ProcessTankBlockEntity;
 import za.co.neroland.nerotech.machine.tank.TankMedium;
 import za.co.neroland.nerotech.menu.ProcessingLayout;
 import za.co.neroland.nerotech.menu.ProcessingMenu;
+import za.co.neroland.nerotech.menu.UpgradeSlotHints;
 
 /**
  * Heat Exchanger: moves heat between the machine on its front and the medium in the Process Tank on its
@@ -43,7 +44,8 @@ import za.co.neroland.nerotech.menu.ProcessingMenu;
 public class HeatExchangerBlockEntity extends NeroTechMachineBlockEntity {
 
     public static final ProcessingSpec SPEC = ProcessingSpec.items(0, 0);
-    public static final ProcessingLayout LAYOUT = ProcessingLayout.builder(SPEC).build();
+    public static final ProcessingLayout LAYOUT = ProcessingLayout.builder(SPEC)
+            .upgradeHint(UpgradeSlotHints::speedOnly).build();
 
     public static final String DETAIL_NO_TANK = "nerotech.machine.detail.heat_exchanger.no_tank";
     public static final String DETAIL_NO_MEDIUM = "nerotech.machine.detail.heat_exchanger.no_medium";

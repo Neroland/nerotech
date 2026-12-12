@@ -9,6 +9,7 @@ import net.minecraft.world.inventory.Slot;
 
 import org.jetbrains.annotations.Nullable;
 
+import za.co.neroland.nerolandcore.client.UpgradeSlotTooltip;
 import za.co.neroland.nerotech.machine.MachineStatus;
 import za.co.neroland.nerotech.menu.AnalyticsTerminalMenu;
 import za.co.neroland.nerotech.network.AnalyticsTerminalPayload;
@@ -94,6 +95,7 @@ public class AnalyticsTerminalScreen extends AbstractContainerScreen<AnalyticsTe
         // Before 26.1 AbstractContainerScreen.render does not draw the hovered-slot tooltip itself.
         super.render(extractor, mouseX, mouseY, partialTick);
         this.renderTooltip(extractor, mouseX, mouseY);
+        emitSlotHint(extractor, mouseX, mouseY);
     }
 
     @Override
@@ -138,9 +140,22 @@ public class AnalyticsTerminalScreen extends AbstractContainerScreen<AnalyticsTe
 
         //? if >=26.4 {
         super.extractContents(extractor);
+        emitSlotHint(extractor, extractor.mouseX(), extractor.mouseY());
         //?} else if >=26.1 {
         /*super.extractContents(extractor, mouseX, mouseY, partialTick);
+        emitSlotHint(extractor, mouseX, mouseY);
         *///?}
+    }
+
+    /** An empty upgrade slot's hover hint (the menu's upgradeSlotHint()); item tooltips win on a filled slot. */
+    private void emitSlotHint(GuiGraphicsExtractor extractor, int mouseX, int mouseY) {
+        //? if >=26.4 {
+        net.minecraft.client.gui.components.inventory.SlotWidget hoveredWidget = getHoveredSlot();
+        Slot hovered = hoveredWidget == null ? null : hoveredWidget.slot();
+        //?} else {
+        /*Slot hovered = this.hoveredSlot;
+        *///?}
+        UpgradeSlotTooltip.show(extractor, this.font, hovered, mouseX, mouseY);
     }
 
     /** The scan overview between the title divider (y17) and the upgrade row (y110). */

@@ -691,6 +691,7 @@
   "gui.nerotech.annunciator_panel.none": "No machine touching: mount it on a machine",
   "item.nerotech.heat_sink_module": "Heat Sink Module",
   "item.nerotech.scrubber_module": "Scrubber Module",
+  "nerotech.upgrade_hint.no_effect": "No module changes this machine",
   "item.nerotech.power_drill": "Power Drill",
   "item.nerotech.cutting_lance": "Cutting Lance",
   "item.nerotech.arc_wrench": "Arc Wrench",
