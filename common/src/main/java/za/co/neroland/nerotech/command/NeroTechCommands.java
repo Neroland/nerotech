@@ -2,6 +2,7 @@ package za.co.neroland.nerotech.command;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Predicate;
 
 import com.mojang.brigadier.Command;
 
@@ -109,16 +110,17 @@ public final class NeroTechCommands {
      * {@code RegisterCommandsEvent}, Fabric {@code CommandRegistrationCallback}) with the dispatcher.
      */
     public static void register(com.mojang.brigadier.CommandDispatcher<CommandSourceStack> dispatcher) {
-        // gallery: player-only, op level 2, and the executor further restricts to creative.
+        // gallery: op level 2; every executor refuses a non-player and a player outside creative.
+        // Minecraft 26.4 accepts only a Commands.hasPermission(...) check in requires(...), so nothing else goes there.
         // budget: op level 2, also from the console; reports machine types only (no players, no positions).
         dispatcher.register(
                 Commands.literal("nerotech")
                         .then(Commands.literal("budget")
-                                .requires(NeroTechCommands::isOperator)
+                                .requires(gamemasters())
                                 .executes(ctx -> runSafely(ctx.getSource(), "budget",
                                         () -> startBudget(ctx.getSource()))))
                         .then(Commands.literal("gallery")
-                                .requires(src -> src.getPlayer() != null && isOperator(src))
+                                .requires(gamemasters())
                                 .executes(ctx -> runSafely(ctx.getSource(), "gallery",
                                         () -> buildGallery(ctx.getSource())))
                                 .then(Commands.literal("clear")
@@ -160,17 +162,20 @@ public final class NeroTechCommands {
         };
     }
 
-    /** Op level 2 (game masters), on every Minecraft line. */
-    static boolean isOperator(CommandSourceStack source) {
+    /**
+     * Op level 2 (game masters), on every Minecraft line, as the predicate {@code requires(...)} takes. On 26.4 this
+     * must be the {@code Commands.hasPermission(...)} result itself: Minecraft and Fabric refuse any other predicate.
+     */
+    static Predicate<CommandSourceStack> gamemasters() {
         //? if >=1.21.11 {
         //? if >=26.4 {
         return Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(
-                net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)).test(source);
+                net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER));
         //?} else {
-        /*return Commands.hasPermission(Commands.LEVEL_GAMEMASTERS).test(source);
+        /*return Commands.hasPermission(Commands.LEVEL_GAMEMASTERS);
         *///?}
         //?} else {
-        /*return source.hasPermission(Commands.LEVEL_GAMEMASTERS);
+        /*return source -> source.hasPermission(Commands.LEVEL_GAMEMASTERS);
         *///?}
     }
 
