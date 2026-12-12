@@ -1,6 +1,9 @@
 package za.co.neroland.nerotech.menu;
 
+import java.util.List;
+
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
@@ -16,6 +19,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 
 import org.jetbrains.annotations.Nullable;
 
+import za.co.neroland.nerolandcore.upgrade.HintedSlot;
 import za.co.neroland.nerotech.config.NeroTechConfig;
 import za.co.neroland.nerotech.machine.NeroTechMachineBlockEntity;
 import za.co.neroland.nerotech.machine.ProcessingMachineBlockEntity;
@@ -187,8 +191,7 @@ public abstract class MachineMenu extends AbstractContainerMenu {
         for (int i = 0; i < upgrades; i++) {
             int col = i % columns;
             int row = i / columns;
-            this.addSlot(new PredicateSlot(this.container, this.machineSlots + i, upgradeX + col * 18,
-                    upgradeY + row * 18));
+            this.addSlot(createUpgradeSlot(this.machineSlots + i, upgradeX + col * 18, upgradeY + row * 18));
         }
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
@@ -207,6 +210,44 @@ public abstract class MachineMenu extends AbstractContainerMenu {
             /*this.addSlot(new Slot(playerInventory, col, 8 + col * 18, playerY + 58));
             *///?}
         }
+    }
+
+    // --- upgrade slot hint (0.17.0, additive) -------------------------------------------------------
+
+    /** The hint lines, built once on first hover (never at construction: subclass fields may not be set yet). */
+    @Nullable
+    private List<Component> upgradeHintCache;
+
+    /**
+     * An upgrade-module slot at container index {@code containerSlot}: placement is the container's
+     * ({@code canPlaceItem}), and while it is empty and hovered the screen shows {@link #upgradeSlotHint()}.
+     * Menus that lay out their own upgrade slots call this instead of {@code new PredicateSlot(...)}.
+     */
+    protected Slot createUpgradeSlot(int containerSlot, int x, int y) {
+        return new UpgradeSlot(this.container, containerSlot, x, y, this);
+    }
+
+    /**
+     * What this machine's upgrade slots accept, as the hover lines of an empty upgrade slot (Core's
+     * {@code UpgradeHints} format). The default is what the shared processing base reads: Speed and Efficiency
+     * Modules, the Heat Sink Module and the Scrubber Module ({@link UpgradeSlotHints#processing()}). Override in a
+     * menu whose machine reads a different set, returning {@link UpgradeSlotHints} or your own
+     * {@code UpgradeHints.builder()...build()}. Called on both sides; build Components only (no client classes,
+     * no player data). Add-on API: stable within a 0.x minor.
+     */
+    protected List<Component> upgradeSlotHint() {
+        return UpgradeSlotHints.processing();
+    }
+
+    /** {@link #upgradeSlotHint()}, built once per menu. */
+    public final List<Component> upgradeSlotHintLines() {
+        List<Component> lines = this.upgradeHintCache;
+        if (lines == null) {
+            List<Component> built = upgradeSlotHint();
+            lines = built == null ? List.<Component>of() : built;
+            this.upgradeHintCache = lines;
+        }
+        return lines;
     }
 
     // --- synced data (permille; see NeroTechMachineBlockEntity) --------------
@@ -408,6 +449,24 @@ public abstract class MachineMenu extends AbstractContainerMenu {
         @Override
         public boolean mayPlace(ItemStack stack) {
             return this.container.canPlaceItem(this.getContainerSlot(), stack);
+        }
+    }
+
+    /**
+     * An upgrade-module slot: a {@link PredicateSlot} that is also Core's {@link HintedSlot}, so an empty one shows
+     * its menu's {@link MachineMenu#upgradeSlotHint()} on hover.
+     */
+    protected static class UpgradeSlot extends PredicateSlot implements HintedSlot {
+        private final MachineMenu menu;
+
+        public UpgradeSlot(Container container, int index, int x, int y, MachineMenu menu) {
+            super(container, index, x, y);
+            this.menu = menu;
+        }
+
+        @Override
+        public List<Component> slotHint() {
+            return this.menu.upgradeSlotHintLines();
         }
     }
 

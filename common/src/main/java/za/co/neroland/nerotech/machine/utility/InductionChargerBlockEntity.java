@@ -32,6 +32,7 @@ import za.co.neroland.nerotech.machine.ProcessingMachineBlockEntity;
 import za.co.neroland.nerotech.machine.ProcessingSpec;
 import za.co.neroland.nerotech.menu.ProcessingLayout;
 import za.co.neroland.nerotech.menu.ProcessingMenu;
+import za.co.neroland.nerotech.menu.UpgradeSlotHints;
 
 /**
  * Induction Charger: a floor pad that tops up energy items held or worn by players standing within its
@@ -49,7 +50,8 @@ public class InductionChargerBlockEntity extends NeroTechMachineBlockEntity {
 
     /** No slots: the generic processing screen shows energy, status, upgrades and preset. */
     public static final ProcessingSpec SPEC = new ProcessingSpec(0, false, 0, 0L, 0L, 0L, 0L);
-    public static final ProcessingLayout LAYOUT = ProcessingLayout.builder(SPEC).build();
+    public static final ProcessingLayout LAYOUT = ProcessingLayout.builder(SPEC)
+            .upgradeHint(UpgradeSlotHints::speedOnly).build();
 
     private static final EquipmentSlot[] CHARGED_SLOTS = {EquipmentSlot.MAINHAND, EquipmentSlot.OFFHAND,
             EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};

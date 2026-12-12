@@ -36,6 +36,7 @@ import za.co.neroland.nerotech.machine.ProcessingMachineBlockEntity;
 import za.co.neroland.nerotech.machine.ProcessingSpec;
 import za.co.neroland.nerotech.menu.ProcessingLayout;
 import za.co.neroland.nerotech.menu.ProcessingMenu;
+import za.co.neroland.nerotech.menu.UpgradeSlotHints;
 
 /**
  * Annunciator Panel: an alarm board for the NeroTech machines touching it. It lights one lamp per alarm
@@ -52,7 +53,8 @@ import za.co.neroland.nerotech.menu.ProcessingMenu;
 public class AnnunciatorPanelBlockEntity extends NeroTechMachineBlockEntity {
 
     public static final ProcessingSpec SPEC = new ProcessingSpec(0, false, 0, 0L, 0L, 0L, 0L);
-    public static final ProcessingLayout LAYOUT = ProcessingLayout.builder(SPEC).build();
+    public static final ProcessingLayout LAYOUT = ProcessingLayout.builder(SPEC)
+            .upgradeHint(UpgradeSlotHints::noEffect).build();
 
     /** Registered by the integrator; the panel stays silent while it is absent. */
     public static final Identifier ALARM_SOUND = Identifier.fromNamespaceAndPath(NeroTechCommon.MOD_ID,

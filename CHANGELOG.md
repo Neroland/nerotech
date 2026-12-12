@@ -7,6 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-12
+
+### Added
+
+- Hovering an empty upgrade slot in a machine screen shows which modules that machine accepts, listing only the
+  modules it actually reads:
+  - Speed, Efficiency, Heat Sink and Scrubber Modules: the Ore Processor, Advanced Ore Processor, Fabricator,
+    Advanced Fabricator, Chemical Processor, Accelerator Controller, Deep Core Drill, Blast Foundry and the other
+    processing machines (Plate Press, Filament Spooler, Plasma Crucible, Component Forge, Laser Etcher, Crystal
+    Grower, Centrifuge, Reaction Vat, Cryo Distiller, Atmospheric Condenser).
+  - Speed, Efficiency and Heat Sink Modules: the Robotic Arm, Electrolyzer, Scrubber and Remediator.
+  - Speed, Heat Sink and Scrubber Modules: the Nero Generator, Bio Generator and Fusion Reactor.
+  - Speed and Heat Sink Modules: the Geothermal Generator and Gas Turbine.
+  - Speed Modules: the Solar Array, Wind Turbine, Heat Exchanger and Induction Charger.
+  - The Battery Bank, Grid Controller, Analytics Terminal, Item Sorter, Wireless Power Node, Auto Crafter, Fuel
+    Injector and Annunciator Panel say that no module changes them.
+- API (additive): `MachineMenu#upgradeSlotHint()` returns a machine's upgrade-slot hint and can be overridden by
+  add-on menus; `MachineMenu#createUpgradeSlot`, `menu.UpgradeSlotHints` and `ProcessingLayout.Builder#upgradeHint`
+  build and place hinted upgrade slots. `MachineScreen` shows the hint for every machine screen built on it.
+
+### Changed
+
+- Requires Neroland Core 1.35.0.
+- Dependencies: NeoForge 26.4.0.24-beta; NeroEconomy 0.13.1 (optional, compile-time API).
+
 ## [0.16.1] - 2026-12-11
 
 ### Fixed

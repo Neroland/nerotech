@@ -1,5 +1,7 @@
 package za.co.neroland.nerotech.menu;
 
+import java.util.List;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -26,5 +28,11 @@ public class BatteryBankMenu extends MachineMenu {
     public BatteryBankMenu(int id, Inventory playerInventory, Container container, ContainerData data) {
         super(ModMenuTypes.BATTERY_BANK.get(), id, container, data, MACHINE_SLOTS);
         addUpgradeAndPlayerSlots(playerInventory);
+    }
+
+    /** Upgrade-slot hover hint: the modules this machine reads. */
+    @Override
+    protected List<Component> upgradeSlotHint() {
+        return UpgradeSlotHints.noEffect();
     }
 }

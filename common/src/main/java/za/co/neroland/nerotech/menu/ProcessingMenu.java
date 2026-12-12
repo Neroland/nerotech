@@ -1,7 +1,9 @@
 package za.co.neroland.nerotech.menu;
 
+import java.util.List;
 import java.util.function.Supplier;
 
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -66,6 +68,13 @@ public class ProcessingMenu extends MachineMenu {
 
     public ProcessingLayout layout() {
         return this.layout;
+    }
+
+    /** The layout's upgrade hint, or the processing default. */
+    @Override
+    protected List<Component> upgradeSlotHint() {
+        List<Component> hint = this.layout.upgradeHint();
+        return hint != null ? hint : super.upgradeSlotHint();
     }
 
     private int extra(int index) {

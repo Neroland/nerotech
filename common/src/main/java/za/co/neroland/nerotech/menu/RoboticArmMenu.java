@@ -1,5 +1,7 @@
 package za.co.neroland.nerotech.menu;
 
+import java.util.List;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -28,5 +30,11 @@ public class RoboticArmMenu extends MachineMenu {
         super(ModMenuTypes.ROBOTIC_ARM.get(), id, container, data, MACHINE_SLOTS);
         this.addSlot(new PredicateSlot(container, RoboticArmBlockEntity.FILTER_SLOT, 80, 33));
         addUpgradeAndPlayerSlots(playerInventory);
+    }
+
+    /** Upgrade-slot hover hint: the modules this machine reads. */
+    @Override
+    protected List<Component> upgradeSlotHint() {
+        return UpgradeSlotHints.cleanWorker();
     }
 }

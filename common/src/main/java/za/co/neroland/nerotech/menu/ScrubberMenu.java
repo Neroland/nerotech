@@ -1,5 +1,7 @@
 package za.co.neroland.nerotech.menu;
 
+import java.util.List;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -25,5 +27,11 @@ public class ScrubberMenu extends MachineMenu {
         this.addSlot(new PredicateSlot(container, 0, 56, 33));
         this.addSlot(new OutputSlot(container, 1, 104, 33));
         addUpgradeAndPlayerSlots(playerInventory);
+    }
+
+    /** Upgrade-slot hover hint: the modules this machine reads. */
+    @Override
+    protected List<Component> upgradeSlotHint() {
+        return UpgradeSlotHints.cleanWorker();
     }
 }

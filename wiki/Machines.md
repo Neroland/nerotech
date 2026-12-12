@@ -167,6 +167,12 @@ Two more modules go in the same slots:
 These two are NeroTech's own modules: Core's upgrade framework holds them like any other card, and
 NeroTech's machines read them.
 
+Hover an empty upgrade slot to see which modules that machine accepts. The list names only the modules the
+machine actually reads: processing machines take all four of Speed, Efficiency, Heat Sink and Scrubber,
+generators skip Efficiency (and Scrubber when they burn nothing), the Solar Array, Wind Turbine, Heat Exchanger
+and Induction Charger read only Speed, and buffers, consoles and logistics blocks such as the Battery Bank, Grid
+Controller and Item Sorter say that no module changes them.
+
 Tools you carry (the Power Drill, Cutting Lance, Arc Wrench, Multimeter, Deposit Scanner, Thermal Goggles
 and Filter Mask) are on the [Tools](Tools.md) page.
 
