@@ -1,6 +1,14 @@
 {
   "prefix": "nerotech",
-  "origin": { "pos": [0.5, 200.0, 0.5], "yaw": 0.0, "pitch": 0.0 },
+  "origin": {
+    "pos": [
+      0.5,
+      200.0,
+      0.5
+    ],
+    "yaw": 0.0,
+    "pitch": 0.0
+  },
   "renderDistance": 12,
   "setup": [
     "forceload add -40 -40 145 40",
@@ -10,18 +18,130 @@
     "wait 100",
     "kill @e[type=minecraft:armor_stand]",
     "kill @e[type=minecraft:item,x=50,y=195,z=-36,dx=92,dy=25,dz=74]",
+    "time set noon",
+    "effect give @a minecraft:night_vision infinite 0 true",
     "wait 40"
   ],
   "shots": [
-    { "slug": "gas_fusion_reactor", "camera": [77.5, 207.0, 17.5], "yaw": -33.7, "pitch": 17.8, "settleTicks": 120 },
-    { "slug": "plant_overview", "camera": [30.0, 230.0, -60.0], "yaw": -45.9, "pitch": 19.5 },
-    { "slug": "heat_loop_blast_foundry", "camera": [85.5, 205.0, -24.5], "yaw": -32.3, "pitch": 22.0, "settleTicks": 80 },
-    { "slug": "deep_core_drill", "camera": [81.5, 203.5, -6.5], "yaw": -33.7, "pitch": 20.0, "settleTicks": 80 },
-    { "slug": "chemistry_chain", "camera": [53.5, 203.0, 20.5], "yaw": -29.7, "pitch": 21.0 },
-    { "slug": "process_tank_farm", "camera": [120.5, 204.0, -24.5], "yaw": 0.0, "pitch": 20.0 },
-    { "slug": "alarm_panels_night", "commands": ["time set midnight"], "camera": [90.5, 204.5, 1.5], "yaw": -9.5, "pitch": 20.8, "settleTicks": 80 },
-    { "slug": "blast_foundry_screen", "commands": ["time set noon"], "camera": [94.5, 201.5, -18.5], "yaw": -18.4, "pitch": 10.0, "open": [95, 202, -16] },
-    { "slug": "deep_core_drill_screen", "camera": [84.5, 203.0, -3.5], "yaw": -18.4, "pitch": 2.0, "open": [85, 204, -1] },
-    { "slug": "plasma_crucible_screen", "camera": [53.5, 201.0, -31.5], "yaw": -18.4, "pitch": 19.5, "open": [54, 201, -29] }
+    {
+      "slug": "gas_fusion_reactor",
+      "camera": [
+        80.5,
+        205.0,
+        20.5
+      ],
+      "yaw": -30.5,
+      "pitch": 15.0,
+      "settleTicks": 120
+    },
+    {
+      "slug": "plant_overview",
+      "camera": [
+        66.0,
+        218.0,
+        38.0
+      ],
+      "yaw": -144.0,
+      "pitch": 20.6
+    },
+    {
+      "slug": "heat_loop_blast_foundry",
+      "camera": [
+        89.0,
+        203.5,
+        -21.0
+      ],
+      "yaw": -18.4,
+      "pitch": 22.0,
+      "settleTicks": 80
+    },
+    {
+      "slug": "deep_core_drill",
+      "camera": [
+        83.0,
+        203.5,
+        -4.5
+      ],
+      "yaw": -35.5,
+      "pitch": 12.0,
+      "settleTicks": 80
+    },
+    {
+      "slug": "chemistry_chain",
+      "camera": [
+        57.5,
+        203.5,
+        21.5
+      ],
+      "yaw": 5.2,
+      "pitch": 20.0
+    },
+    {
+      "slug": "process_tank_farm",
+      "camera": [
+        120.5,
+        202.0,
+        -22.0
+      ],
+      "yaw": 0.0,
+      "pitch": 8.0
+    },
+    {
+      "slug": "alarm_panels",
+      "camera": [
+        91.5,
+        203.0,
+        5.5
+      ],
+      "yaw": 3.6,
+      "pitch": 20.0,
+      "settleTicks": 80
+    },
+    {
+      "slug": "laser_etcher_screen",
+      "camera": [
+        55.5,
+        201.0,
+        -3.5
+      ],
+      "yaw": -18.4,
+      "pitch": 19.5,
+      "open": [
+        56,
+        201,
+        -1
+      ],
+      "settleTicks": 60
+    },
+    {
+      "slug": "deep_core_drill_screen",
+      "camera": [
+        84.5,
+        203.0,
+        -3.5
+      ],
+      "yaw": -18.4,
+      "pitch": 2.0,
+      "open": [
+        85,
+        204,
+        -1
+      ]
+    },
+    {
+      "slug": "plasma_crucible_screen",
+      "camera": [
+        53.5,
+        201.0,
+        -31.5
+      ],
+      "yaw": -18.4,
+      "pitch": 19.5,
+      "open": [
+        54,
+        201,
+        -29
+      ]
+    }
   ]
 }
