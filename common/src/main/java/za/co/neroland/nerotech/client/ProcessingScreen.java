@@ -134,8 +134,10 @@ public class ProcessingScreen<T extends ProcessingMenu> extends MachineScreen<T>
     protected void extractMachine(GuiGraphicsExtractor extractor, int mouseX, int mouseY) {
         int x = this.leftPos;
         int y = this.topPos;
-        extractor.text(this.font, statusLine(), x + 8, y + ProcessingLayout.STATUS_Y,
-                READOUT_COLORS[readout().ordinal()], false);
+        // Kept inside the panel: a long cause is cut with "..." (no room for a second line above the
+        // header divider); the full line is the status tooltip.
+        extractor.text(this.font, GaugeTooltips.fit(this.font, statusLine(), statusLineWidth()), x + 8,
+                y + ProcessingLayout.STATUS_Y, READOUT_COLORS[readout().ordinal()], false);
 
         ProcessingLayout.Gauge e = this.layout.energy();
         if (drawsEnergyTrough()) {
@@ -195,6 +197,11 @@ public class ProcessingScreen<T extends ProcessingMenu> extends MachineScreen<T>
     /** Whether the progress arrow is drawn (the Annunciator Panel puts its alarm rows there instead). */
     protected boolean drawsWorkArrow() {
         return true;
+    }
+
+    /** Pixels the status line may use: from x 8 to 8 px short of the panel's right edge. */
+    protected int statusLineWidth() {
+        return this.imageWidth - 16;
     }
 
     /** The readout the status line shows (same word as the lamp). */
@@ -268,7 +275,8 @@ public class ProcessingScreen<T extends ProcessingMenu> extends MachineScreen<T>
     protected List<Component> tooltip(int mx, int my) {
         List<Component> lines = new ArrayList<>();
         Component status = statusLine();
-        if (inside(mx, my, 8, ProcessingLayout.STATUS_Y - 1, Math.max(40, this.font.width(status)), 10)) {
+        int drawn = this.font.width(GaugeTooltips.fit(this.font, status, statusLineWidth()));
+        if (inside(mx, my, 8, ProcessingLayout.STATUS_Y - 1, Math.max(40, drawn), 10)) {
             GaugeTooltips.status(lines, status, this.menu.status());
             return lines;
         }

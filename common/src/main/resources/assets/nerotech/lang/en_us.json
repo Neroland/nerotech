@@ -514,7 +514,7 @@
   "item.nerotech.foundry_heat_port": "Foundry Heat Port",
   "block.nerotech.foundry_heat_port.tooltip": "Goes in a Blast Foundry shell. Takes heat from an adjacent Heat Pipe or Heat Exchanger: the only way to heat a foundry",
   "nerotech.machine.detail.foundry_unformed": "Not formed, build a 3x3x3 or 5x5x5 Foundry Brick shell",
-  "nerotech.machine.detail.foundry_too_cold": "Too cold, needs %s furnace heat: feed its Heat Ports with Heat Pipes",
+  "nerotech.machine.detail.foundry_too_cold": "Too cold, needs %s furnace heat from Heat Pipes",
   "nerotech.machine.detail.foundry_short_batch": "Not enough for one batch: add more of each input",
   "gui.nerotech.tech_guide.step.blast_foundry": "Bulk Metal",
   "gui.nerotech.tech_guide.step.blast_foundry.text": "The Blast Foundry casts alloys by the batch. Put the controller in the middle of one wall of a hollow 3x3x3 Foundry Brick cube; grow the shell to 5x5x5 for four times the batch. Next: the Foundry Brick shell.",
