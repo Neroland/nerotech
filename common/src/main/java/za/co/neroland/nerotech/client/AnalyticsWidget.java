@@ -31,6 +31,9 @@ import za.co.neroland.nerotech.network.MachineStatsPayload;
 public final class AnalyticsWidget {
 
     private static final int CELL = 16;
+    /** The closed tab's label and its side padding: the tab is as wide as the label needs, at least {@link #CELL}. */
+    private static final String TAB_LABEL = "Ana";
+    private static final int TAB_PAD = 3;
     private static final int HEADER_H = 14;
     private static final int PANEL_W = 142;
     private static final int PANEL_H = 174;
@@ -162,9 +165,9 @@ public final class AnalyticsWidget {
         int py = guiTop + this.anchorY;
 
         if (!this.open) {
-            g.fill(px, py, px + CELL, py + CELL, TAB_CLOSED);
-            String tab = "Ana";
-            g.text(font, Component.literal(tab), px + CELL / 2 - font.width(tab) / 2, py + 4,
+            int tabW = tabWidth(font);
+            g.fill(px, py, px + tabW, py + CELL, TAB_CLOSED);
+            g.text(font, Component.literal(TAB_LABEL), px + (tabW - font.width(TAB_LABEL)) / 2, py + 4,
                     0xFF0A0A0A, false);
             return;
         }
@@ -191,13 +194,14 @@ public final class AnalyticsWidget {
         // The status line: one word naming the current limiting cause, colour-coded.
         MachineStatus status = MachineStatus.byOrdinal(stats.status());
         String statusKey = stats.statusDetail().isEmpty() ? status.translationKey() : stats.statusDetail();
-        g.text(font, Component.translatable(statusKey), px + 5, top + STATUS_Y,
-                statusColor(status), false);
+        g.text(font, GaugeTooltips.fit(font, Component.translatable(statusKey), PANEL_W - 10), px + 5,
+                top + STATUS_Y, statusColor(status), false);
 
         // Current values: heat / energy percentages + the net ops rate.
         String now = "Heat " + stats.heatPermille() / 10 + "%  ·  NE " + stats.energyPermille() / 10
                 + "%  ·  " + stats.opsRate() + " op/s";
-        g.text(font, Component.literal(now), px + 5, top + NOW_Y, SUBTLE, false);
+        g.text(font, GaugeTooltips.fit(font, Component.literal(now), PANEL_W - 10), px + 5, top + NOW_Y,
+                SUBTLE, false);
 
         // The three 60-second sparklines (1px column fills; partial history draws right-aligned
         // so "now" is always the rightmost column).
@@ -293,7 +297,11 @@ public final class AnalyticsWidget {
     public boolean mouseClicked(double mx, double my, int button, int guiLeft, int guiTop) {
         int px = guiLeft + this.anchorX;
         int py = guiTop + this.anchorY;
-        if (in(mx, my, px, py, this.open ? PANEL_W : CELL, HEADER_H)) {
+        // Same rectangles as render: the open header strip, or the whole closed tab.
+        boolean toggle = this.open
+                ? in(mx, my, px, py, PANEL_W, HEADER_H)
+                : in(mx, my, px, py, tabWidth(Minecraft.getInstance().font), CELL);
+        if (toggle) {
             this.open = !this.open;
             return true;
         }
@@ -305,6 +313,11 @@ public final class AnalyticsWidget {
     }
 
     // --- helpers ------------------------------------------------------------
+
+    /** The closed tab's width: the label plus padding on both sides, never narrower than {@link #CELL}. */
+    private static int tabWidth(Font font) {
+        return Math.max(CELL, font.width(TAB_LABEL) + 2 * TAB_PAD);
+    }
 
     private static boolean in(double mx, double my, int x, int y, int w, int h) {
         return mx >= x && mx < x + w && my >= y && my < y + h;

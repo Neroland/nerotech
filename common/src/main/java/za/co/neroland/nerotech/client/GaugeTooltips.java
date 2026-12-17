@@ -197,6 +197,42 @@ public final class GaugeTooltips {
         return wrapped;
     }
 
+    /**
+     * Fit one line into {@code width} pixels: the line itself when it fits, else its head (cut at a word
+     * boundary where one exists) followed by "...". Drawn lines that may run past a panel edge go
+     * through this; the full line stays available wherever the screen already shows it as a tooltip.
+     * A cut line loses styling; the lines fitted here use none.
+     */
+    public static Component fit(Font font, Component line, int width) {
+        if (font.width(line) <= width) {
+            return line;
+        }
+        String ellipsis = "...";
+        int room = width - font.width(ellipsis);
+        if (room < font.width("W")) {
+            return Component.literal(ellipsis);
+        }
+        List<FormattedText> parts = font.getSplitter().splitLines(line, room, Style.EMPTY);
+        if (parts.isEmpty()) {
+            return Component.literal(ellipsis);
+        }
+        //? if >=26.4 {
+        String head = parts.get(0).getString(Component.STRING_SIZE_LIMIT);
+        //?} else {
+        /*String head = parts.get(0).getString();
+        *///?}
+        // Drop a dangling separator so the cut reads "Too cold..." rather than "Too cold:...".
+        head = head.stripTrailing();
+        while (!head.isEmpty() && ",:;-".indexOf(head.charAt(head.length() - 1)) >= 0) {
+            head = head.substring(0, head.length() - 1).stripTrailing();
+        }
+        // splitLines measures with Style.EMPTY; re-check and trim characters if the head still overflows.
+        while (!head.isEmpty() && font.width(head) > room) {
+            head = head.substring(0, head.length() - 1);
+        }
+        return Component.literal(head + ellipsis);
+    }
+
     /** The wrap width for a screen {@code screenWidth} wide: half the window, 100..220 px. */
     public static int wrapWidth(int screenWidth) {
         return Math.max(100, Math.min(220, screenWidth / 2));
