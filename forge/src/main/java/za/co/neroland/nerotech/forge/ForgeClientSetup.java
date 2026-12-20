@@ -186,17 +186,39 @@ public final class ForgeClientSetup {
      */
     //? if >=26.1 {
     private static void onBakeFluidModels(net.minecraftforge.client.event.ModelEvent.BakeFluidModels event) {
+        // BakeFluidModels sits on Forge's global bus, not NeroTech's mod bus group, so it also fires on the
+        // resource reload behind Forge's mod-loading error screen, after loading stopped before NeroTech's
+        // DeferredRegisters were flushed. A RegistryObject.get() then throws "Registry Object not present" and
+        // the reload crashes over the real error. Bake only fluids that are in the registry.
         for (net.minecraft.resources.Identifier gas : za.co.neroland.nerotech.gas.NeroTechGases.ALL) {
+            if (!fluidRegistered(gas.getPath())) {
+                continue;
+            }
             net.minecraft.world.level.material.Fluid fluid = za.co.neroland.nerotech.fluid.NeroTechFluids.fluidFor(gas);
             event.register(fluid, bakeFluidModel(event, "block/" + gas.getPath() + "_still",
                     "block/" + gas.getPath() + "_flow", gas.getPath()));
         }
         for (za.co.neroland.nerotech.fluid.NeroTechLiquid liquid : za.co.neroland.nerotech.fluid.NeroTechLiquid.values()) {
+            //? if >=26.4 {
+            if (!fluidRegistered(liquid.id())) {
+                continue;
+            }
+            //?} else {
+            /*if (!fluidRegistered(liquid.id()) || !fluidRegistered(liquid.flowingId())) {
+                continue;
+            }
+            *///?}
             net.minecraft.client.renderer.block.FluidModel model =
                     bakeFluidModel(event, liquid.stillTexture(), liquid.flowTexture(), liquid.id());
             event.register(liquid.source(), model);
             event.register(liquid.flowing(), model);
         }
+    }
+
+    /** Whether {@code nerotech:<path>} is in the fluid registry (false when mod loading stopped before registration). */
+    private static boolean fluidRegistered(String path) {
+        return net.minecraft.core.registries.BuiltInRegistries.FLUID.containsKey(
+                net.minecraft.resources.Identifier.fromNamespaceAndPath(za.co.neroland.nerotech.NeroTechCommon.MOD_ID, path));
     }
 
     private static net.minecraft.client.renderer.block.FluidModel bakeFluidModel(
