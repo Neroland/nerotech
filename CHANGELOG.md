@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.17.3] - 2026-12-20
+
+### Fixed
+
+- Forge 26.1 and newer: when mod loading stopped early (for example another mod failed to load), the resource reload
+  behind Forge's error screen crashed with "Registry Object not present: nerotech:hydrogen" while baking NeroTech's
+  fluid models, hiding the real error. NeroTech now bakes models only for fluids that are registered.
+
+### Changed
+
+- Built against Neroland Core 1.36.0.
+
 ## [0.17.2] - 2026-12-17
 
 ### Added
