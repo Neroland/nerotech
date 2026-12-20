@@ -25,8 +25,8 @@
   `--check` fails on drift); then run `python3 ../nerocolonies/tools/check_blueprints.py --mod nerotech <that
   blueprints folder>`. `colony/ColonyBlueprintsTest` checks them. Edit the Python, never the JSON. No Java or
   manifest dependency on NeroColonies, and nothing there gates a NeroTech machine, recipe or item.
-- Targets **MC 1.20 through 26.4** (`mc_versions`) on **NeoForge (1.20.2+), MinecraftForge/Forge (all but
-  1.20.5, which has no Forge release), and Fabric** → **57 cells**, the same matrix as Neroland Core (the source is written for 26.x; older lines use `//?` blocks and the
+- Targets **MC 1.20 through 26.4.1** (`mc_versions`) on **NeoForge (1.20.2+), MinecraftForge/Forge (all but
+  1.20.5, which has no Forge release), and Fabric** → **60 cells**, the same matrix as Neroland Core (the source is written for 26.x; older lines use `//?` blocks and the
   `legacyRenames` list in `stonecutter.gradle.kts`). **Java 25** for 26.x, **Java 21** for 1.20.5-1.21.x, **Java 17** for 1.20-1.20.4. Mappings = official Mojang names (26.x ships de-obfuscated; no Parchment).
 
 ## Working rules
@@ -60,7 +60,7 @@
 ## Build & verify
 
 - **Never run plain `./gradlew build`** — the root loader modules are vestigial and fail. Build the
-  Stonecutter cells by name. The full set is **57 cells** plus ecjCheck. The 1.21.x/26.x core of it (26.x first, then 1.21.11 down
+  Stonecutter cells by name. The full set is **60 cells** plus ecjCheck. The 1.21.x/26.x core of it (26.x first, then 1.21.11 down
   to 1.21.1; add the 26.4, 1.20.x, 1.21.3, 26.1 and 26.1.1 cells the same way):
 
   ```text
