@@ -114,7 +114,7 @@ public final class FoundryContent {
     }
 
     /** This family's creative-tab entries, in display order. */
-    public static List<ItemLike> creativeContents() {
-        return List.of(BLAST_FOUNDRY_ITEM.get(), FOUNDRY_BRICK_ITEM.get(), FOUNDRY_HEAT_PORT_ITEM.get());
+    public static List<Supplier<? extends ItemLike>> creativeContents() {
+        return List.of(BLAST_FOUNDRY_ITEM, FOUNDRY_BRICK_ITEM, FOUNDRY_HEAT_PORT_ITEM);
     }
 }

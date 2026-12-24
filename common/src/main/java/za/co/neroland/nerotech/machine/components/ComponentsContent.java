@@ -122,7 +122,7 @@ public final class ComponentsContent {
     }
 
     /** This family's creative-tab entries, in display order. */
-    public static List<ItemLike> creativeContents() {
-        return List.of(COMPONENT_FORGE_ITEM.get(), LASER_ETCHER_ITEM.get(), CRYSTAL_GROWER_ITEM.get());
+    public static List<Supplier<? extends ItemLike>> creativeContents() {
+        return List.of(COMPONENT_FORGE_ITEM, LASER_ETCHER_ITEM, CRYSTAL_GROWER_ITEM);
     }
 }

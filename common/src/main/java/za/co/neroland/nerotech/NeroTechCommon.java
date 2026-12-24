@@ -36,6 +36,9 @@ public final class NeroTechCommon {
         za.co.neroland.nerotech.link.NeroTechLinkModule.register();
         // Core map API: the proximity-scoped pollution overlay (NeroMaps / the app draw it).
         za.co.neroland.nerotech.map.PollutionMapLayer.register();
+        // Nero Mods Demo: NeroTech's exhibit in Core's demo world. Core's demo worlds exist on Minecraft 26.3 and newer.
+        //? if >=26.3
+        za.co.neroland.nerotech.demo.NeroTechDemoModule.register();
         // Quest-pack hooks: listen for the hook gates a quest mod opens when a player completes one of
         // NeroTech's own quests (Core progression events only — no quest-mod dependency).
         za.co.neroland.nerotech.progression.QuestHooks.init();

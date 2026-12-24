@@ -113,7 +113,7 @@ public final class UtilityContent {
     }
 
     /** This family's creative-tab entries, in display order. */
-    public static List<ItemLike> creativeContents() {
-        return List.of(INDUCTION_CHARGER_ITEM.get(), ANNUNCIATOR_PANEL_ITEM.get());
+    public static List<Supplier<? extends ItemLike>> creativeContents() {
+        return List.of(INDUCTION_CHARGER_ITEM, ANNUNCIATOR_PANEL_ITEM);
     }
 }

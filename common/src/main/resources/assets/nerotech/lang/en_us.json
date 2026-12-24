@@ -960,5 +960,19 @@
   "gallery.nerotech.part.product": "Product",
   "blueprint.nerotech.machine_shop_1": "Machine Shop I",
   "blueprint.nerotech.machine_shop_2": "Machine Shop II",
-  "blueprint.nerotech.machine_shop_3": "Machine Shop III"
+  "blueprint.nerotech.machine_shop_3": "Machine Shop III",
+  "demo.nerotech.name": "NeroTech",
+  "demo.nerotech.guide.1": "NeroTech: machines, heat and fusion",
+  "demo.nerotech.guide.2": "Every machine here is powered and running",
+  "demo.nerotech.guide.3": "Right-click any machine to open its screen",
+  "demo.nerotech.fusion.title": "Fusion Reactor",
+  "demo.nerotech.fusion.try": "Walk up to the glass and look at the plasma",
+  "demo.nerotech.accelerator.title": "Particle Accelerator",
+  "demo.nerotech.accelerator.try": "Watch the beam lap, collide and launch again",
+  "demo.nerotech.steel.title": "Cindersteel line",
+  "demo.nerotech.steel.try": "Open the last chest to see the wire arrive",
+  "demo.nerotech.heat.title": "Blast Foundry",
+  "demo.nerotech.heat.try": "Follow the Heat Pipes back to the generator",
+  "demo.nerotech.chips.title": "Chip line",
+  "demo.nerotech.chips.try": "Open a Laser Etcher and hover over its gauges"
 }

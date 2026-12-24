@@ -89,7 +89,7 @@ public final class HeatContent {
     }
 
     /** This family's creative-tab entries, in display order. */
-    public static List<ItemLike> creativeContents() {
-        return List.of(HEAT_PIPE_ITEM.get(), HEAT_EXCHANGER_ITEM.get());
+    public static List<Supplier<? extends ItemLike>> creativeContents() {
+        return List.of(HEAT_PIPE_ITEM, HEAT_EXCHANGER_ITEM);
     }
 }

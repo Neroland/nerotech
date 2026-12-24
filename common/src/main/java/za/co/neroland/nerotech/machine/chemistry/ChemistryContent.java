@@ -130,8 +130,8 @@ public final class ChemistryContent {
     }
 
     /** This family's creative-tab entries, in display order. */
-    public static List<ItemLike> creativeContents() {
-        return List.of(CENTRIFUGE_ITEM.get(), CRYO_DISTILLER_ITEM.get(), ATMOSPHERIC_CONDENSER_ITEM.get(),
-                REACTION_VAT_ITEM.get());
+    public static List<Supplier<? extends ItemLike>> creativeContents() {
+        return List.of(CENTRIFUGE_ITEM, CRYO_DISTILLER_ITEM, ATMOSPHERIC_CONDENSER_ITEM,
+                REACTION_VAT_ITEM);
     }
 }
