@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-12-24
+
+### Added
+
+- A NeroTech exhibit in Neroland Core's demo world (Singleplayer, Nero Mods Demo) on Minecraft 26.3 and newer: a
+  gas-fed Fusion Reactor, a running Particle Accelerator, the Cindersteel line, a Blast Foundry on Heat Pipes and the
+  chip line, each with a short sign.
+
+### Changed
+
+- Requires Neroland Core 1.37.2.
+- Updated NeoForge, Forge and Fabric API to their latest builds.
+- Crash reports name two tags differently (mc_side and build), because Sentry reserves the old names.
+
+### Fixed
+
+- The creative inventory no longer crashes when a Forge client joins a server without NeroTech.
+
 ## [0.18.0] - 2026-12-20
 
 ### Added

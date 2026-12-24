@@ -2,6 +2,7 @@ package za.co.neroland.nerotech.item.tools;
 
 import java.util.List;
 import java.util.function.Function;
+import java.util.function.Supplier;
 
 import com.mojang.serialization.Codec;
 
@@ -149,8 +150,8 @@ public final class ToolsContent {
     }
 
     /** The tools' creative-tab entries, in display order. */
-    public static List<ItemLike> creativeContents() {
-        return List.of(POWER_DRILL.get(), CUTTING_LANCE.get(), ARC_WRENCH.get(), MULTIMETER.get(),
-                THERMAL_GOGGLES.get(), FILTER_MASK.get());
+    public static List<Supplier<? extends ItemLike>> creativeContents() {
+        return List.of(POWER_DRILL, CUTTING_LANCE, ARC_WRENCH, MULTIMETER,
+                THERMAL_GOGGLES, FILTER_MASK);
     }
 }

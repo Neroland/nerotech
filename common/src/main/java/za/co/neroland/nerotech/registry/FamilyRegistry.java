@@ -83,9 +83,9 @@ public final class FamilyRegistry {
         return out;
     }
 
-    /** Every family's creative-tab entries, in family order. */
-    public static List<ItemLike> creativeContents() {
-        List<ItemLike> out = new ArrayList<>();
+    /** Every family's creative-tab entries, unresolved, in family order. */
+    public static List<Supplier<? extends ItemLike>> creativeContents() {
+        List<Supplier<? extends ItemLike>> out = new ArrayList<>();
         for (MachineFamily family : FAMILIES) {
             out.addAll(family.creativeContents().get());
         }

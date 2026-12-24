@@ -101,6 +101,25 @@ public final class GalleryPlant {
         return parts.size();
     }
 
+    /**
+     * Places {@code parts} relative to {@code origin}, fills them for their roles and marks their machines as
+     * exhibits, so none of them credits a gate, trophy or statistic. The Nero Mods Demo exhibit is built this way.
+     */
+    public static void placeExhibit(ServerLevel level, BlockPos origin, List<Part> parts) {
+        for (Part part : parts) {
+            place(level, at(origin, part), part);
+        }
+        for (Part part : parts) {
+            BlockPos pos = at(origin, part);
+            if (!part.role().isEmpty()) {
+                fill(level, pos, part, List.of());
+            }
+            if (level.getBlockEntity(pos) instanceof NeroTechMachineBlockEntity machine) {
+                machine.markGalleryExhibit();
+            }
+        }
+    }
+
     private static boolean unusedCatalogueSlot(Part part, List<GalleryCatalogue.Chest> catalogue) {
         return part.role().startsWith("catalogue.")
                 && Integer.parseInt(part.role().substring("catalogue.".length())) >= catalogue.size();

@@ -124,7 +124,7 @@ public final class ExtractionContent {
     }
 
     /** This family's creative-tab entries, in display order. */
-    public static List<ItemLike> creativeContents() {
-        return List.of(DEEP_CORE_DRILL_ITEM.get(), DRILL_DERRICK_ITEM.get(), SURVEY_SCANNER.get());
+    public static List<Supplier<? extends ItemLike>> creativeContents() {
+        return List.of(DEEP_CORE_DRILL_ITEM, DRILL_DERRICK_ITEM, SURVEY_SCANNER);
     }
 }

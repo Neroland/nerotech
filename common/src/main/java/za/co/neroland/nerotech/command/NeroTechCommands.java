@@ -616,15 +616,27 @@ public final class NeroTechCommands {
      */
     private static void buildAcceleratorExhibit(ServerLevel level, BlockState floor, int cx, int cz, int fy) {
         tileFloor(level, floor, cx - 2, cx + 14, cz - 8, cz + 8, fy);
+        BlockPos controllerPos = placeAcceleratorRing(level, new BlockPos(cx, fy + 1, cz));
+        spawnLabelStand(level, controllerPos.above(5),
+                Component.literal("Accelerator Controller — closed octagon, Copper Dust → Iron Dust"));
+        spawnLabelStand(level, new BlockPos(cx + 6, fy + 6, cz),
+                Component.literal("Particle Accelerator — 8 RIGHT guides, ~1045 J on lap 3"));
+    }
 
+    /**
+     * Places the working accelerator ring with its controller at {@code controllerPos}: eight guides, both particle
+     * slots stocked, power and the coolant tower. It reaches 12 blocks east and 6 north and south of the controller.
+     *
+     * @return {@code controllerPos}
+     */
+    public static BlockPos placeAcceleratorRing(ServerLevel level, BlockPos controllerPos) {
         // Guides first, controller last: its very first trace then sees the whole ring closed.
         BlockState coil = ModBlocks.ACCELERATOR_COIL.get().defaultBlockState()
                 .setValue(AcceleratorGuideBlock.BEND, AcceleratorGuideBlock.Bend.RIGHT);
         for (int[] offset : RING_GUIDES) {
-            level.setBlockAndUpdate(new BlockPos(cx + offset[0], fy + 1, cz + offset[1]), coil);
+            level.setBlockAndUpdate(controllerPos.offset(offset[0], 0, offset[1]), coil);
         }
 
-        BlockPos controllerPos = new BlockPos(cx, fy + 1, cz);
         placeMachine(level, controllerPos, ModBlocks.COLLIDER_CORE.get(), Direction.NORTH);
         placeCreativeBattery(level, controllerPos.west()); // off-ring, so it never blocks the trace
         chargeMachine(level, controllerPos);
@@ -643,11 +655,7 @@ public final class NeroTechCommands {
         level.setBlockAndUpdate(pumpPos.above(2), ModBlocks.RADIATOR.get().defaultBlockState());
         placeCreativeBattery(level, pumpPos.west());
         chargeMachine(level, pumpPos);
-
-        spawnLabelStand(level, controllerPos.above(5),
-                Component.literal("Accelerator Controller — closed octagon, Copper Dust → Iron Dust"));
-        spawnLabelStand(level, new BlockPos(cx + 6, fy + 6, cz),
-                Component.literal("Particle Accelerator — 8 RIGHT guides, ~1045 J on lap 3"));
+        return controllerPos;
     }
 
     /**

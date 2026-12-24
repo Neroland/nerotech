@@ -108,8 +108,8 @@ public final class NeroTechTelemetry {
         scopes = own;
         own.configureScope(scope -> {
             scope.setTag("loader", Services.PLATFORM.getPlatformName().toLowerCase(Locale.ROOT));
-            scope.setTag("dist", Services.PLATFORM.isClient() ? "client" : "dedicated_server");
-            scope.setTag("runtime", dev ? "development" : "production");
+            scope.setTag("mc_side", Services.PLATFORM.isClient() ? "client" : "dedicated_server");
+            scope.setTag("build", dev ? "development" : "production");
             scope.setTag("mc_version", minecraftVersion());
             scope.setTag("cfg_pollution_attribution", Boolean.toString(NeroTechConfig.pollutionPerPlayerAttribution()));
             scope.setTag("cfg_fusion_meltdown", Boolean.toString(NeroTechConfig.fusionReactorMeltdownEnabled()));

@@ -2,6 +2,7 @@ package za.co.neroland.nerotech.registry;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
 
 import net.minecraft.core.registries.Registries;
@@ -420,12 +421,12 @@ public final class ModItems {
         }
     }
 
-    /** Every NeroTech item as {@link ItemLike}, in display order — drained into NeroTech's creative tab. */
-    public static List<ItemLike> creativeContents() {
-        List<ItemLike> out = new ArrayList<>();
-        for (RegistryEntry<? extends ItemLike> entry : creativeOrder()) {
-            out.add(entry.get());
-        }
+    /**
+     * Every NeroTech item, unresolved and in display order, for NeroTech's creative tab, which skips an entry that is
+     * not bound in this session.
+     */
+    public static List<Supplier<? extends ItemLike>> creativeContents() {
+        List<Supplier<? extends ItemLike>> out = new ArrayList<>(creativeOrder());
         // 0.8.0 machine families, in family order (FamilyRegistry), after NeroTech's own entries.
         out.addAll(FamilyRegistry.creativeContents());
         // 0.8.0 tools (item.tools), after the families.

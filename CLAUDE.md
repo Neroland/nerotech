@@ -13,7 +13,9 @@
   never lock a machine, recipe or item. Do not add use-locks.
 - Mod id: **`nerotech`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.nerotech`. Author: **Neroland**.
-- Version: **0.17.0** (`mod_version`; requires Neroland Core per `nerolandcore_version` in `gradle.properties`).
+- Version: **0.19.0** (`mod_version`; requires Neroland Core per `nerolandcore_version` in `gradle.properties`).
+  0.19.0 adds `demo/NeroTechDemoModule`, the exhibit for Core's Nero Mods Demo world (`>=26.3` only; it places gallery
+  bays from `GalleryLayout`, so a changed bay changes the exhibit; check it with `:fabric:26.4.1:captureDemo`).
   0.16.0 moves the Configurator and the Speed/Efficiency/Range/Capacity Modules to Core (`nerolandcore:*`; Core's
   `LegacyIds` converts the old `nerotech:*` ids, so NeroTech must never register those ids again); wireless pairing
   is `WirelessNodeBlockEntity implements ConfiguratorTool.Target`, the preset rides copy/paste through

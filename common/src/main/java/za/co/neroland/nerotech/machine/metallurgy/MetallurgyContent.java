@@ -131,8 +131,8 @@ public final class MetallurgyContent {
     }
 
     /** This family's creative-tab entries, in display order. */
-    public static List<ItemLike> creativeContents() {
-        return List.of(PLASMA_CRUCIBLE_ITEM.get(), PLATE_PRESS_ITEM.get(), FILAMENT_SPOOLER_ITEM.get(),
-                PLATE_DIE.get(), ROD_DIE.get(), WAFER_DIE.get());
+    public static List<Supplier<? extends ItemLike>> creativeContents() {
+        return List.of(PLASMA_CRUCIBLE_ITEM, PLATE_PRESS_ITEM, FILAMENT_SPOOLER_ITEM,
+                PLATE_DIE, ROD_DIE, WAFER_DIE);
     }
 }

@@ -1,0 +1,129 @@
+{
+  "modId": "nerotech",
+  "shots": [
+    {
+      "slug": "plot",
+      "camera": [
+        -3,
+        14,
+        25
+      ],
+      "target": [
+        18,
+        0,
+        15
+      ],
+      "settleTicks": 100
+    },
+    {
+      "slug": "entrance",
+      "camera": [
+        -9,
+        2.5,
+        16.5
+      ],
+      "target": [
+        17,
+        3,
+        16.5
+      ]
+    },
+    {
+      "slug": "fusion",
+      "camera": [
+        13,
+        4.5,
+        17
+      ],
+      "target": [
+        7.5,
+        4,
+        9
+      ]
+    },
+    {
+      "slug": "fusion_glass",
+      "camera": [
+        9.6,
+        3.2,
+        11.8
+      ],
+      "target": [
+        7.5,
+        4.3,
+        6.5
+      ]
+    },
+    {
+      "slug": "accelerator",
+      "camera": [
+        33,
+        6,
+        17
+      ],
+      "target": [
+        25,
+        1,
+        8
+      ],
+      "settleTicks": 100
+    },
+    {
+      "slug": "cindersteel_line",
+      "camera": [
+        6.5,
+        1.4,
+        17.5
+      ],
+      "target": [
+        7,
+        1.6,
+        23
+      ]
+    },
+    {
+      "slug": "blast_foundry",
+      "camera": [
+        21,
+        3.2,
+        15.5
+      ],
+      "target": [
+        19,
+        2,
+        23
+      ]
+    },
+    {
+      "slug": "chip_line",
+      "camera": [
+        33.5,
+        1.4,
+        17.5
+      ],
+      "target": [
+        34,
+        1.6,
+        23
+      ]
+    },
+    {
+      "slug": "laser_etcher_screen",
+      "camera": [
+        35.5,
+        1,
+        21
+      ],
+      "target": [
+        35.5,
+        1.6,
+        23.5
+      ],
+      "open": [
+        34.5,
+        1.5,
+        23.5
+      ]
+    }
+  ]
+}

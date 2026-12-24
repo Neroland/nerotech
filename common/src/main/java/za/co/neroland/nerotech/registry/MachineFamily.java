@@ -24,5 +24,5 @@ public record MachineFamily(
         Function<MachineTypeRegistry.Surface, List<Supplier<BlockEntityType<? extends NeroTechMachineBlockEntity>>>> machineTypes,
         Consumer<ScreenSink> screens,
         Consumer<RendererSink> renderers,
-        Supplier<List<ItemLike>> creativeContents) {
+        Supplier<List<Supplier<? extends ItemLike>>> creativeContents) {
 }

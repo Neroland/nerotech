@@ -95,7 +95,7 @@ public final class FusionContent {
     }
 
     /** This family's creative-tab entries, in display order. */
-    public static List<ItemLike> creativeContents() {
-        return List.of(FUEL_INJECTOR_ITEM.get(), EUROPIUM_FLUX_LATTICE_ITEM.get());
+    public static List<Supplier<? extends ItemLike>> creativeContents() {
+        return List.of(FUEL_INJECTOR_ITEM, EUROPIUM_FLUX_LATTICE_ITEM);
     }
 }
