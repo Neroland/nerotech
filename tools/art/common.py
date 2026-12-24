@@ -282,7 +282,8 @@ def paint_kit():
                 if half and x + (7 - y) > 7:      # upper-right half unlit
                     col = (44, 50, 54, 255) if not rim else (30, 34, 38, 255)
                 px[x, y] = col
-        save(img, "block", name)
+        # Drawn on an 8x8 grid, saved 16x16: Forge 26.4 refuses a smaller block sprite when mipmaps are on.
+        save(img.resize((16, 16), Image.NEAREST), "block", name)
 
     # heat_shimmer: dithered rising waves, tileable both ways (the renderer scrolls V).
     import math

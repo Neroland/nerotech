@@ -241,13 +241,14 @@ def paint_fuel_injector():
         px[x, 19] = STEEL[3]
     K.save_block(img, "fuel_injector_parts")
 
-    # renderer sprites: coupling ring (8x8) and nozzle glow (16x16), white
+    # renderer sprites: coupling ring (8x8 grid, saved 16x16: Forge 26.4 refuses a smaller block sprite with
+    # mipmaps on) and nozzle glow (16x16), white
     img = K.new_img().resize((8, 8))
     px = img.load()
     for y in range(8):
         for x in range(8):
             px[x, y] = WHITE if 2.2 <= math.hypot(x - 3.5, y - 3.5) <= 3.7 else K.CLEAR
-    K.save_block(img, "fuel_injector_ring")
+    K.save_block(img.resize((16, 16), 0), "fuel_injector_ring")
     img = K.new_img().resize((16, 16))
     px = img.load()
     for y in range(16):
