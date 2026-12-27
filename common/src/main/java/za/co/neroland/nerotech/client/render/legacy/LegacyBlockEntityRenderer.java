@@ -34,6 +34,11 @@ public final class LegacyBlockEntityRenderer<T extends BlockEntity, S extends Bl
         this.renderer.submit(state, poseStack, new SubmitNodeCollector(buffers), this.camera);
     }
 
+    @Override
+    public int getViewDistance() {
+        return this.renderer.getViewDistance();
+    }
+
     // NeoForge routes the per-block-entity frustum test through this; an unused method elsewhere.
     public AABB getRenderBoundingBox(T blockEntity) {
         return this.renderer.getRenderBoundingBox(blockEntity);
@@ -53,6 +58,18 @@ public final class LegacyBlockEntityRenderer<T extends BlockEntity, S extends Bl
             int overlay) {
         draw(blockEntity, partialTick, poseStack, buffers, light,
                 Minecraft.getInstance().gameRenderer.getMainCamera().getPosition());
+    }
+*///?}
+//? if >=1.21.6 && <1.21.9 {
+    /*@Override
+    public boolean shouldRenderOffScreen() {
+        return this.renderer.shouldRenderOffScreen();
+    }
+*///?}
+//? if <1.21.6 {
+    /*@Override
+    public boolean shouldRenderOffScreen(T blockEntity) {
+        return this.renderer.shouldRenderOffScreen();
     }
 *///?}
 //? if <1.21.9 {

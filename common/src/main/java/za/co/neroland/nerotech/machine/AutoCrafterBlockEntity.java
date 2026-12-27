@@ -137,6 +137,8 @@ public class AutoCrafterBlockEntity extends NeroTechMachineBlockEntity {
 
         int cost = NeroTechConfig.machineNePerTick() * interval;
         if (recipe.isEmpty() || result.isEmpty() || !energyBuffer().has(cost) || !canOutput(result)) {
+            reportStatus(recipe.isEmpty() || result.isEmpty() ? MachineStatus.STARVED
+                    : canOutput(result) ? MachineStatus.NO_ENERGY : MachineStatus.BLOCKED);
             this.maxProgress = 0;
             return;
         }
@@ -159,7 +161,19 @@ public class AutoCrafterBlockEntity extends NeroTechMachineBlockEntity {
         this.progress = 1;
         // BER surface: one press-stamp animation per completed craft (synced pulse counter).
         pulseClient();
+        reportStatus(MachineStatus.RUNNING);
         setChanged();
+    }
+
+    /** The preview and the lock's pattern are pictures; they never drop. */
+    @Override
+    protected int[] ghostSlots() {
+        return java.util.stream.IntStream.range(PREVIEW_SLOT, SLOTS).toArray();
+    }
+
+    @Override
+    public int[] blueprintPatternSlots() {
+        return java.util.stream.IntStream.range(TEMPLATE_START, SLOTS).toArray();
     }
 
     // --- BER client surface (hologram item + press-stamp pulse) --------------

@@ -3,7 +3,7 @@
 Player- and contributor-facing documentation for **NeroTech**, part of the **Neroland ecosystem**
 of sci-fi mods. Built on **Neroland Core**.
 
-> Requires **Neroland Core 1.37.3 or newer** (below 2.0). NeroTech runs on Minecraft 1.20 through 26.4.1: every line on Fabric, all but 1.20.5 on Forge (Forge has no release for it), and 1.20.2 onwards on NeoForge (1.21.3, 26.1 and 26.1.1 included). The NeoForge builds for 1.20.3 and 1.20.5 use beta loaders (20.3.8-beta and 20.5.21-beta), and the 26.1 and 26.1.1 NeoForge builds use beta loaders too.
+> Requires **Neroland Core 1.39.1 or newer** (below 2.0). NeroTech runs on Minecraft 1.20 through 26.4.1: every line on Fabric, all but 1.20.5 on Forge (Forge has no release for it), and 1.20.2 onwards on NeoForge (1.21.3, 26.1 and 26.1.1 included). The NeoForge builds for 1.20.3 and 1.20.5 use beta loaders (20.3.8-beta and 20.5.21-beta), and the 26.1 and 26.1.1 NeoForge builds use beta loaders too.
 > These versions use the in-game Tech Guide for recipe help.
 > Offworld Industry adds six production chains, 22 new
 > machines and blocks, a component ladder, seven powered tools, virtual deposits, heat you can pipe, a
@@ -16,8 +16,8 @@ of sci-fi mods. Built on **Neroland Core**.
 - [Standalone Progression](Progression.md) — the full path from first components to antimatter with
   only Neroland Core installed: every recipe from vanilla materials, no gates.
 - [Demo World](Demo-World.md) — walk through a ready-built, running NeroTech plant from the Singleplayer menu.
-- [Tech Guide](Tech-Guide.md) — the in-game handbook, now 18 chapters from first power to the gas-fed
-  fusion tier and the tools.
+- [Tech Guide](Tech-Guide.md) — the in-game handbook, 19 chapters from first power to the gas-fed
+  fusion tier, the tools and programmable factories.
 - [Materials & Components](Materials-and-Components.md) — Tier-1 crafting components and
   Earth-metal processing dusts, with their `c:` tags.
 - [Making Dust](Dusts.md) — every way to make dust: Ore Processor, Chemical Processor, Advanced
@@ -74,6 +74,8 @@ of sci-fi mods. Built on **Neroland Core**.
   containment breach.
 - [Automation & Handoff](Automation.md) — Auto Crafter, Item Sorter, Conveyor Belt, Robotic Arm, and
   the standard item-capability handoff surface NeroLogistics routes through.
+- [Programmable Factories](Programmable-Factories.md) — draw a production line, let robots build it again, and see what
+  slows it down.
 - [Exotic Endgame](Exotic-Endgame.md) — the Antimatter Cell (tier-4 fusion fuel), the Singularity
   Vault, and collider transmutation.
 - [Planets](Planets.md) — how solar output, ambient heat and the Atmospheric Condenser follow

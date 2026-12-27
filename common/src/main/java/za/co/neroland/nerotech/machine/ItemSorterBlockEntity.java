@@ -64,6 +64,11 @@ public class ItemSorterBlockEntity extends NeroTechMachineBlockEntity {
     }
 
     @Override
+    public int[] blueprintFilterSlots() {
+        return java.util.stream.IntStream.range(FILTER_START, BUFFER_START).toArray();
+    }
+
+    @Override
     protected void tickMachine(Level level, BlockPos pos, BlockState state) {
         if (!(level instanceof ServerLevel serverLevel) || serverLevel.getGameTime() % interval != 0) {
             return;

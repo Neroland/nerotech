@@ -13,10 +13,13 @@ Your first machines come from iron, copper, gold and redstone, so you can begin 
 - ⛏️ **Turn one ore into more.** The Ore Processor gives two dusts per ore, and chemistry pushes the yield higher.
 - 🛢️ **Drill without digging a hole.** Every chunk hides a deposit. Scan for a rich one, build a Deep Core Drill and leave the landscape untouched.
 - 🦾 **Watch it run itself.** Conveyor Belts, Robotic Arms, Item Sorters, Auto Crafters and Wireless Power Nodes do the hauling.
+- 📐 **Copy a whole factory.** Draw a line that works with a Factory Blueprint and let robots build it again somewhere else. A Control Console tells you which step slows it down.
 - 🏭 **Your smoke matters.** Pollution builds up around dirty factories. Clean it up with Scrubbers and Remediators, or wear a Filter Mask.
 - 🔧 **Pack serious tools.** A Power Drill, Cutting Lance, Thermal Goggles and more, all rechargeable.
 
 ![A Deep Core Drill tower running beside a battery and a chest, with a fusion reactor behind it](https://raw.githubusercontent.com/Neroland/nerotech/main/art/gallery/nerotech_gallery_04_deep_core_drill.png)
+
+![Small flying robots laying the blocks of a new production line inside its blue hologram](https://raw.githubusercontent.com/Neroland/nerotech/main/art/demo/nerotech_demo_factory_robots.png)
 
 ## Your first hour
 

@@ -142,6 +142,47 @@
         201,
         -29
       ]
+    },
+    {
+      "slug": "programmable_factory",
+      "camera": [
+        122.0,
+        205.5,
+        -9.5
+      ],
+      "yaw": 5.7,
+      "pitch": 28.0,
+      "settleTicks": 80
+    },
+    {
+      "slug": "control_console_screen",
+      "camera": [
+        121.5,
+        201.0,
+        -3.0
+      ],
+      "yaw": 0.0,
+      "pitch": 25.0,
+      "open": [
+        121,
+        201,
+        -1
+      ],
+      "settleTicks": 80
+    },
+    {
+      "slug": "factory_blueprint_screen",
+      "commands": [
+        "item replace entity @s weapon.mainhand from block 115 201 -1 container.0"
+      ],
+      "camera": [
+        122.0,
+        205.5,
+        -9.5
+      ],
+      "yaw": 5.7,
+      "pitch": 28.0,
+      "useItem": true
     }
   ]
 }

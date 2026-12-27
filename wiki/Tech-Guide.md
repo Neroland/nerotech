@@ -50,12 +50,16 @@ pages on the left of the screen.
 - **16. Drilling** — [deposits, the Deep Core Drill and the Deposit Scanner](Deposits-and-Drilling.md).
 - **17. Gas Fusion** — [Fuel Injectors and Flux Lattices](Fusion-Fuel.md).
 - **18. Tools** — the [powered tools](Tools.md) and the Induction Charger.
+- **19. Factories** — the [Factory Blueprint, Assembly Station and Control Console](Programmable-Factories.md).
+  New in 0.20.0.
 
-The milestone steps (first foundry pour, first deposit tapped, first Quantum Chip, gas-fed ignition)
+The milestone steps (first foundry pour, first deposit tapped, first Quantum Chip, gas-fed ignition, first line
+built, first line under control)
 tick when the milestone is recorded for you, including ones you earned before the guide had them.
 
 ## See also
 
+- [Programmable Factories](Programmable-Factories.md)
 - [Machines](Machines.md)
 - [Advanced Tier](Advanced-Tier.md)
 - [Fusion Reactor](Fusion-Reactor.md)

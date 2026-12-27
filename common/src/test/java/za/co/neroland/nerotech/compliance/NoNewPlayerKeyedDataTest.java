@@ -68,7 +68,9 @@ class NoNewPlayerKeyedDataTest {
             "configurator_state", "vault_contents", "tank_contents", "tool_charge", "tool_charged",
             "fitted_lens", "fitted_filter", "drill_mode", "carried_machine", "survey_scanner_state",
             // An int: operations a drill head has used. No player data.
-            "drill_head_wear");
+            "drill_head_wear",
+            // A drawing as a share code, and the two corners it was drawn from. No player data.
+            "blueprint", "blueprint_marks");
 
     private static final Pattern SAVED_DATA_DECL = Pattern.compile("extends\\s+SavedData\\b");
     private static final Pattern UUID_FIELD = Pattern.compile(
@@ -148,7 +150,7 @@ class NoNewPlayerKeyedDataTest {
         assertEquals(new TreeSet<>(DATA_COMPONENTS), found, "data component set changed: review it");
         for (String type : List.of("item/ConfiguratorState.java", "machine/VaultContents.java",
                 "machine/tank/TankContents.java", "item/tools/ToolCharge.java", "item/tools/CarriedMachine.java",
-                "machine/extraction/ScannerState.java")) {
+                "machine/extraction/ScannerState.java", "factory/BlueprintMarks.java", "factory/Blueprint.java")) {
             String code = stripComments(read(root().resolve(type)));
             assertFalse(code.contains("UUID") || code.contains("Player"), type + " holds player data");
         }

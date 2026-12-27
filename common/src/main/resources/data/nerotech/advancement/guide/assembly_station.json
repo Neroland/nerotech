@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "has_assembly_station": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nerotech:assembly_station"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_assembly_station"
+    ]
+  ]
+}

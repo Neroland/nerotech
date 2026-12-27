@@ -60,6 +60,7 @@ public final class ClientBlockEntityRenderers {
     public static void registerAll(Sink sink) {
         // 0.8.0 machine sounds and particles, driven client-side by the synced readout (no packets).
         za.co.neroland.nerotech.machine.MachineClientHook.install(new MachineEffects());
+        za.co.neroland.nerotech.factory.BlueprintClientHook.install(BlueprintScreen::open);
         // Nero Generator: turbine ring behind the intake grille + heat-lerped glow.
         add(sink, ModBlockEntities.NERO_GENERATOR.get(), NeroGeneratorRenderer::new);
         // Solar Array: the sun-tracking deck above the pedestal, folded flat at night.

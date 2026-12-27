@@ -220,5 +220,14 @@
         "attenuation_distance": 12
       }
     ]
+  },
+  "assembly_station.place": {
+    "subtitle": "subtitles.nerotech.assembly_station.place",
+    "sounds": [
+      {
+        "name": "nerotech:assembly_station/place",
+        "attenuation_distance": 12
+      }
+    ]
   }
 }

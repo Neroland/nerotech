@@ -23,7 +23,8 @@ class TechGuideTableTest {
             "atmospheric_condenser", "reaction_vat", "process_tank", "component_forge", "laser_etcher",
             "crystal_grower", "heat_pipe", "heat_exchanger", "deep_core_drill", "drill_derrick", "fuel_injector",
             "europium_flux_lattice", "induction_charger", "annunciator_panel", "power_drill", "cutting_lance",
-            "arc_wrench", "multimeter", "survey_scanner", "thermal_goggles", "filter_mask");
+            "arc_wrench", "multimeter", "survey_scanner", "thermal_goggles", "filter_mask", "factory_blueprint",
+            "assembly_station", "control_console");
 
     @Test
     void tableShape() {

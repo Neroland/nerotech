@@ -22,16 +22,17 @@ import za.co.neroland.nerotech.command.gallery.GalleryLayout.Kind;
 import za.co.neroland.nerotech.command.gallery.GalleryLayout.Part;
 import za.co.neroland.nerotech.command.gallery.GalleryPlant;
 import za.co.neroland.nerotech.machine.FusionReactorBlockEntity;
+import za.co.neroland.nerotech.machine.factory.AssemblyStationBlockEntity;
 import za.co.neroland.nerotech.registry.ModBlocks;
 import za.co.neroland.nerotech.registry.ModItems;
 
-// NeroTech's exhibit in a Neroland Core Nero Mods Demo world: five stops facing the path through the middle of the
+// NeroTech's exhibit in a Neroland Core Nero Mods Demo world: six stops facing the path through the middle of the
 // plot. North: a gas-fed Fusion Reactor and a running Particle Accelerator. South: the Cindersteel line, a Blast
-// Foundry heated by a generator, and the chip line. The bays are the ones /nerotech gallery builds, moved here.
+// Foundry heated by a generator, the chip line, and robots that build a copy of a finished line. The bays are the ones /nerotech gallery builds, moved here.
 // Fixed offsets only, and nothing about the player is read or stored.
 public final class NeroTechDemoModule implements DemoModule {
 
-    private static final DemoFootprint FOOTPRINT = DemoFootprint.of(40, 33);
+    private static final DemoFootprint FOOTPRINT = DemoFootprint.of(66, 33);
 
     // The north stops face south across the path, the south stops face north.
     private static final int NORTH_FRONT = 12;
@@ -90,6 +91,13 @@ public final class NeroTechDemoModule implements DemoModule {
         floor(ctx, 30, 21, 37, 25);
         southBay(ctx, "semiconductor", 30);
         sign(ctx, "chips", 34, 4, SOUTH_FRONT);
+        floor(ctx, 42, 21, 63, 27);
+        southBay(ctx, "factory", 41);
+        // The visitor presses Build, or the robots would be done long before anybody walks by.
+        if (ctx.level().getBlockEntity(ctx.at(46, 1, 23)) instanceof AssemblyStationBlockEntity station) {
+            station.stop();
+        }
+        sign(ctx, "factory", 52, 6, SOUTH_FRONT);
     }
 
     // A stack of Stellar Cells behind the gas in the injectors, so the plasma is still burning hours later.

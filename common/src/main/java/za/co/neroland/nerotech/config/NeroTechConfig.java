@@ -415,6 +415,15 @@ public final class NeroTechConfig {
             true, true, "an Annunciator Panel beeps once when a new alarm lights");
     private static final ConfigValue<Integer> ANNUNCIATOR_REFRESH_TICKS = SCHEMA.intRange("annunciatorRefreshTicks",
             10, 1, 200, true, "how often an Annunciator Panel re-reads the machines touching it");
+    // programmable factories
+    private static final ConfigValue<Boolean> FACTORY_BUILDING_ENABLED = SCHEMA.bool("factoryBuildingEnabled",
+            true, true, "Assembly Stations may build. Off, blueprints can still be drawn and looked at");
+    private static final ConfigValue<Integer> FACTORY_BLOCKS_PER_SECOND = SCHEMA.intRange("factoryBlocksPerSecond",
+            2, 1, 20, true, "blocks the robots of an Assembly Station place in a second, before Speed Modules and preset");
+    private static final ConfigValue<Integer> FACTORY_ENERGY_PER_BLOCK = SCHEMA.intRange("factoryEnergyPerBlock",
+            200, 0, 100_000, true, "NE one placed block costs, before Efficiency Modules and preset");
+    private static final ConfigValue<Integer> FACTORY_MAX_BLOCKS = SCHEMA.intRange("factoryMaxBlocks",
+            1024, 1, 1024, true, "most blocks one Factory Blueprint may hold");
     // upgrade modules (NeroTech-classified; Core's UpgradeType is closed)
     private static final ConfigValue<Integer> HEAT_SINK_MODULE_HEADROOM_PERMILLE = SCHEMA.intRange("heatSinkModuleHeadroomPermille",
             125, 0, 250, true, "share of the headroom between heatThrottleThreshold and heatCapacity each Heat Sink Module "
@@ -1163,5 +1172,23 @@ public final class NeroTechConfig {
     /** Register the schema with Core (reads/creates {@code nerotech.properties}). Idempotent. */
     public static synchronized void load() {
         ConfigManager.register(SCHEMA);
+    }
+
+    // --- programmable factories ---
+
+    public static boolean factoryBuildingEnabled() {
+        return FACTORY_BUILDING_ENABLED.get();
+    }
+
+    public static int factoryBlocksPerSecond() {
+        return FACTORY_BLOCKS_PER_SECOND.get();
+    }
+
+    public static int factoryEnergyPerBlock() {
+        return FACTORY_ENERGY_PER_BLOCK.get();
+    }
+
+    public static int factoryMaxBlocks() {
+        return FACTORY_MAX_BLOCKS.get();
     }
 }

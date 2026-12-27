@@ -110,8 +110,17 @@ the container **behind** it and puts them into the container **in front** of it,
 
 **Craft:** Machine Frame, 2 Circuit Boards, 2 Nero Coils and 2 Iron Dust.
 
+## Whole lines at once
+
+Once a line works, draw it with a **Factory Blueprint** and let an **Assembly Station** build it again, settings and
+filters included. A **Control Console** shows which step slows it down. See
+[Programmable Factories](Programmable-Factories.md).
+
+![Assembly robots laying the blocks of a new production line](https://raw.githubusercontent.com/Neroland/nerotech/main/art/demo/nerotech_demo_factory_robots.png)
+
 ## See also
 
+- [Programmable Factories](Programmable-Factories.md)
 - [Tier-1 Machines](Machines.md)
 - [Advanced Tier](Advanced-Tier.md)
 - [Exotic Endgame](Exotic-Endgame.md)

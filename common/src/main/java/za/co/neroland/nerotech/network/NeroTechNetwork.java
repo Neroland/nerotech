@@ -85,6 +85,10 @@ public final class NeroTechNetwork {
                 ClientMachineStats::accept);
         clientbound(AnalyticsTerminalPayload.TYPE, AnalyticsTerminalPayload.STREAM_CODEC,
                 ClientTerminalStats::accept);
+        // Programmable factories: what the station's and the console's open screens show, and blueprint edits.
+        clientbound(AssemblyStationPayload.TYPE, AssemblyStationPayload.STREAM_CODEC, ClientFactoryStats::accept);
+        clientbound(ControlConsolePayload.TYPE, ControlConsolePayload.STREAM_CODEC, ClientFactoryStats::accept);
+        serverbound(BlueprintEditPayload.TYPE, BlueprintEditPayload.STREAM_CODEC, BlueprintEditPayload::handle);
         // Stage H: the overclock-preset selector intent (server-validated in the payload class).
         serverbound(MachinePresetPayload.TYPE, MachinePresetPayload.STREAM_CODEC,
                 MachinePresetPayload::handle);

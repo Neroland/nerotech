@@ -14,6 +14,7 @@ import za.co.neroland.nerotech.machine.NeroTechMachineBlockEntity;
 import za.co.neroland.nerotech.machine.chemistry.ChemistryContent;
 import za.co.neroland.nerotech.machine.components.ComponentsContent;
 import za.co.neroland.nerotech.machine.extraction.ExtractionContent;
+import za.co.neroland.nerotech.machine.factory.FactoryContent;
 import za.co.neroland.nerotech.machine.foundry.FoundryContent;
 import za.co.neroland.nerotech.machine.fusion.FusionContent;
 import za.co.neroland.nerotech.machine.heat.HeatContent;
@@ -21,7 +22,7 @@ import za.co.neroland.nerotech.machine.metallurgy.MetallurgyContent;
 import za.co.neroland.nerotech.machine.utility.UtilityContent;
 
 /**
- * The eight 0.8.0 machine families, in a fixed order. Every central place iterates this list once
+ * The machine families, in a fixed order. Every central place iterates this list once
  * (registry init after the four providers, the {@code own*MachineTypes()} lists, the creative tab, the
  * three loaders' screen registration and {@code ClientBlockEntityRenderers.registerAll}), so a family
  * package adds a machine by editing only its own {@code <Family>Content} class.
@@ -50,7 +51,9 @@ public final class FamilyRegistry {
             new MachineFamily("fusion", FusionContent::init, FusionContent::machineTypes,
                     FusionContent::screens, FusionContent::renderers, FusionContent::creativeContents),
             new MachineFamily("utility", UtilityContent::init, UtilityContent::machineTypes,
-                    UtilityContent::screens, UtilityContent::renderers, UtilityContent::creativeContents));
+                    UtilityContent::screens, UtilityContent::renderers, UtilityContent::creativeContents),
+            new MachineFamily("factory", FactoryContent::init, FactoryContent::machineTypes,
+                    FactoryContent::screens, FactoryContent::renderers, FactoryContent::creativeContents));
 
     private static boolean initialised;
 

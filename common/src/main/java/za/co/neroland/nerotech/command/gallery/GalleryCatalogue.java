@@ -24,7 +24,8 @@ public final class GalleryCatalogue {
 
     /** The tools (and Core's Configurator) on the rack and in the tools chest. */
     public static final Set<String> TOOLS = Set.of("power_drill", "cutting_lance", "arc_wrench", "multimeter",
-            "survey_scanner", "thermal_goggles", "filter_mask", "nerolandcore:configurator");
+            "survey_scanner", "thermal_goggles", "filter_mask", "factory_blueprint",
+            "nerolandcore:configurator");
 
     /**
      * Neroland Core's shared machine tools every NeroTech machine uses (the Configurator and the four Core

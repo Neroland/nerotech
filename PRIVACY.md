@@ -130,6 +130,19 @@ Core's privacy notice and erased through the same shared data-erasure hook.
 - **Logs** — nothing NeroTech logs at INFO or above contains a UUID, a player name, coordinates or text
   written by players.
 
+## Programmable factories (0.20.0)
+
+Factory Blueprints, Assembly Stations and Control Consoles add **no store keyed by a player**.
+
+- A **Factory Blueprint** holds, on the item, the blocks of a line, how its machines are set, a name the player may type,
+  and the place in the world the line was drawn at. A **share code** holds the drawing and its name only: no place, no
+  player. Codes are copied to and pasted from the player's own clipboard; NeroTech sends them nowhere but to the server the
+  player is on.
+- An **Assembly Station** and a **Control Console** save world data: the drawing and where it goes, and the lines watched
+  with their targets. Neither saves or shows who started a build or watches a line, and what they hold is never logged.
+- Two milestone records, first line built and first line under control, work like the 0.8.0 operator milestones above:
+  the operator is held in memory only, and the record is a gate id in Neroland Core's store, erased with the rest.
+
 ## Map fields (0.14.0)
 
 NeroTech offers two map fields through Neroland Core's map API: regional pollution and deposit richness, per

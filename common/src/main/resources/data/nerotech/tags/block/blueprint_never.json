@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "nerolandcore:creative_battery",
+      "required": false
+    },
+    {
+      "id": "nerolandcore:creative_fluid_tank",
+      "required": false
+    },
+    {
+      "id": "nerolandcore:creative_gas_tank",
+      "required": false
+    },
+    {
+      "id": "nerolandcore:creative_item_store",
+      "required": false
+    },
+    {
+      "id": "nerocolonies:colony_beacon",
+      "required": false
+    },
+    {
+      "id": "nerocolonies:outpost_beacon",
+      "required": false
+    }
+  ]
+}

@@ -137,6 +137,12 @@ Comparator output depends on the panel's channel. Crouch-use with an empty hand 
 For one redstone line per alarm, put one panel per alarm on the same machine. Panels do not read other
 panels, so they do not chain. A plain use opens the status screen.
 
+### Assembly Station and Control Console
+
+The Assembly Station's robots build a copy of a production line from a Factory Blueprint. The Control Console watches up
+to six lines, names the step that slows each one down, and stops or runs them. See
+[Programmable Factories](Programmable-Factories.md).
+
 ## Gauge tooltips
 
 Hover any bar or gauge in a NeroTech machine screen to see what it is, how much it holds against its
@@ -185,6 +191,7 @@ locks anything in NeroTech. The [Advanced Tier](Advanced-Tier.md) is paced purel
 
 ## See also
 
+- [Programmable Factories](Programmable-Factories.md)
 - [Materials & Components](Materials-and-Components.md)
 - [Material Map](Material-Map.md)
 - [Config](Config.md)

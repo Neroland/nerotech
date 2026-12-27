@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "nerotech:block/control_console"
+    },
+    "facing=east": {
+      "model": "nerotech:block/control_console",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "nerotech:block/control_console",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "nerotech:block/control_console",
+      "y": 270
+    }
+  }
+}

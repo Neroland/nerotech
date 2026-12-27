@@ -52,6 +52,8 @@
     "nerotech:plate_press",
     "nerotech:filament_spooler",
     "nerotech:induction_charger",
-    "nerotech:annunciator_panel"
+    "nerotech:annunciator_panel",
+    "nerotech:assembly_station",
+    "nerotech:control_console"
   ]
 }

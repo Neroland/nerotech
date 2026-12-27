@@ -146,6 +146,11 @@ public abstract class MachineMenu extends AbstractContainerMenu {
         }
     }
 
+    /** Sends the next snapshot with the next tick, after a button changed what the viewer looks at. */
+    protected void refreshStats() {
+        this.statsCountdown = 0;
+    }
+
     /**
      * Vanilla calls this once per server tick while the menu is open — the seam for the Stage G
      * analytics stream: every {@value #STATS_SYNC_TICKS} ticks, push this machine's snapshot to

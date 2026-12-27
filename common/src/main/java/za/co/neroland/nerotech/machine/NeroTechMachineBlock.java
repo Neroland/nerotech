@@ -97,7 +97,7 @@ public abstract class NeroTechMachineBlock extends BaseEntityBlock {
         ItemStack stack = player.getItemInHand(hand);
     *///?}
         noteOperator(level, pos, player);
-        if (stack.getItem() instanceof ConfiguratorTool) {
+        if (stack.getItem() instanceof ConfiguratorTool || passesToItem(stack)) {
             //? if >=1.21.2 {
             return InteractionResult.PASS;
             //?} else if >=1.20.5 {
@@ -112,6 +112,11 @@ public abstract class NeroTechMachineBlock extends BaseEntityBlock {
         /*return hand == InteractionHand.MAIN_HAND
                 ? useWithoutItem(state, level, pos, player, hit) : InteractionResult.PASS;
         *///?}
+    }
+
+    /** Whether a click with this item is meant for the item instead of the machine's screen. */
+    protected boolean passesToItem(ItemStack stack) {
+        return stack.getItem() instanceof za.co.neroland.nerotech.factory.BlueprintItem;
     }
 
     //? if >=1.20.5 {
@@ -217,6 +222,7 @@ public abstract class NeroTechMachineBlock extends BaseEntityBlock {
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
         if (!state.is(newState.getBlock()) && !level.isClientSide()
                 && level.getBlockEntity(pos) instanceof NeroTechMachineBlockEntity machine) {
+            machine.clearGhostSlots();
             net.minecraft.world.Containers.dropContents(level, pos, machine);
             level.updateNeighbourForOutputSignal(pos, this);
         }

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "A": "nerotech:robotic_arm",
+    "C": "nerotech:circuit_board",
+    "F": "nerotech:machine_frame",
+    "N": "nerotech:nero_coil",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "ACA",
+    "NFN",
+    "III"
+  ],
+  "result": {
+    "id": "nerotech:assembly_station"
+  }
+}

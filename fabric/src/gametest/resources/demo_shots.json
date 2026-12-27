@@ -124,6 +124,103 @@
         1.5,
         23.5
       ]
+    },
+    {
+      "slug": "factory_plan",
+      "camera": [
+        42.5,
+        5,
+        18.5
+      ],
+      "target": [
+        47.5,
+        1.6,
+        24.5
+      ],
+      "settleTicks": 60
+    },
+    {
+      "slug": "assembly_station_screen",
+      "camera": [
+        46.5,
+        1,
+        21
+      ],
+      "target": [
+        46.5,
+        1.6,
+        23.5
+      ],
+      "open": [
+        46.5,
+        1.5,
+        23.5
+      ]
+    },
+    {
+      "slug": "factory_robots",
+      "camera": [
+        43.6,
+        3.6,
+        20.6
+      ],
+      "target": [
+        47.6,
+        1.7,
+        24.6
+      ],
+      "open": [
+        46.5,
+        1.5,
+        23.5
+      ],
+      "press": "gui.nerotech.assembly_station.build",
+      "pressTicks": 235
+    },
+    {
+      "slug": "factory",
+      "camera": [
+        53,
+        6,
+        13
+      ],
+      "target": [
+        52,
+        1.5,
+        23
+      ],
+      "settleTicks": 300
+    },
+    {
+      "slug": "factory_console",
+      "camera": [
+        53.6,
+        2.2,
+        21.4
+      ],
+      "target": [
+        52.6,
+        1.2,
+        23.5
+      ]
+    },
+    {
+      "slug": "control_console_screen",
+      "camera": [
+        52.5,
+        1,
+        21
+      ],
+      "target": [
+        52.5,
+        1.4,
+        23.5
+      ],
+      "open": [
+        52.5,
+        1.5,
+        23.5
+      ]
     }
   ]
 }

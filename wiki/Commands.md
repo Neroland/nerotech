@@ -36,7 +36,7 @@ What it builds:
   running the way it is wired in survival: generators, processing lines, the pollution pair, the Analytics
   Terminal, a Tech Guide pedestal, formed Fusion Reactor shells, the Particle Accelerator ring, the gas chain,
   the coolant loop, the power park and the automation lane.
-- **The Offworld Industry plant** east of the rotunda, twelve bays:
+- **The Offworld Industry plant** east of the rotunda, thirteen bays:
   - one bay per chain (Structural, Superconductor, Semiconductor, Optics, Chemistry, Fusion Fuel), running
     from raw input to product;
   - a heat loop carrying reactor heat through Heat Pipes into a formed 3x3x3 Blast Foundry;
@@ -44,7 +44,9 @@ What it builds:
   - a Fusion Reactor fitted with two Fuel Injectors and four Europium Flux Lattices in its shell;
   - Annunciator Panels showing each alarm, a tool rack and an Induction Charger;
   - an item catalogue of everything NeroTech registers, grouped by family;
-  - a tank farm of Process Tank columns.
+  - a tank farm of Process Tank columns;
+  - a [programmable factory](Programmable-Factories.md): a finished line, the Control Console that watches it, and an
+    Assembly Station whose robots build a copy.
 
 Every machine the gallery places is marked as an exhibit: it never opens a milestone, awards a trophy or
 counts towards a statistic. The demo deposit is fixed and never runs out, and drilling it writes nothing to
