@@ -13,7 +13,8 @@
   never lock a machine, recipe or item. Do not add use-locks.
 - Mod id: **`nerotech`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.nerotech`. Author: **Neroland**.
-- Version: **0.20.0** (`mod_version`; requires Neroland Core per `nerolandcore_version` in `gradle.properties`).
+- Version: **0.21.0** (`mod_version`; requires Neroland Core per `nerolandcore_version` in `gradle.properties`).
+  0.21.0 adds the link section `lines` (Control Console lines; pure `link/LinesFormat`).
   0.20.0 adds **programmable factories**: pure rules in `factory/` (`Blueprint`, `BlueprintCode` = share code `NT1-`,
   `Placement`, `LineAnalysis`, `TargetRule`; unit-tested), world side in `factory/BlueprintBlocks` and `machine/factory/`
   (`AssemblyStationBlockEntity`, `ControlConsoleBlockEntity`). Robots never break a block or load a chunk; claims are asked
@@ -126,7 +127,7 @@
 - `deposit/` — virtual deposits (`DepositSeed`, `DepositTable`, `DepositState` behind Core `SavedDataRecovery`,
   `DepositService`); tables in `data/nerotech/nerotech_deposits/`.
 - `item/tools/` — the seven tools; `upgrade/` — Heat Sink and Scrubber modules.
-- `link/` — link schema 2 (`nearby`, `catalogue`, handle-based preset action, alarm events); `map/` — the
+- `link/` — link schema 3 (`nearby`, `catalogue`, `lines`, handle-based preset action, alarm events); `map/` — the
   provider for Core's map API (`PollutionMapLayer`: the pollution layer and, since 0.14.0, the measured-only fields
   `nerotech:pollution` and `nerotech:deposit_richness`; pure rules in `FieldRules`; `FieldReadings` fires
   `MapEvents.fireMeasured` from the Multimeter and the Deposit Scanner for their own user). Fields describe the

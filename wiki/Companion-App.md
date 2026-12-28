@@ -6,7 +6,7 @@ When a server runs Core, NeroTech and the NeroLink bridge mod, the NeroLink phon
 
 NeroTech itself ships **no** network server. It only *registers* what it exposes with Core's link registry;
 the NeroLink bridge serves it to paired app clients. Without NeroLink none of this runs and NeroTech plays
-exactly as before. The developer reference, with every field, is [Link Module](Link-Module.md) (link schema 2).
+exactly as before. The developer reference, with every field, is [Link Module](Link-Module.md) (link schema 3).
 
 > **Privacy first (POPIA/GDPR).** Personal data in the app is **your own only**. Nothing in the NeroTech
 > section gives another player's name, position or base, or a machine's coordinates. See [Privacy](Privacy.md).
@@ -16,6 +16,7 @@ exactly as before. The developer reference, with every field, is [Link Module](L
 | Screen | What it shows | Scope |
 | --- | --- | --- |
 | **Nearby** | NeroTech machines within 128 blocks of where you stand in game, while you are online: type, state (idle, working, starved, overheating, failing, full), alarms, and energy, heat and tank levels. No coordinates and no owner. | Where you are, now |
+| **Production lines** | The lines of the [Control Consoles](Programmable-Factories.md) near you, on ground you may use: what each line is told to do, its stock, how busy every step is and what slows it down. | Where you are, now |
 | **Chain planner** | Pick a product and see its chain step by step, with the standalone route (NeroTech and Core only) and the offworld route (with Nerospace). Built from the server's real recipes, so a pack's changes show up. | Public, the same for everyone |
 | **Tech Guide** | Your [Tech Guide](Tech-Guide.md) progress: chapters started and steps seen. | Yours |
 | **Pollution** | Your **own** attributed pollution total, only when the server has turned on per-player attribution and you have not opted out; otherwise a short note. While you are online, the coarse pollution band of the area you stand in. | Yours |

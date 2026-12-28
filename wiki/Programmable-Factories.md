@@ -102,6 +102,8 @@ bars it gives one answer:
   Shift for 16, Ctrl for 64). The line stops when that many are in the chests and vaults inside the line, and starts again
   when less than three quarters are left.
 
+With the [NeroLink app](Companion-App.md) you can look at the lines near you on your phone.
+
 Machines go back to normal a moment after a console is removed or its chunk unloads, so a line can never stay stuck.
 
 ## See it running

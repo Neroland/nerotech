@@ -2,6 +2,7 @@ package za.co.neroland.nerotech.link;
 
 import java.security.SecureRandom;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -39,10 +40,12 @@ import za.co.neroland.nerolandcore.link.LinkSnapshotProvider;
 import za.co.neroland.nerolandcore.link.NeroLinkRegistry;
 
 import za.co.neroland.nerotech.config.NeroTechConfig;
+import za.co.neroland.nerotech.factory.BlueprintItem;
 import za.co.neroland.nerotech.guide.TechGuide;
 import za.co.neroland.nerotech.guide.TechGuideSeenState;
 import za.co.neroland.nerotech.machine.MachinePreset;
 import za.co.neroland.nerotech.machine.NeroTechMachineBlockEntity;
+import za.co.neroland.nerotech.machine.factory.ControlConsoleBlockEntity;
 import za.co.neroland.nerotech.machine.utility.AnnunciatorPanelBlockEntity;
 import za.co.neroland.nerotech.platform.Services;
 import za.co.neroland.nerotech.pollution.PollutionAttributionPrefs;
@@ -67,6 +70,8 @@ import za.co.neroland.nerotech.pollution.PollutionState;
  *       plus an opaque 30 s handle. No coordinates, no owner, no direction (see {@link NearbyFormat}).</li>
  *   <li>{@code catalogue} (schema 2) — PUBLIC machines, materials and the six chains, identical for
  *       every requester (see {@link CatalogueSection}).</li>
+ *   <li>{@code lines} (schema 3): the production lines of Control Consoles near the ONLINE requester, only on
+ *       ground they may use; no coordinates, no owner (see {@link LinesFormat}).</li>
  * </ul>
  *
  * <p><b>Actions</b>: {@code set_pollution_attribution} (a player's own privacy opt-out) and
@@ -84,12 +89,13 @@ import za.co.neroland.nerotech.pollution.PollutionState;
 public final class NeroTechLinkModule implements LinkSnapshotProvider, LinkActionHandler {
 
     public static final String MODULE_ID = "nerotech";
-    public static final int SCHEMA_VERSION = 2;
+    public static final int SCHEMA_VERSION = 3;
 
     /** Version reported when the loader cannot say (unit tests, a missing platform service). */
     public static final String FALLBACK_VERSION = "unknown";
 
-    private static final List<String> SECTIONS = List.of("pollution", "guide", "wiki", "nearby", "catalogue");
+    private static final List<String> SECTIONS = List.of("pollution", "guide", "wiki", "nearby", "catalogue",
+            "lines");
     private static final List<String> ACTIONS = List.of("set_pollution_attribution", "set_machine_preset");
 
     private static final NeroTechLinkModule INSTANCE = new NeroTechLinkModule();
@@ -223,6 +229,7 @@ public final class NeroTechLinkModule implements LinkSnapshotProvider, LinkActio
             case "wiki" -> wiki(params);
             case "nearby" -> nearby(playerId);
             case "catalogue" -> CatalogueSection.snapshot(server);
+            case "lines" -> lines(playerId);
             default -> {
                 JsonObject obj = new JsonObject();
                 obj.addProperty("section", section);
@@ -301,29 +308,7 @@ public final class NeroTechLinkModule implements LinkSnapshotProvider, LinkActio
         MinecraftServer srv = server;
         ServerPlayer player = srv == null ? null : srv.getPlayerList().getPlayer(playerId);
         if (player != null && player.level() instanceof ServerLevel level) {
-            BlockPos origin = player.blockPosition();
-            List<NeroTechMachineBlockEntity> found = new ArrayList<>();
-            int ocx = origin.getX() >> 4;
-            int ocz = origin.getZ() >> 4;
-            for (int dx = -NearbyFormat.CHUNK_RADIUS; dx <= NearbyFormat.CHUNK_RADIUS; dx++) {
-                for (int dz = -NearbyFormat.CHUNK_RADIUS; dz <= NearbyFormat.CHUNK_RADIUS; dz++) {
-                    LevelChunk chunk = level.getChunkSource().getChunkNow(ocx + dx, ocz + dz);
-                    if (chunk == null) {
-                        continue;
-                    }
-                    for (BlockEntity be : chunk.getBlockEntities().values()) {
-                        if (!(be instanceof NeroTechMachineBlockEntity machine) || be.isRemoved()) {
-                            continue;
-                        }
-                        BlockPos at = be.getBlockPos();
-                        if (!NearbyFormat.visible(origin.getX(), origin.getY(), origin.getZ(),
-                                at.getX(), at.getY(), at.getZ())) {
-                            continue;
-                        }
-                        found.add(machine);
-                    }
-                }
-            }
+            List<NeroTechMachineBlockEntity> found = around(player, level, NeroTechMachineBlockEntity.class);
             truncated = NearbyFormat.shuffleAndCap(found, SHUFFLE, NearbyFormat.MAX_ENTRIES);
             List<Target> targets = new ArrayList<>(found.size());
             for (NeroTechMachineBlockEntity machine : found) {
@@ -342,6 +327,64 @@ public final class NeroTechLinkModule implements LinkSnapshotProvider, LinkActio
             HANDLES.forget(playerId);
         }
         out.add("machines", machines);
+        out.addProperty("truncated", truncated);
+        return out;
+    }
+
+    /** Every {@code type} that {@link NearbyFormat#visible} counts as near {@code player}. Never loads a chunk. */
+    private static <T extends BlockEntity> List<T> around(ServerPlayer player, ServerLevel level, Class<T> type) {
+        BlockPos origin = player.blockPosition();
+        List<T> found = new ArrayList<>();
+        int ocx = origin.getX() >> 4;
+        int ocz = origin.getZ() >> 4;
+        for (int dx = -NearbyFormat.CHUNK_RADIUS; dx <= NearbyFormat.CHUNK_RADIUS; dx++) {
+            for (int dz = -NearbyFormat.CHUNK_RADIUS; dz <= NearbyFormat.CHUNK_RADIUS; dz++) {
+                LevelChunk chunk = level.getChunkSource().getChunkNow(ocx + dx, ocz + dz);
+                if (chunk == null) {
+                    continue;
+                }
+                for (BlockEntity be : chunk.getBlockEntities().values()) {
+                    BlockPos at = be.getBlockPos();
+                    if (type.isInstance(be) && !be.isRemoved() && NearbyFormat.visible(origin.getX(), origin.getY(),
+                            origin.getZ(), at.getX(), at.getY(), at.getZ())) {
+                        found.add(type.cast(be));
+                    }
+                }
+            }
+        }
+        return found;
+    }
+
+    /**
+     * The production lines of the Control Consoles near the ONLINE requester, with the reach of {@code nearby}. A line
+     * has a name somebody typed and shows a stock, so unlike {@code nearby} only consoles on ground the requester may
+     * use are read. Lines of one console stay together; the consoles come in a random order.
+     */
+    private JsonObject lines(UUID playerId) {
+        JsonObject out = new JsonObject();
+        out.addProperty("asOf", System.currentTimeMillis());
+        JsonArray lines = new JsonArray();
+        boolean truncated = false;
+        MinecraftServer srv = server;
+        ServerPlayer player = srv == null ? null : srv.getPlayerList().getPlayer(playerId);
+        if (player != null && player.level() instanceof ServerLevel level) {
+            List<ControlConsoleBlockEntity> consoles = around(player, level, ControlConsoleBlockEntity.class);
+            consoles.removeIf(console -> !BlueprintItem.mayTouch(player, level, console.getBlockPos()));
+            Collections.shuffle(consoles, SHUFFLE);
+            for (ControlConsoleBlockEntity console : consoles) {
+                List<ControlConsoleBlockEntity.Line> own = console.lines();
+                for (int i = 0; i < own.size(); i++) {
+                    if (lines.size() >= LinesFormat.MAX_LINES) {
+                        truncated = true;
+                        break;
+                    }
+                    ControlConsoleBlockEntity.Line line = own.get(i);
+                    lines.add(LinesFormat.row(line.name(), line.mode(), line.item(), line.count(), console.stored(i),
+                            console.running(i), console.analysis(i)));
+                }
+            }
+        }
+        out.add("lines", lines);
         out.addProperty("truncated", truncated);
         return out;
     }

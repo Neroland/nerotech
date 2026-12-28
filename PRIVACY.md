@@ -114,9 +114,10 @@ Core's privacy notice and erased through the same shared data-erasure hook.
   they wear a charged Filter Mask. This is computed on the spot from the regional (aggregate) pollution
   value; nothing about the exposed player is recorded. The pollution store is keyed by dimension and
   region, never by a player (unless per-player attribution is switched on, above).
-- **NeroLink (link schema 2)** — the `nearby` section lists machines within 128 blocks of the asking
+- **NeroLink (link schema 3)** — the `nearby` section lists machines within 128 blocks of the asking
   player, in their dimension, only while they are online: type, state, alarms and levels, with **no
-  coordinates and no owner**; machines are addressed by short-lived opaque handles. The `catalogue`
+  coordinates and no owner**; machines are addressed by short-lived opaque handles. The `lines` section lists the production lines of Control
+  Consoles with the same reach, only on ground the asking player may use, and without a place or an owner. The `catalogue`
   section is public recipe data, identical for every player. `alarm` and `meltdown` events go only to
   online players in range (and a machine's recorded owner) and carry **no coordinates**. Handles, the
   action rate limit (10 per minute) and the alarm throttle are kept in memory only, cleared within a few
