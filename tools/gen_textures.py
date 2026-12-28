@@ -8,6 +8,9 @@ animator's HSV mask (gen_animations.py) picks it up. H_* heat colours are BER-on
 appear in this static art; hazard striping is reserved for the Fusion Reactor shell and the
 Configurator item (plus a 4px tier tick on the Stellar Cell's top cap).
 
+* Block textures are finished on save by tools/neroland_style.py (new shading, every pixel
+  keeps its colour). Painters keep drawing with the raw palette. The PULSE strips are
+  built here too, because the animator needs the raw art: it must run before the finish.
 * Deterministic: every painter seeds its RNG from the texture name, so re-runs are stable.
 * ADDITIVE-ONLY: save() skips any PNG that already exists; pass --force to replace the whole
   set (the one-shot Stage D run that retires the interim 16x art).
@@ -30,6 +33,7 @@ except ModuleNotFoundError:
     sys.exit(0)
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from neroland_style import save_block as save_finished_block  # noqa: E402
 from nerotech_target import src_base, target_label  # noqa: E402
 
 ROOT = src_base()
@@ -174,6 +178,28 @@ def _angdiff(a, b):
     return d - 2 * math.pi if d > math.pi else d
 
 
+_PULSE_ROWS = {}
+
+
+def pulse_row(name):
+    """The gen_animations PULSE row for a block texture, or None (rows are loaded on first use)."""
+    if not _PULSE_ROWS:
+        import gen_animations
+        _PULSE_ROWS.update((row[0], row) for row in gen_animations.all_pulse())
+    return _PULSE_ROWS.get(name)
+
+
+def write_block(img, path, name):
+    """Write a block texture finished in the Neroland style; a PULSE texture as its whole strip."""
+    row = pulse_row(name)
+    if row is not None:
+        import gen_animations
+        _, frames, frametime, amp, hue = row
+        img = gen_animations.pulse_strip(img, frames, amp, hue)
+        gen_animations.write_mcmeta(path, frametime)
+    save_finished_block(img, path)
+
+
 def save(img, folder, name):
     # ADDITIVE-ONLY: never clobber an existing asset (pass --force to override).
     d = {"block": BLOCK_DIR, "item": ITEM_DIR, "gui": GUI_DIR}[folder]
@@ -182,7 +208,10 @@ def save(img, folder, name):
     if os.path.exists(path) and not FORCE:
         print("skip (exists)", os.path.relpath(path, ROOT))
         return
-    img.save(path)
+    if folder == "block":
+        write_block(img, path, name)
+    else:
+        img.save(path)
     print("wrote", os.path.relpath(path, ROOT))
 
 
@@ -2939,14 +2968,15 @@ def check_coverage():
 
 def paint_art_packages():
     """Run tools/art: one painter module per work package, each exposing paint() and PULSE."""
-    # Run as a script this module is "__main__"; alias it so art.common imports THIS instance
-    # (one PAINTED ledger, one FORCE flag) instead of executing the file a second time.
-    sys.modules.setdefault("gen_textures", sys.modules[__name__])
     import art
     art.paint_all()
 
 
 def main():
+    # Run as a script this module is "__main__"; alias it so art.common imports THIS instance
+    # (one PAINTED ledger, one FORCE flag) instead of executing the file a second time. Done first:
+    # the first block save already loads the packages for their PULSE rows.
+    sys.modules.setdefault("gen_textures", sys.modules[__name__])
     # machine triads: <name>.png (sides) + <name>_front.png + <name>_top.png
     gen_nero_generator()
     gen_solar_array()

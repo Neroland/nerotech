@@ -13,7 +13,8 @@
   never lock a machine, recipe or item. Do not add use-locks.
 - Mod id: **`nerotech`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.nerotech`. Author: **Neroland**.
-- Version: **0.21.0** (`mod_version`; requires Neroland Core per `nerolandcore_version` in `gradle.properties`).
+- Version: **0.22.0** (`mod_version`; requires Neroland Core per `nerolandcore_version` in `gradle.properties`).
+  0.22.0 gives the block textures the shading of the Neroland block style.
   0.21.0 adds the link section `lines` (Control Console lines; pure `link/LinesFormat`).
   0.20.0 adds **programmable factories**: pure rules in `factory/` (`Blueprint`, `BlueprintCode` = share code `NT1-`,
   `Placement`, `LineAnalysis`, `TargetRule`; unit-tested), world side in `factory/BlueprintBlocks` and `machine/factory/`
@@ -97,6 +98,9 @@
 
 - **Resources are HAND-AUTHORED in `common/src/main/resources`** — the multiloader does not run datagen.
   Validate JSON after edits.
+- **Block textures go through `tools/neroland_style.py`** (`save_block`; `python3 -B tools/neroland_style.py --check`). It
+  keeps every pixel's colour and only changes shading, with one fixed tone curve; see-through textures and glow, screen and
+  mask layers are left as drawn. Never run a hue change over a block. `gen_textures.py` also builds the animated (`PULSE`) strips, from raw art, before the finish.
 - **Platform seams via ServiceLoader (no Architectury).** Put loader-agnostic code in `common/`; ship one
   impl per loader plus a `META-INF/services` entry. Keep `common/` free of `net.neoforged.*` /
   `net.fabricmc.*` / `net.minecraftforge.*` imports.

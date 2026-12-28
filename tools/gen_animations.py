@@ -8,8 +8,12 @@ accent pixels breathe in brightness (HSV value, keeps hue -> no white-out). The 
 restricted to the teal hue window, so ONLY the T_* emissives painted by gen_textures.py pulse —
 alloy, greys and the fusion hazard stripes stay static.
 
-Frame 0 of every strip is the untouched original, so the pass is IDEMPOTENT: re-running crops
-frame 0 back out and rebuilds the strip (resting look unchanged). Frametime 3 per MODELS.md.
+Block textures are finished by tools/neroland_style.py, which changes brightness (never hue), and
+the accent mask picks pixels by brightness, so a strip is built from RAW art. gen_textures.py
+therefore builds and finishes the strip itself when it paints a PULSE texture. This script covers
+the rest: it animates and finishes a raw (hand-made, unmarked) texture, and leaves a finished strip alone apart from its
+.mcmeta. That makes it IDEMPOTENT. After changing a PULSE row, delete the PNG and run
+gen_textures.py. Frametime 3 per MODELS.md.
 
 Usage: python tools/gen_animations.py --multiloader   (or via `gradlew genAnim`)
 Deps: Pillow (exits 0 with a notice without it, mirroring gen_textures.py).
@@ -27,6 +31,7 @@ except ModuleNotFoundError:
     sys.exit(0)
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from neroland_style import is_finished, save_block  # noqa: E402
 from nerotech_target import resolve  # noqa: E402
 
 
@@ -125,17 +130,27 @@ def pulse_strip(base, frames, amp, hue):
 
 def main():
     B = BLOCK()
-    made = []
+    made, kept = [], []
     for name, frames, ft, amp, hue in all_pulse():
         p = os.path.join(B, name + ".png")
         if not os.path.exists(p):
             print("  miss", name)
             continue
-        base = Image.open(p).convert("RGBA")
+        with Image.open(p) as im:
+            finished = is_finished(im)
+            base = im.convert("RGBA")
+        if finished:
+            if base.height != base.width * frames:
+                print("  not a %d-frame strip: %s (delete it and run gen_textures.py)" % (frames, name))
+                continue
+            write_mcmeta(p, ft)
+            kept.append(name)
+            continue
         base = base.crop((0, 0, base.width, base.width))  # frame 0 of any previous strip
-        pulse_strip(base, frames, amp, hue).save(p)
+        save_block(pulse_strip(base, frames, amp, hue), p)
         write_mcmeta(p, ft)
         made.append("%s (pulse %df @%d)" % (name, frames, ft))
+    print("%d finished strips kept" % len(kept))
     print("animated %d textures:" % len(made))
     for m in made:
         print("  ", m)
