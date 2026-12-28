@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Block textures have new, slightly brighter shading.** Every block keeps its own colours. Gases, the
   Process Tank's sides, the Fusion Containment Glass, the Reaction Vat's window and glow effects look the same as before.
+- The small lights on machines now glow orange, NeroTech's own colour, instead of cyan. Nothing else about a block changes.
 - For contributors: block textures are finished by `tools/neroland_style.py` (`--check`), and the texture generators write
   through it.
 
