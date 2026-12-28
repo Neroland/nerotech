@@ -33,6 +33,8 @@
     { "quest": "nerotech:industrial_record/deposit_tapped", "x": 4, "y": 11 },
     { "quest": "nerotech:industrial_record/gas_fed_star", "x": 12, "y": -4 },
     { "quest": "nerotech:industrial_record/tools_of_the_trade", "x": 8, "y": 11 },
-    { "quest": "nerotech:industrial_record/vault_online", "x": 16, "y": 0 }
+    { "quest": "nerotech:industrial_record/vault_online", "x": 16, "y": 0 },
+    { "quest": "nerotech:industrial_record/copy_and_paste", "x": 2, "y": 9 },
+    { "quest": "nerotech:industrial_record/under_control", "x": 2, "y": 11 }
   ]
 }

@@ -59,7 +59,7 @@ public final class GalleryLayout {
         INDUCTION_CHARGER("induction_charger"), ANNUNCIATOR_PANEL("annunciator_panel"),
         NERO_GENERATOR("nero_generator"), ORE_PROCESSOR("ore_processor"), FUSION_REACTOR("fusion_reactor"),
         FUSION_CASING("fusion_casing"), FUSION_GLASS("fusion_containment_glass"), COOLANT_PUMP("coolant_pump"),
-        RADIATOR("radiator"), AIR(null);
+        RADIATOR("radiator"), ASSEMBLY_STATION("assembly_station"), CONTROL_CONSOLE("control_console"), AIR(null);
 
         private final String blockPath;
 
@@ -96,7 +96,7 @@ public final class GalleryLayout {
     /** Bay ids in tour order. */
     public static final List<String> BAY_IDS = List.of("structural", "superconductor", "semiconductor", "optics",
             "chemistry", "fusion_fuel", "heat_loop", "drilling", "alarms_tools", "gas_fusion", "catalogue",
-            "tank_farm");
+            "tank_farm", "factory");
 
     private static volatile List<Bay> cached;
 
@@ -153,6 +153,13 @@ public final class GalleryLayout {
         throw new IllegalStateException("layout has no drill");
     }
 
+    /** The factory exhibit's finished line: how far its first corner lies from the station, and its size. */
+    static final int LINE_FROM_STATION = 9;
+    static final int LINE_FROM_CONSOLE = 3;
+    static final int LINE_WIDTH = 8;
+    static final int LINE_HEIGHT = 4;
+    static final int LINE_DEPTH = 3;
+
     // --- the bays ---------------------------------------------------------------------------------------------
 
     private static List<Bay> build() {
@@ -169,6 +176,7 @@ public final class GalleryLayout {
         bays.add(gasFusion(COL_B, ROWS[4]));
         bays.add(catalogue(COL_C, ROWS[0]));
         bays.add(tankFarm(COL_C, ROWS[1]));
+        bays.add(factory(COL_C, ROWS[2]));
         return bays;
     }
 
@@ -327,6 +335,44 @@ public final class GalleryLayout {
         b.chest(22, "rack.spares");
         b.part(Kind.INDUCTION_CHARGER, 23, 1, 3, 'N', "charger");
         b.part(Kind.CREATIVE_BATTERY, 23, 1, 4, '-', "");
+        return b.bay();
+    }
+
+    /** A finished line, the Control Console that watches it, and an Assembly Station whose robots build a copy. */
+    private static Bay factory(int x0, int z0) {
+        B b = new B("factory", x0, z0, 24, 8);
+        int station = 5;
+        int line = station + LINE_FROM_STATION;
+        int copy = station - (LINE_WIDTH - 1) / 2;
+        int back = 3 + LINE_DEPTH - 1;
+        for (int dx = 0; dx < LINE_WIDTH; dx++) {
+            for (int dz = 0; dz < LINE_DEPTH; dz++) {
+                b.part(Kind.CASING, line + dx, 1, 3 + dz, '-', "");
+                b.part(Kind.FUSION_GLASS, line + dx, LINE_HEIGHT, 3 + dz, '-', "");
+            }
+        }
+        for (int dx : new int[] {0, LINE_WIDTH - 1}) {
+            for (int dy = 2; dy < LINE_HEIGHT; dy++) {
+                b.part(Kind.CASING, line + dx, dy, 3, '-', "");
+                b.part(Kind.CASING, line + dx, dy, back, '-', "");
+            }
+        }
+        b.part(Kind.CHEST, line + 1, 2, back, 'N', "structural.raw");
+        Kind[] steps = {Kind.PLASMA_CRUCIBLE, Kind.PLATE_PRESS, Kind.PLATE_PRESS, Kind.FILAMENT_SPOOLER};
+        String[] roles = {"structural.crucible", "structural.plate", "structural.rod", "structural.wire"};
+        for (int i = 0; i < steps.length; i++) {
+            b.part(steps[i], line + 2 + i, 2, back, 'N', roles[i]);
+            // Behind the line, outside the drawing: a blueprint never copies a Creative Battery. The copy stands
+            // one block further back and finds its own there.
+            b.part(Kind.CASING, line + 2 + i, 1, back + 1, '-', "");
+            b.part(Kind.CREATIVE_BATTERY, line + 2 + i, 2, back + 1, '-', "");
+            b.part(Kind.CASING, copy + 2 + i, 1, back + 2, '-', "");
+            b.part(Kind.CREATIVE_BATTERY, copy + 2 + i, 2, back + 2, '-', "");
+        }
+        b.part(Kind.CHEST, line + 6, 2, back, 'N', "product");
+        b.part(Kind.HEAT_PIPE, line + 2, 3, back, '-', "pipe.warm");
+        b.part(Kind.CONTROL_CONSOLE, line - LINE_FROM_CONSOLE, 1, 3, 'N', "factory.console");
+        b.part(Kind.ASSEMBLY_STATION, station, 1, 3, 'N', "factory.station");
         return b.bay();
     }
 

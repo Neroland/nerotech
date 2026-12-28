@@ -402,7 +402,12 @@ public abstract class NeroTechMachineBlockEntity extends AbstractMachineBlockEnt
     private void serverTickBody(Level level, BlockPos pos, BlockState state) {
         checkOwnerErasure(level);
         this.statusReported = false;
-        tickMachine(level, pos, state);
+        if (heldByConsole(level)) {
+            setActive(false);
+            reportStatus(MachineStatus.IDLE, "nerotech.analytics.status.held");
+        } else {
+            tickMachine(level, pos, state);
+        }
         exchangeMedia(level, pos);
         // Analytics default: RUNNING while visibly working, IDLE otherwise — subclasses that know
         // the sharper cause (STARVED/BLOCKED/THROTTLED/...) reported it from tickMachine.
@@ -414,6 +419,57 @@ public abstract class NeroTechMachineBlockEntity extends AbstractMachineBlockEnt
         readoutTick(level);
         syncRenderState(level, pos, state);
     }
+
+    /** Game time until which a Control Console keeps this machine waiting. Transient: a console repeats it. */
+    private long heldUntil;
+
+    /**
+     * Keep this machine waiting until {@code gameTime} (a Control Console stopping its line). It stays loaded
+     * and cools down, but does no work. Never saved, so a machine whose console is gone starts again by itself.
+     */
+    public void holdUntil(long gameTime) {
+        this.heldUntil = gameTime;
+    }
+
+    /** Whether a Control Console keeps this machine waiting now. */
+    public boolean heldByConsole(Level level) {
+        return this.heldUntil > level.getGameTime();
+    }
+
+    private static final int[] NO_SLOTS = {};
+
+    /**
+     * Slots that only show an item and never hold one (a preview, a crafting pattern): they are emptied before
+     * the machine drops what it holds, or breaking it would hand the pictures out as items.
+     */
+    protected int[] ghostSlots() {
+        return NO_SLOTS;
+    }
+
+    /** Filter slots a Factory Blueprint copies; they hold real items, which the robots take from stock. */
+    public int[] blueprintFilterSlots() {
+        return NO_SLOTS;
+    }
+
+    /** Pattern slots a Factory Blueprint copies; each one is among {@link #ghostSlots()}, so it costs nothing. */
+    public int[] blueprintPatternSlots() {
+        return NO_SLOTS;
+    }
+
+    /** Empties {@link #ghostSlots()}; called when the machine is removed, before its contents drop. */
+    void clearGhostSlots() {
+        for (int slot : ghostSlots()) {
+            this.items.set(slot, ItemStack.EMPTY);
+        }
+    }
+
+    //? if >=1.21.5 {
+    @Override
+    public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+        clearGhostSlots();
+        super.preRemoveSideEffects(pos, state);
+    }
+    //?}
 
     /** Per-machine server logic. The thermal exchange runs automatically after this each tick. */
     protected abstract void tickMachine(Level level, BlockPos pos, BlockState state);
@@ -456,6 +512,24 @@ public abstract class NeroTechMachineBlockEntity extends AbstractMachineBlockEnt
     public void reportStatus(MachineStatus status) {
         this.stats.status(status);
         this.statusReported = true;
+        noteReport(status);
+    }
+
+    /** The last status this machine named itself, and when: a machine that tries now and then names it only then. */
+    private MachineStatus lastReport = MachineStatus.IDLE;
+    private long lastReportTime = Long.MIN_VALUE;
+
+    private void noteReport(MachineStatus status) {
+        if (this.level != null) {
+            this.lastReport = status;
+            this.lastReportTime = this.level.getGameTime();
+        }
+    }
+
+    /** The status this machine named itself within the last {@code ticks}; IDLE when it named none. */
+    public MachineStatus recentReport(int ticks) {
+        return this.level != null && this.lastReportTime != Long.MIN_VALUE
+                && this.level.getGameTime() - this.lastReportTime <= ticks ? this.lastReport : MachineStatus.IDLE;
     }
 
     /**
@@ -465,6 +539,7 @@ public abstract class NeroTechMachineBlockEntity extends AbstractMachineBlockEnt
     protected void reportStatus(MachineStatus status, @Nullable String detailKey) {
         this.stats.status(status, detailKey);
         this.statusReported = true;
+        noteReport(status);
     }
 
     /**

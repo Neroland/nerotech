@@ -98,7 +98,7 @@ class RecipeGraphTest {
 
     /** Vanilla items a recipe may take as a free leaf: Overworld, Nether and End items, or crafted from them. */
     static final Set<String> VANILLA_LEAVES = Set.of(
-            "minecraft:amethyst_shard", "minecraft:anvil", "minecraft:blaze_powder", "minecraft:blue_ice",
+            "minecraft:amethyst_shard", "minecraft:anvil", "minecraft:blaze_powder", "minecraft:blue_dye", "minecraft:blue_ice",
             "minecraft:book", "minecraft:bucket", "minecraft:cauldron", "minecraft:charcoal", "minecraft:clay_ball",
             "minecraft:coal", "minecraft:cobblestone", "minecraft:comparator", "minecraft:composter", "minecraft:copper_block",
             "minecraft:copper_ingot", "minecraft:copper_ore", "minecraft:crafting_table",

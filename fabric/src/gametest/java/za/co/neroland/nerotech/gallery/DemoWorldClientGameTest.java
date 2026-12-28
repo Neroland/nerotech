@@ -139,7 +139,18 @@ public final class DemoWorldClientGameTest implements FabricClientGameTest {
                 if (!context.computeOnClient(mc -> mc.gui.screen() != null)) {
                     System.out.println(LOG + "no screen opened for " + name);
                 }
+                // Presses a button of the screen, closes it and watches what happens.
+                if (s.has("press")) {
+                    String key = s.get("press").getAsString();
+                    context.runOnClient(mc -> {
+                        press(mc.gui.screen(), key);
+                        mc.player.closeContainer();
+                    });
+                    hold(context, camera, target, s.get("pressTicks").getAsInt());
+                }
             }
+            context.getInput().setCursorPos(4, 4);
+            context.waitTicks(2);
             shot(context, out, name);
             if (context.computeOnClient(mc -> mc.gui.screen() != null)) {
                 context.runOnClient(mc -> {

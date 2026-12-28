@@ -3,6 +3,7 @@ package za.co.neroland.nerotech.command.gallery;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import net.minecraft.core.BlockPos;
@@ -60,6 +61,12 @@ import za.co.neroland.nerotech.machine.metallurgy.MetallurgyContent;
 import za.co.neroland.nerotech.machine.tank.ProcessTankBlockEntity;
 import za.co.neroland.nerotech.machine.tank.TankMedium;
 import za.co.neroland.nerotech.machine.utility.UtilityContent;
+import za.co.neroland.nerotech.factory.Blueprint;
+import za.co.neroland.nerotech.factory.BlueprintBlocks;
+import za.co.neroland.nerotech.factory.BlueprintItem;
+import za.co.neroland.nerotech.machine.factory.AssemblyStationBlockEntity;
+import za.co.neroland.nerotech.machine.factory.ControlConsoleBlockEntity;
+import za.co.neroland.nerotech.machine.factory.FactoryContent;
 import za.co.neroland.nerotech.registry.ModBlocks;
 import za.co.neroland.nerotech.registry.ModItems;
 
@@ -201,6 +208,8 @@ public final class GalleryPlant {
             case FUSION_REACTOR -> ModBlocks.FUSION_REACTOR.get();
             case COOLANT_PUMP -> ModBlocks.COOLANT_PUMP.get();
             case RADIATOR -> ModBlocks.RADIATOR.get();
+            case ASSEMBLY_STATION -> FactoryContent.ASSEMBLY_STATION.get();
+            case CONTROL_CONSOLE -> FactoryContent.CONTROL_CONSOLE.get();
         };
     }
 
@@ -377,6 +386,18 @@ public final class GalleryPlant {
                     za.co.neroland.nerolandcore.registry.ModItems.SPEED_MODULE.get(),
                     za.co.neroland.nerolandcore.registry.ModItems.EFFICIENCY_MODULE.get());
             case "charger", "coolant" -> charge(be);
+            case "factory.console" -> {
+                if (be instanceof ControlConsoleBlockEntity console) {
+                    BlockPos corner = pos.offset(GalleryLayout.LINE_FROM_CONSOLE, 0, 0);
+                    console.add("Cindersteel wire", corner, lineEnd(corner));
+                }
+                charge(be);
+            }
+            case "factory.station" -> {
+                if (be instanceof AssemblyStationBlockEntity station) {
+                    startCopy(level, pos, station);
+                }
+            }
             case "fusion.injector" -> {
                 gas(be, NeroTechGases.DEUTERIUM);
                 gas(be, NeroTechGases.HELIUM_3);
@@ -387,7 +408,37 @@ public final class GalleryPlant {
         }
     }
 
-    /** The seven tools charged full (plus Core's Configurator), the Filter Mask fitted with a cartridge. */
+    private static BlockPos lineEnd(BlockPos corner) {
+        return corner.offset(GalleryLayout.LINE_WIDTH - 1, GalleryLayout.LINE_HEIGHT - 1,
+                GalleryLayout.LINE_DEPTH - 1);
+    }
+
+    /** Draws the finished line beside the station, stocks what a copy needs and sets the robots to work. */
+    private static void startCopy(ServerLevel level, BlockPos pos, AssemblyStationBlockEntity station) {
+        BlockPos corner = pos.offset(GalleryLayout.LINE_FROM_STATION, 0, 0);
+        BlueprintBlocks.Capture drawn = BlueprintBlocks.capture(level, corner, lineEnd(corner),
+                Direction.SOUTH.get2DDataValue(), Blueprint.MAX_BLOCKS);
+        Blueprint blueprint = drawn.code() == null ? null : BlueprintItem.drawing(drawn.code());
+        if (blueprint == null) {
+            return;
+        }
+        ItemStack stack = new ItemStack(FactoryContent.FACTORY_BLUEPRINT.get());
+        BlueprintItem.draw(stack, drawn.code(), null);
+        station.setItem(AssemblyStationBlockEntity.BLUEPRINT_SLOT, stack);
+        int slot = AssemblyStationBlockEntity.FIRST_STOCK;
+        for (Map.Entry<Item, Integer> need : BlueprintBlocks.materials(blueprint).entrySet()) {
+            for (int left = need.getValue(); left > 0 && slot < AssemblyStationBlockEntity.SLOTS; slot++) {
+                ItemStack part = new ItemStack(need.getKey());
+                part.setCount(Math.min(left, part.getMaxStackSize()));
+                left -= part.getCount();
+                station.setItem(slot, part);
+            }
+        }
+        charge(station);
+        station.start();
+    }
+
+    /** The seven tools charged full (plus Core's Configurator and a blank Factory Blueprint), the Filter Mask fitted with a cartridge. */
     private static List<ItemStack> tools() {
         List<ItemStack> out = new ArrayList<>();
         for (Item item : List.of(ToolsContent.POWER_DRILL.get(), ToolsContent.CUTTING_LANCE.get(),
@@ -406,6 +457,7 @@ public final class GalleryPlant {
                 new ScannerState(ExtractionSettings.surveyScannerCapacity(), 0L));
         out.add(scanner);
         out.add(new ItemStack(za.co.neroland.nerolandcore.registry.ModItems.CONFIGURATOR.get()));
+        out.add(new ItemStack(FactoryContent.FACTORY_BLUEPRINT.get()));
         return out;
     }
 
@@ -584,7 +636,7 @@ public final class GalleryPlant {
         }
         if (role.startsWith("alarm.") || role.startsWith("pipe.") || role.startsWith("rack.")
                 || role.equals("charger") || role.equals("drill.head") || role.equals("foundry.batch")
-                || role.equals("fusion.gas") || role.equals("product")) {
+                || role.startsWith("factory.") || role.equals("fusion.gas") || role.equals("product")) {
             return Component.translatable("gallery.nerotech.part." + role.replace('.', '_'));
         }
         return null;

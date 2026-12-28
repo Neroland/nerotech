@@ -25,12 +25,13 @@ import za.co.neroland.nerotech.command.gallery.GalleryLayout.Part;
 /** The 0.8.0 gallery plant as pure data: placement, the clear volume, coverage of every block and item. */
 class GalleryLayoutTest {
 
-    /** The 22 blocks this release adds: each must run live in a bay. */
+    /** The blocks added since 0.8.0: each must run live in a bay. */
     private static final Set<String> NEW_BLOCKS = Set.of("plasma_crucible", "plate_press", "filament_spooler",
             "blast_foundry", "foundry_brick", "foundry_heat_port", "centrifuge", "cryo_distiller",
             "atmospheric_condenser", "reaction_vat", "process_tank", "component_forge", "laser_etcher",
             "crystal_grower", "heat_pipe", "heat_exchanger", "deep_core_drill", "drill_derrick", "fuel_injector",
-            "europium_flux_lattice", "induction_charger", "annunciator_panel");
+            "europium_flux_lattice", "induction_charger", "annunciator_panel",
+            "assembly_station", "control_console");
 
     /**
      * Pre-0.8.0 blocks placed live by the rotunda exhibits in {@code NeroTechCommands} (and, like every placeable

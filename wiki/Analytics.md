@@ -41,8 +41,12 @@ Place one at the heart of each production floor; its holographic shimmer and pul
 out. Data is machine-scoped only — positions, statuses and rates; nothing about players is
 collected or stored.
 
+To see which step of one production line is the slowest, and to stop a line or give it a target, use a
+[Control Console](Programmable-Factories.md#control-console).
+
 ## See also
 
+- [Programmable Factories](Programmable-Factories.md)
 - [Thermal System](Thermal-System.md)
 - [Overclock Presets](Overclock-Presets.md)
 - [Pollution & Mitigation](Pollution-and-Mitigation.md)

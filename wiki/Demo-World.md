@@ -23,6 +23,7 @@ make a new one whenever you want a fresh copy.
 | Cindersteel line | Crucible, press and spooler passing items from chest to chest | Open the last chest to see the wire arrive |
 | Blast Foundry | A foundry heated by a generator through Heat Pipes | Follow the pipes back to the generator |
 | Chip line | Machines etching and assembling circuits | Open a Laser Etcher and hover over its gauges |
+| Programmable factory | A finished line, a Control Console and an Assembly Station with a blueprint of the line | Open the station and press Build, then open the console |
 
 ![The gas-fed Fusion Reactor](https://raw.githubusercontent.com/Neroland/nerotech/main/art/demo/nerotech_demo_fusion.png)
 
@@ -31,5 +32,7 @@ make a new one whenever you want a fresh copy.
 ![The Blast Foundry at the end of its Heat Pipes](https://raw.githubusercontent.com/Neroland/nerotech/main/art/demo/nerotech_demo_blast_foundry.png)
 
 ![A Laser Etcher working in the chip line](https://raw.githubusercontent.com/Neroland/nerotech/main/art/demo/nerotech_demo_laser_etcher_screen.png)
+
+![Robots of the Assembly Station copying the finished line](https://raw.githubusercontent.com/Neroland/nerotech/main/art/demo/nerotech_demo_factory_robots.png)
 
 For every chain in one place, an operator can also build the full plant with `/nerotech gallery`.

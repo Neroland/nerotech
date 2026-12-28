@@ -7,7 +7,7 @@ only runtime seam is Neroland Core (progression gates and threshold events).
 
 ## The chapter: Industrial Record
 
-Chapter `nerotech:industrial_record`, 19 quests: 16 for each player and 3 server-wide "world log"
+Chapter `nerotech:industrial_record`, 33 quests: 30 for each player and 3 server-wide "world log"
 quests that complete once for the whole world.
 
 The player line follows the tech tree: **First Components → First Spark** (Nero Generator + Core's
@@ -20,6 +20,10 @@ Four **milestone quests** branch off it and complete when NeroTech records the m
 you (below): **Fusion Online**, **Grid Scale**, **Hands-On Cleanup** and **First Collision**. Each also
 unlocks your next Tech Guide entry (see the hook below).
 
+Two quests are about [programmable factories](Programmable-Factories.md): **Copy and Paste** asks for a Factory
+Blueprint, an Assembly Station and a Control Console, and **Under Control** completes when a line reaches the target
+you gave it.
+
 The three world-log quests read NeroTech's threshold channels:
 
 | Quest | Channel | Means |
@@ -30,7 +34,7 @@ The three world-log quests read NeroTech's threshold channels:
 
 ## Milestone record gates
 
-NeroTech records four personal milestones as **player-scope Neroland Core gates**
+NeroTech records personal milestones as **player-scope Neroland Core gates**
 (`data/nerotech/neroland_gates/`). They are records, not locks: nothing in NeroTech or any other mod is
 allowed to check them for access.
 
@@ -40,8 +44,12 @@ allowed to check them for access.
 | `nerotech:first_collision` | Your Particle Collider consumes a particle pair and lands its product. |
 | `nerotech:remediated` | Your Remediator actually removes pollution from its region. |
 | `nerotech:grid_scale` | The machines one of your Grid Controllers watches add up to `gridScaleMilestoneCapacity` NE of storage (default 5,000,000; `0` disables). |
+| `nerotech:first_line_built` | The robots of an Assembly Station you started finish a line. Never opens with `factoryBuildingEnabled=false`. |
+| `nerotech:first_line_run` | A line on a Control Console you used reaches its target. |
 
-"Your" means the machine's **owner** — the player who placed it. NeroTech only knows an owner while
+The last two go to the player who last used the station or console, while they are online.
+
+For the others, "your" means the machine's **owner** — the player who placed it. NeroTech only knows an owner while
 per-player pollution attribution or operating charges are enabled (see [Consequence
 Systems](Consequence-Systems.md) and [Operating Charges](Operating-Charges.md)), and an owner who has
 opted out of attribution records nothing. The gate rows live in Core's progression store and are erased

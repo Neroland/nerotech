@@ -124,7 +124,9 @@ final class ChainCatalogue {
             new Machine("item_sorter", "utility"),
             new Machine("robotic_arm", "utility"),
             new Machine("conveyor_belt", "utility"),
-            new Machine("singularity_vault", "utility"));
+            new Machine("singularity_vault", "utility"),
+            new Machine("assembly_station", "factory"),
+            new Machine("control_console", "factory"));
 
     // --- materials -------------------------------------------------------
 

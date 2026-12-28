@@ -9,6 +9,7 @@
     "nerotech:arc_wrench",
     "nerotech:multimeter",
     "nerotech:thermal_goggles",
-    "nerotech:filter_mask"
+    "nerotech:filter_mask",
+    "nerotech:factory_blueprint"
   ]
 }

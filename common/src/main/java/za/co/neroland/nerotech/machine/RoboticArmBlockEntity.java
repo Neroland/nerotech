@@ -67,6 +67,11 @@ public class RoboticArmBlockEntity extends NeroTechMachineBlockEntity {
     }
 
     @Override
+    public int[] blueprintFilterSlots() {
+        return new int[] {0};
+    }
+
+    @Override
     protected void tickMachine(Level level, BlockPos pos, BlockState state) {
         if (!(level instanceof ServerLevel) || (level.getGameTime() + this.movePhase) % MOVE_INTERVAL != 0) {
             return;

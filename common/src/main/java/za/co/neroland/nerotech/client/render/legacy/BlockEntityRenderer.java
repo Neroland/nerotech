@@ -26,6 +26,15 @@ public interface BlockEntityRenderer<T extends BlockEntity, S extends BlockEntit
 
     void submit(S state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState cameraState);
 
+    // 1.21.6 dropped the block entity argument; renderers override the no-arg form.
+    default boolean shouldRenderOffScreen() {
+        return false;
+    }
+
+    default int getViewDistance() {
+        return 64;
+    }
+
     // NeoForge's per-block-entity frustum box (forwarded by LegacyBlockEntityRenderer).
     default AABB getRenderBoundingBox(T blockEntity) {
         return new AABB(blockEntity.getBlockPos());

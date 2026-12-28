@@ -41,10 +41,11 @@ import za.co.neroland.nerotech.api.MachineTypeRegistry.Surface;
 class FamilySurfaceCoverageTest {
 
     private static final List<String> FAMILIES = List.of("metallurgy", "foundry", "chemistry", "components",
-            "heat", "extraction", "fusion", "utility");
+            "heat", "extraction", "fusion", "utility", "factory");
 
-    /** Block-entity types deliberately on no surface: a passive alarm board and a heat-only port. */
-    private static final Set<String> NO_SURFACE = Set.of("ANNUNCIATOR_PANEL_BE", "FOUNDRY_HEAT_PORT_BE");
+    /** Block-entity types deliberately on no surface: a passive alarm board, a heat-only port and the console. */
+    private static final Set<String> NO_SURFACE = Set.of("ANNUNCIATOR_PANEL_BE", "FOUNDRY_HEAT_PORT_BE",
+            "CONTROL_CONSOLE_BE");
 
     private static final Map<String, Set<Surface>> EXPECTED = new LinkedHashMap<>();
 
@@ -64,6 +65,7 @@ class FamilySurfaceCoverageTest {
         EXPECTED.put("DEEP_CORE_DRILL_BE", EnumSet.of(Surface.ENERGY, Surface.ITEM));
         EXPECTED.put("FUEL_INJECTOR_BE", EnumSet.of(Surface.GAS));
         EXPECTED.put("INDUCTION_CHARGER_BE", EnumSet.of(Surface.ENERGY));
+        EXPECTED.put("ASSEMBLY_STATION_BE", EnumSet.of(Surface.ENERGY, Surface.ITEM));
     }
 
     private static final Pattern BE_FIELD = Pattern.compile(

@@ -35,6 +35,7 @@ public final class ModSounds {
     public static final RegistryEntry<SoundEvent> FUEL_INJECTOR_PULSE = register("fuel_injector.pulse");
     public static final RegistryEntry<SoundEvent> INDUCTION_CHARGER_HUM = register("induction_charger.hum");
     public static final RegistryEntry<SoundEvent> ANNUNCIATOR_PANEL_ALARM = register("annunciator_panel.alarm");
+    public static final RegistryEntry<SoundEvent> ASSEMBLY_STATION_PLACE = register("assembly_station.place");
     public static final RegistryEntry<SoundEvent> BLAST_FOUNDRY_FORM = register("blast_foundry.form");
     public static final RegistryEntry<SoundEvent> BLAST_FOUNDRY_ROAR = register("blast_foundry.roar");
     public static final RegistryEntry<SoundEvent> BLAST_FOUNDRY_POUR = register("blast_foundry.pour");

@@ -114,6 +114,15 @@ mode may take).
 | `roboticArmStackPerMove` | `8` | 1 to 1,000 | how many items one Robotic Arm transfer pass moves (before Speed modules) |
 | `singularityVaultCapacity` | `1000000` | 64 to 1,000,000,000 | how many of ONE item type a Singularity Vault holds (the two facade slots sit on top of this; a comparator reads fill against it) |
 
+## Programmable factories
+
+| Key | Default | Range | Meaning |
+| --- | --- | --- | --- |
+| `factoryBuildingEnabled` | `true` | - | Assembly Stations may build. Off, blueprints can still be drawn and looked at |
+| `factoryBlocksPerSecond` | `2` | 1 to 20 | blocks the robots of an Assembly Station place in a second, before Speed Modules and preset |
+| `factoryEnergyPerBlock` | `200` | 0 to 100,000 | NE one placed block costs, before Efficiency Modules and preset |
+| `factoryMaxBlocks` | `1024` | 1 to 1,024 | most blocks one Factory Blueprint may hold |
+
 ## Pollution (regional, periodic aggregate)
 
 | Key | Default | Range | Meaning |

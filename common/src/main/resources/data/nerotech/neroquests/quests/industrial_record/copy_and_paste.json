@@ -1,0 +1,36 @@
+{
+  "title": "quest.nerotech.industrial_record.copy_and_paste.title",
+  "description": "quest.nerotech.industrial_record.copy_and_paste.desc",
+  "icon": "nerotech:factory_blueprint",
+  "prerequisites": [
+    "nerotech:industrial_record/foundry_line"
+  ],
+  "objectives": [
+    {
+      "type": "neroquests:craft_item",
+      "item": "nerotech:factory_blueprint",
+      "count": 1
+    },
+    {
+      "type": "neroquests:craft_item",
+      "item": "nerotech:assembly_station",
+      "count": 1
+    },
+    {
+      "type": "neroquests:craft_item",
+      "item": "nerotech:control_console",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "neroquests:xp",
+      "amount": 200
+    },
+    {
+      "type": "neroquests:currency",
+      "amount": 150
+    }
+  ],
+  "scope": "player"
+}

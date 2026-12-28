@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "G": "minecraft:glass_pane",
+    "C": "nerotech:circuit_board",
+    "F": "nerotech:machine_frame",
+    "R": "minecraft:redstone",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "GGG",
+    "CFC",
+    "IRI"
+  ],
+  "result": {
+    "id": "nerotech:control_console"
+  }
+}

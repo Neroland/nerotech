@@ -13,7 +13,14 @@
   never lock a machine, recipe or item. Do not add use-locks.
 - Mod id: **`nerotech`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.nerotech`. Author: **Neroland**.
-- Version: **0.19.0** (`mod_version`; requires Neroland Core per `nerolandcore_version` in `gradle.properties`).
+- Version: **0.20.0** (`mod_version`; requires Neroland Core per `nerolandcore_version` in `gradle.properties`).
+  0.20.0 adds **programmable factories**: pure rules in `factory/` (`Blueprint`, `BlueprintCode` = share code `NT1-`,
+  `Placement`, `LineAnalysis`, `TargetRule`; unit-tested), world side in `factory/BlueprintBlocks` and `machine/factory/`
+  (`AssemblyStationBlockEntity`, `ControlConsoleBlockEntity`). Robots never break a block or load a chunk; claims are asked
+  when a player presses Build; a blueprint or code never holds a player, items or energy; a new machine setting that should
+  be copied goes through the `blueprint*` hooks of `NeroTechMachineBlockEntity`. Treat pasted codes as hostile input. A
+  console holds a machine with `holdUntil`, which lapses by itself. `BlueprintCode`'s format, `TargetRule.Mode` and
+  `LineAnalysis` enums are saved or sent: append only.
   0.19.0 adds `demo/NeroTechDemoModule`, the exhibit for Core's Nero Mods Demo world (`>=26.3` only; it places gallery
   bays from `GalleryLayout`, so a changed bay changes the exhibit; check it with `:fabric:26.4.1:captureDemo`).
   0.16.0 moves the Configurator and the Speed/Efficiency/Range/Capacity Modules to Core (`nerolandcore:*`; Core's
@@ -48,7 +55,7 @@
   `stonecutter.gradle.kts` (the REAL root build script — Stonecutter repoints `buildFileName` here; the
   root `build.gradle.kts` is a comment-only file kept for Dependabot), `gradle.properties`, `gradlew`, `gradle/`. Every build script is **Kotlin DSL**
   (`.gradle.kts`); each loader's `build.gradle.kts` is the central script for all of its nodes.
-- **Version/loader axis = Stonecutter.** Each loader×MC is a real node `:<loader>:<mc>` — 57 in all
+- **Version/loader axis = Stonecutter.** Each loader×MC is a real node `:<loader>:<mc>` — 60 in all
   (`:{fabric,neoforge,forge}:<mc>` for every `mc_versions` entry, minus NeoForge 1.20/1.20.1 and Forge 1.20.5). `common` is
   NOT a node — its source is spliced via `rootProject.ext.commonJava` / `commonResources`. Dependency pins
   live in `gradle.properties` as `*_version_<mc>` keys; `mc_versions=1.20,1.20.1,1.20.2,1.20.3,1.20.4,1.20.5,1.20.6,1.21.1,1.21.3,1.21.4,1.21.5,1.21.8,1.21.10,1.21.11,26.1,26.1.1,26.1.2,26.2,26.3,26.4`.

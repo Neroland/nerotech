@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "has_control_console": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nerotech:control_console"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_control_console"
+    ]
+  ]
+}

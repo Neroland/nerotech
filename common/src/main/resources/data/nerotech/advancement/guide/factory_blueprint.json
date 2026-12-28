@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "has_factory_blueprint": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nerotech:factory_blueprint"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_factory_blueprint"
+    ]
+  ]
+}

@@ -5,10 +5,30 @@ All notable changes to **NeroTech** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.20.0] - 2026-12-28
+
+### Added
+
+- **Factory Blueprint:** use it on two opposite corners of a production line to draw the line, with the way every block
+  faces and how every machine is set. Rename it, or copy it as a code and share it.
+- **Assembly Station:** robots build a blueprint again wherever you want it. Move and turn its hologram, supply the
+  blocks and energy, and press Build. The robots never break a block, and a second run mends what is missing.
+- **Control Console:** watches up to six lines, shows how busy each step is and names the one that slows the line down.
+  Run a line, stop it, or keep a number of an item in stock.
+- A Tech Guide chapter, two quests for NeroQuests, two milestone records (`nerotech:first_line_built` and
+  `nerotech:first_line_run`), a bay in `/nerotech gallery` and a stop in the demo world for all of it.
+- Settings `factoryBuildingEnabled`, `factoryBlocksPerSecond`, `factoryEnergyPerBlock` and `factoryMaxBlocks`, and the block
+  tag `nerotech:blueprint_never` for blocks that must not be copied.
+
+### Fixed
+
+- An Auto Crafter no longer drops the pictures of its locked pattern as items when it is broken.
+- Another mod's broken mixin is no longer reported as a NeroTech crash.
 
 ### Changed
 
+- Requires Neroland Core 1.39.1.
+- Dependencies: NeoForge 26.4.1.7-beta, NeroEconomy 0.15.0 and the Neroland build plugins 0.6.3.
 - For contributors: the Run, Debug and Server tasks in the workspace now build the Neroland mods they need before the game
   starts, through `tools/launch.py`, and the Fabric jars Gradle asks for whichever loader you start. They also cover
   Minecraft 26.4.1.

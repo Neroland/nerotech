@@ -55,6 +55,11 @@ public final class MilestoneGates {
     /** A Singularity Vault stored its first items. Credited to the online operator in the moment. */
     public static final Identifier VAULT_OPERATED = gate("vault_operated");
 
+    /** An Assembly Station finished a line (not with {@code factoryBuildingEnabled=false}). */
+    public static final Identifier FIRST_LINE_BUILT = gate("first_line_built");
+    /** A line kept to a target by a Control Console reached it. */
+    public static final Identifier FIRST_LINE_RUN = gate("first_line_run");
+
     private static boolean initialised;
 
     private MilestoneGates() {

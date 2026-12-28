@@ -8,7 +8,8 @@ summary.
 ## What NeroTech never stores
 
 - Player names. Where a player has to be recorded at all, only their UUID is kept.
-- Positions of players, chat, or anything a player types.
+- Positions of players or chat. The only text you type that is kept is the name you give a Factory Blueprint, on the item
+  itself.
 - Anything about you in logs at INFO level or above: no UUIDs, names, coordinates or player-written text.
 
 ## What is stored, and when
@@ -24,6 +25,8 @@ Nothing below is about you unless the server has switched on one of the opt-in o
 | Tech Guide "seen" marks | the world save, keyed by UUID | Yes: which guide steps you have clicked. Nothing else. |
 | Milestone records | Neroland Core's progression store | Yes: gate ids under your UUID, no times or places. |
 | Gallery sites | the world save | No. Where `/nerotech gallery` was built: the dimension and the origin block only, at most 16 sites, oldest dropped first. `/nerotech gallery clear` removes the site. Nothing about who built it. |
+| Factory Blueprints and share codes | on the item | No. The blocks of a line, how its machines are set, and the name you typed for it. The marked place of the line stays on the item and is never part of a share code. |
+| Assembly Stations and Control Consoles | the block, in the world save | No. The drawing, where it goes, the lines watched and their targets. Never who started or watches them. |
 | Tool data | on the item | No. Charge, mode, fitted lens or filter only. A machine carried by the Arc Wrench loses its owner before it goes on the item. |
 
 ## Map readings
@@ -43,7 +46,7 @@ logs nothing about it.
 ## Milestones credited "in the moment"
 
 Some milestones (first foundry pour, first quantum chip, first deposit tapped, gas-fed fusion
-ignition) go to whoever is operating the machine at that moment, if they are online and have not opted out
+ignition, first line built, first line under control) go to whoever is operating the machine at that moment, if they are online and have not opted out
 of attribution. The machine remembers that player only in memory, never in the save, and forgets them when
 its chunk unloads. The record itself is a Neroland Core progression gate.
 

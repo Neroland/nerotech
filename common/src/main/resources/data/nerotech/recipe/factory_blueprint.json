@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "minecraft:paper",
+    "B": "minecraft:blue_dye",
+    "C": "nerotech:circuit_board"
+  },
+  "pattern": [
+    "PPP",
+    "BCB",
+    "PPP"
+  ],
+  "result": {
+    "id": "nerotech:factory_blueprint"
+  }
+}

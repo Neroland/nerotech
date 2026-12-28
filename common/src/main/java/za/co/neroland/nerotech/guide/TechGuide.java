@@ -199,7 +199,14 @@ public final class TechGuide {
                     guide("filter_mask"),
                     guide("scrubber_module"),
                     guide("induction_charger"),
-                    guide("annunciator_panel"))));
+                    guide("annunciator_panel"))),
+            // --- 0.20.0: programmable factories.
+            new Chapter("factory", List.of(
+                    guide("factory_blueprint"),
+                    guide("assembly_station"),
+                    milestone("first_line_built", "assembly_station"),
+                    guide("control_console"),
+                    milestone("first_line_run", "control_console"))));
 
     /**
      * The milestone gates that complete a guide step: the gate id path is also the step id and the
@@ -207,7 +214,8 @@ public final class TechGuide {
      * the gate opens for an online player.
      */
     public static final List<String> MILESTONE_STEPS = List.of(
-            "first_foundry_pour", "first_quantum_chip", "first_deposit_tapped", "gas_fed_ignition");
+            "first_foundry_pour", "first_quantum_chip", "first_deposit_tapped", "gas_fed_ignition",
+            "first_line_built", "first_line_run");
 
     public static final int CHAPTER_COUNT = CHAPTERS.size();
 
