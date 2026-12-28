@@ -5,8 +5,8 @@ NeroTech's module for the **NeroLink** companion app. It plugs into Neroland Cor
 paired app clients. Without the bridge none of this runs. For the player-facing overview, see
 [Companion App](Companion-App.md).
 
-**Link schema: 2.** Schema 2 adds the `nearby` and `catalogue` sections, a second body for `set_machine_preset` and
-the `alarm` event, and changes the `meltdown` event (see below). The schema-1 sections `pollution`, `guide` and `wiki`
+**Link schema: 3.** Schema 3 adds the `lines` section. Schema 2 added the `nearby` and `catalogue` sections, a second
+body for `set_machine_preset` and the `alarm` event, and changed the `meltdown` event (see below). The schema-1 sections `pollution`, `guide` and `wiki`
 keep their shape, so an app written for schema 1 keeps working.
 
 ## Sections
@@ -18,6 +18,7 @@ keep their shape, so an app written for schema 1 keeps working.
 | `wiki` | Public | Page index, or one page as markdown (`?page=<slug>`). |
 | `nearby` | Proximity | Machines near where you stand, while you are online. Details below. |
 | `catalogue` | Public | Machines, materials and the six chains, the same for every player. Details below. |
+| `lines` | Proximity | Production lines of the Control Consoles near you, while you are online. Details below. |
 
 ### `nearby`
 
@@ -65,6 +66,38 @@ Public recipe data, identical for every player and rebuilt once per datapack rel
   `inputs` and `outputs` (`id` + `kind`; tag ids start with `#`). An empty route means there is no route of that kind.
   A recipe a datapack has removed is left out of its route.
 
+### `lines`
+
+The production lines watched by the [Control Consoles](Programmable-Factories.md) near you. It has the reach of `nearby`
+(online, your dimension, loaded chunks, 128 blocks), but only consoles on ground you may use are read, because a line
+carries a name somebody typed and shows a stock. At most 48 lines, consoles in a random order.
+
+```json
+{
+  "asOf": 1798480000000,
+  "truncated": false,
+  "lines": [
+    { "name": "Circuit Boards", "mode": "target", "running": true, "item": "nerotech:circuit_board",
+      "target": 256, "stored": 140, "verdict": "slow_step", "step": 1,
+      "steps": [
+        { "kind": "nerotech:crusher", "machines": 1, "mover": false, "doing": { "working": 45, "output_full": 55 } },
+        { "kind": "nerotech:assembler", "machines": 1, "mover": false, "doing": { "working": 98, "idle": 2 } }
+      ] }
+  ]
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `name` | The line's name as shown on the console; may be empty. |
+| `mode`, `running` | `run`, `stop` or `target`, and whether its machines may work now. |
+| `item`, `target`, `stored` | The item a target counts, how many to keep and how many are in stock. Left out while no item is chosen. |
+| `verdict` | `empty`, `held`, `not_running`, `no_power`, `overheating`, `no_input`, `output_full`, `slow_step`, `slow_moving`, `healthy` or `target_reached`. |
+| `step` | The place in `steps` the verdict is about, or -1. |
+| `steps` | One entry per kind of machine: block id, how many, whether it only moves items, and in `doing` the share of the last minute in percent: `working`, `idle`, `no_input`, `output_full`, `hot`, `no_power`, `held`. Shares of zero are left out. |
+
+The section is read-only: a line is run, stopped or given a target only at its console.
+
 ## Actions
 
 NeroTech allows **10 actions per player per minute**. The count is kept in memory and expires a minute after your
@@ -109,7 +142,7 @@ Every event goes to named players. None is broadcast to every client.
 
 ## Privacy
 
-- Nothing in `nearby`, `catalogue`, `alarm` or `meltdown` names a player or a place.
+- Nothing in `nearby`, `lines`, `catalogue`, `alarm` or `meltdown` names a player or a place.
 - Handles, rate-limit counters and alarm throttles live in memory only. Handles and alarm throttles are dropped
   when you log out; rate-limit counters expire a minute after your last action. NeroTech writes none of them to disk.
 - Your own pollution total and Tech Guide progress are erasable with every other NeroTech player record through
