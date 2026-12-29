@@ -185,8 +185,8 @@ subprojects {
 
 // ---------------------------------------------------------------------------
 // Re-render the PULSE .mcmeta animations for the MULTILOADER (machine fronts + the fusion plasma BER sprite):
-// `./gradlew genAnim` after a genAssets pass (tools/gen_animations.py --multiloader). Frame 0 of every strip is
-// the untouched base texture, so the pass is idempotent. Needs Pillow. Override Python with -PpythonCmd=.
+// `./gradlew genAnim` (tools/gen_animations.py --multiloader). genAssets already writes finished strips for the
+// textures it paints; this pass animates raw ones and leaves finished strips alone, so it is idempotent. Needs Pillow. Override Python with -PpythonCmd=.
 // ---------------------------------------------------------------------------
 tasks.register("genAnim") {
     group = "nerotech"

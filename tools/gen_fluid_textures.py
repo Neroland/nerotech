@@ -20,8 +20,8 @@ Every texture tiles in both directions and every animation loops without a seam.
 * Deterministic: every pattern seeds from the texture name, so re-runs are byte-stable.
 * ADDITIVE-ONLY: skips any PNG that already exists; pass --force to replace them, or
   --only=name,name to limit a run to some media (``--only=cryo_coolant --force``).
-* No Pillow needed -- writes the PNGs directly (zlib + struct), so `gradlew genAssets` stays
-  green everywhere.
+* Block textures are finished on save by tools/neroland_style.py, so this needs Pillow; without it
+  the script exits 0 with a notice, like gen_textures.py.
 * Colours are the art-direction table (mirrored in tools/art/common.py ``MEDIA``). Every gauge prints
   the medium's name: colour is never the only cue.
 
@@ -34,11 +34,16 @@ import hashlib
 import math
 import os
 import random
-import struct
 import sys
-import zlib
+
+try:
+    from PIL import Image
+except ModuleNotFoundError:
+    print("gen_fluid_textures: Pillow not installed; skipping (pip install pillow).")
+    sys.exit(0)
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from neroland_style import save_block  # noqa: E402
 from nerotech_target import src_base, target_label  # noqa: E402
 
 SIZE = 16
@@ -281,19 +286,8 @@ LIQUID_STYLE = {
 
 # ---- output ----------------------------------------------------------------------------------------
 def _png(path, rows, width=SIZE):
-    raw = b"".join(b"\x00" + row for row in rows)
-    height = len(rows)
-
-    def chunk(tag, payload):
-        body = tag + payload
-        return struct.pack(">I", len(payload)) + body + struct.pack(">I", zlib.crc32(body))
-
-    data = (b"\x89PNG\r\n\x1a\n"
-            + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 6, 0, 0, 0))
-            + chunk(b"IDAT", zlib.compress(raw, 9))
-            + chunk(b"IEND", b""))
-    with open(path, "wb") as handle:
-        handle.write(data)
+    """Write the RGBA rows as a finished block texture (tools/neroland_style.py)."""
+    save_block(Image.frombytes("RGBA", (width, len(rows)), b"".join(rows)), path)
 
 
 def _meta(path, frametime, interpolate=False):
