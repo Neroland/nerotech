@@ -26,6 +26,7 @@ import io.sentry.protocol.SentryException;
 import io.sentry.protocol.SentryStackFrame;
 import io.sentry.protocol.SentryStackTrace;
 
+import za.co.neroland.nerolandcore.telemetry.RegistrationKnockOn;
 import za.co.neroland.nerotech.NeroTechCommon;
 import za.co.neroland.nerotech.config.NeroTechConfig;
 import za.co.neroland.nerotech.platform.Services;
@@ -103,7 +104,8 @@ public final class NeroTechTelemetry {
         String modVersion = Services.PLATFORM.getModVersion();
         boolean dev = Services.PLATFORM.isDevelopmentEnvironment();
         SentryOptions options = baseOptions(modVersion, dev ? "development" : environmentOf(modVersion));
-        options.setBeforeSend((event, hint) -> ForeignMixinFailure.matches(event) ? null : filterAndScrub(event));
+        options.setBeforeSend((event, hint) -> ForeignMixinFailure.matches(event)
+                || RegistrationKnockOn.matches(event.getThrowable()) ? null : filterAndScrub(event));
         IScopes own = isolatedScopes(options, "nerotech");
         scopes = own;
         own.configureScope(scope -> {

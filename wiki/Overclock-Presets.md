@@ -39,3 +39,10 @@ with nothing meaningful to over- or underclock.
 - [Analytics](Analytics.md)
 - [Tier-1 Machines](Machines.md)
 - [Home](Home.md)
+
+## Extra speed from a power field
+
+[NeroPower](Power-and-NeroPower-Split.md)'s Field Booster lends the machines in its district extra speed: twice as fast for four
+times the energy with the usual settings. It works on top of the preset you chose and does not change it. When the field stops, the
+machines go back to their own speed within two seconds. Generators, batteries and other blocks that make or store power get nothing
+from it.

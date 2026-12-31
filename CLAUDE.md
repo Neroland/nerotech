@@ -13,7 +13,9 @@
   never lock a machine, recipe or item. Do not add use-locks.
 - Mod id: **`nerotech`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.nerotech`. Author: **Neroland**.
-- Version: **0.22.0** (`mod_version`; requires Neroland Core per `nerolandcore_version` in `gradle.properties`).
+- Version: **0.23.0** (`mod_version`; requires Neroland Core per `nerolandcore_version` in `gradle.properties`).
+  0.23.0 adds the field boost: `PowerMachine.lendBoost(until, speed, energy)` lends a machine speed for energy until a game time
+  (pure `machine/FieldBoost`; it multiplies the preset's factors, is never saved and lapses by itself). NeroPower's Field Booster uses it.
   0.22.0 gives the block textures the shading of the Neroland block style.
   0.21.0 adds the link section `lines` (Control Console lines; pure `link/LinesFormat`).
   0.20.0 adds **programmable factories**: pure rules in `factory/` (`Blueprint`, `BlueprintCode` = share code `NT1-`,

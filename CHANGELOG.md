@@ -5,10 +5,22 @@ All notable changes to **NeroTech** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.23.0] - 2026-12-31
+
+### Added
+
+- **A power field can speed machines up for a while.** An add-on can now lend a machine extra speed for extra energy. NeroPower
+  0.16.0 uses it for its Field Booster: the machines in its district work twice as fast and use four times the energy. The
+  machine's own overclock preset stays as you set it, and the extra speed ends by itself when the field stops.
+- For add-ons: `PowerMachine.lendBoost` and `PowerMachine.boosted` in `za.co.neroland.nerotech.api`.
+
+### Changed
+
+- Updated Neroland Core to 1.41.1, NeroEconomy to 0.16.0, and the Forge and NeoForge versions the mod is built with.
 
 ### Fixed
 
+- Crashes that another mod causes while the game loads are no longer sent to us as NeroTech crash reports.
 - For contributors: `tools/launch.py`, which the Run, Debug and Server tasks use, also starts on Python 3.8.
 
 ## [0.22.0] - 2026-12-28

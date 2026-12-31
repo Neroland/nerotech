@@ -68,6 +68,28 @@ public interface PowerMachine {
     boolean shedable();
 
     /**
+     * Lend this machine a boost until {@code untilGameTime} (NeroPower's Field Booster): it works
+     * {@code speedPermille / 1000} times as fast and each tick of work costs {@code energyPermille / 1000} times
+     * the energy. Never saved and gone by itself when it is not repeated; two boosts never add up. Server side.
+     *
+     * @return false when this machine takes no boost (it is not {@link #shedable()}: generators and buffers) or a
+     *         stronger one is running
+     * @since 0.23.0
+     */
+    default boolean lendBoost(long untilGameTime, int speedPermille, int energyPermille) {
+        return false;
+    }
+
+    /**
+     * Whether a lent boost is running now. Server side.
+     *
+     * @since 0.23.0
+     */
+    default boolean boosted() {
+        return false;
+    }
+
+    /**
      * The placing player's UUID, or empty when unknown (attribution was off at placement, a
      * pre-attribution machine, or an erased owner). Personal data — see the class note.
      */
