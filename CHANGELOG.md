@@ -5,21 +5,16 @@ All notable changes to **NeroTech** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.24.0] - 2027-01-01
-
-### Added
-
-- **Order NeroTech goods from your colony.** With NeroColonies 2.0.0 or later, a colony with a Machine Shop takes orders
-  for dust, Nero Coils, Circuit Boards, Machine Frames, generators, conveyors and most NeroTech machines. The Engineers
-  make them from the colony's storage with the normal recipes. Steps that a machine would do use the colony's shared power.
-
-## [0.23.0] - 2026-12-31
+## [0.23.0] - 2027-01-01
 
 ### Added
 
 - **A power field can speed machines up for a while.** An add-on can now lend a machine extra speed for extra energy. NeroPower
   0.16.0 uses it for its Field Booster: the machines in its district work twice as fast and use four times the energy. The
   machine's own overclock preset stays as you set it, and the extra speed ends by itself when the field stops.
+- **Order NeroTech goods from your colony.** With NeroColonies 2.0.0 or later, a colony with a Machine Shop takes orders
+  for dust, Nero Coils, Circuit Boards, Machine Frames, generators, conveyors and most NeroTech machines. The Engineers
+  make them from the colony's storage with the normal recipes. Steps that a machine would do use the colony's shared power.
 - For add-ons: `PowerMachine.lendBoost` and `PowerMachine.boosted` in `za.co.neroland.nerotech.api`.
 
 ### Changed
