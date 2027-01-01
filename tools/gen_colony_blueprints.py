@@ -9,7 +9,7 @@ Run from the repository root:
 NeroColonies (1.0.0+) builds blueprints another mod ships under ``data/<modid>/nerocolonies/blueprints/``, and
 keeps the machines inside them fed from a tending file under ``data/<modid>/nerocolonies/tending/``.
 NeroTech ships one chain there, the Machine Shop, levels I to III, and its tending file. A making file under
-``data/<modid>/nerocolonies/making/`` says what players can order from it (NeroColonies 1.13.0+). They are data only:
+``data/<modid>/nerocolonies/making/`` says what players can order from it (NeroColonies 2.0.0+). They are data only:
 NeroTech never depends on NeroColonies, and nothing here gates a NeroTech machine, recipe or item.
 
 Every level holds all three tended machine kinds (Ore Processor, Fabricator, Nero Generator), more of each at

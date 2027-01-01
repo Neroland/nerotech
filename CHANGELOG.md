@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **Order NeroTech goods from your colony.** With NeroColonies 1.13.0 or later, a colony with a Machine Shop takes orders
+- **Order NeroTech goods from your colony.** With NeroColonies 2.0.0 or later, a colony with a Machine Shop takes orders
   for dust, Nero Coils, Circuit Boards, Machine Frames, generators, conveyors and most NeroTech machines. The Engineers
   make them from the colony's storage with the normal recipes. Steps that a machine would do use the colony's shared power.
 

@@ -60,7 +60,7 @@ is empty. At most 16 items move in and out of one machine per colony cycle.
 
 ## Ordering from the Machine Shop
 
-With NeroColonies 1.13.0 or later you can order NeroTech goods at a colony's **Order Board** once it has a Machine
+With NeroColonies 2.0.0 or later you can order NeroTech goods at a colony's **Order Board** once it has a Machine
 Shop. Ask for a number once, or have the colony keep some in stock. The Engineers make them from what is in
 storage, and you collect them at the **Pickup Counter**.
 

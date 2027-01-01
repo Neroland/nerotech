@@ -14,7 +14,7 @@
 - Mod id: **`nerotech`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.nerotech`. Author: **Neroland**.
 - Version: **0.24.0** (`mod_version`; requires Neroland Core per `nerolandcore_version` in `gradle.properties`).
-  0.24.0 adds the Machine Shop's making file (`data/nerotech/nerocolonies/making/`, NeroColonies 1.13.0+): what players can
+  0.24.0 adds the Machine Shop's making file (`data/nerotech/nerocolonies/making/`, NeroColonies 2.0.0+): what players can
   order, from the same generator. `crafts` only names results; `makes` copies the Ore Processor and Fabricator recipes at
   120 x 30 NE. After a change to those recipes or to what is craftable from the shop's goods, change `CRAFTS` / `RUNS` there.
   0.23.0 adds the field boost: `PowerMachine.lendBoost(until, speed, energy)` lends a machine speed for energy until a game time
