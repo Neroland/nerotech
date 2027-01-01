@@ -5,6 +5,14 @@ All notable changes to **NeroTech** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.24.0] - 2027-01-01
+
+### Added
+
+- **Order NeroTech goods from your colony.** With NeroColonies 1.13.0 or later, a colony with a Machine Shop takes orders
+  for dust, Nero Coils, Circuit Boards, Machine Frames, generators, conveyors and most NeroTech machines. The Engineers
+  make them from the colony's storage with the normal recipes. Steps that a machine would do use the colony's shared power.
+
 ## [0.23.0] - 2026-12-31
 
 ### Added

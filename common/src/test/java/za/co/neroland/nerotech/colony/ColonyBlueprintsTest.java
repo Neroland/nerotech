@@ -28,7 +28,7 @@ import org.junit.jupiter.api.Test;
 
 /**
  * The Machine Shop NeroTech ships for NeroColonies (0.13.0) under {@code data/nerotech/nerocolonies/}: three
- * blueprint levels and the tending file that keeps their machines fed. They are data only (NeroTech never depends
+ * blueprint levels, the tending file that keeps their machines fed and the making file with what can be ordered there. They are data only (NeroTech never depends
  * on NeroColonies), so this test checks the contract NeroColonies applies when it loads them: only
  * {@code nerotech:}, {@code nerolandcore:} and {@code nerocolonies:} blocks (or air), only those namespaces as
  * materials, at least one material, never a Starter Works, {@code upgrade_to} only inside {@code nerotech}, and the
@@ -279,5 +279,66 @@ class ColonyBlueprintsTest {
             assertTrue(budget >= 1 && budget <= 256, block + " budget " + budget);
         }
         assertEquals(MACHINES.stream().sorted().toList(), blocks.stream().sorted().toList());
+    }
+
+    @Test
+    @DisplayName("The making file names every level, and each thing it makes has the recipe it says")
+    void making() throws IOException {
+        JsonObject file = read(resources().resolve("data/nerotech/nerocolonies/making/machine_shop.json"));
+        List<String> buildings = new ArrayList<>();
+        for (JsonElement b : file.getAsJsonArray("buildings")) {
+            buildings.add(b.getAsString());
+        }
+        assertEquals(LEVELS.stream().map(id -> "nerotech:" + id).toList(), buildings);
+        assertEquals("nerocolonies:engineer", file.get("trade").getAsString());
+
+        Set<String> crafted = new HashSet<>();
+        Set<String> runs = new HashSet<>();
+        List<Path> recipes;
+        try (Stream<Path> list = Files.list(resources().resolve("data/nerotech/recipe"))) {
+            recipes = new ArrayList<>(list.filter(p -> p.toString().endsWith(".json")).toList());
+        }
+        for (Path path : recipes) {
+            JsonObject recipe = read(path);
+            String type = recipe.get("type").getAsString();
+            if (type.startsWith("minecraft:crafting_")) {
+                crafted.add(recipe.getAsJsonObject("result").get("id").getAsString());
+            } else if (type.equals("nerotech:ore_processing") || type.equals("nerotech:fabricating")) {
+                JsonObject result = recipe.getAsJsonObject("result");
+                int count = result.has("count") ? result.get("count").getAsInt() : 1;
+                JsonElement ingredient = recipe.get("ingredient");
+                List<JsonElement> choices = new ArrayList<>();
+                if (ingredient.isJsonArray()) {
+                    ingredient.getAsJsonArray().forEach(choices::add);
+                } else {
+                    choices.add(ingredient);
+                }
+                for (JsonElement choice : choices) {
+                    runs.add(choice.getAsString() + ">" + count + ">" + result.get("id").getAsString());
+                }
+            }
+        }
+
+        Set<String> seen = new HashSet<>();
+        for (JsonElement craft : file.getAsJsonArray("crafts")) {
+            String item = craft.getAsString();
+            assertTrue(seen.add(item), item + " is listed twice");
+            assertTrue(crafted.contains(item), item + " has no crafting recipe");
+        }
+        assertFalse(seen.isEmpty(), "nothing to craft");
+
+        JsonArray makes = file.getAsJsonArray("makes");
+        assertFalse(makes.isEmpty(), "nothing to make");
+        for (JsonElement element : makes) {
+            JsonObject make = element.getAsJsonObject();
+            assertEquals(1, make.getAsJsonArray("inputs").size(), "the machines take one input");
+            JsonObject input = make.getAsJsonArray("inputs").get(0).getAsJsonObject();
+            JsonObject output = make.getAsJsonObject("output");
+            assertEquals(1, input.get("count").getAsInt());
+            String run = input.get("item").getAsString() + ">" + output.get("count").getAsInt() + ">"
+                    + output.get("item").getAsString();
+            assertTrue(runs.contains(run), "no machine recipe for " + run);
+            assertEquals(3600, make.get("energy").getAsInt(), run + " energy");
+        }
     }
 }

@@ -58,6 +58,30 @@ and 16 Coal stay in storage. When storage runs below those, the colony asks for 
 Each machine has one input slot, so it works on one input at a time; the others wait until the slot
 is empty. At most 16 items move in and out of one machine per colony cycle.
 
+## Ordering from the Machine Shop
+
+With NeroColonies 1.13.0 or later you can order NeroTech goods at a colony's **Order Board** once it has a Machine
+Shop. Ask for a number once, or have the colony keep some in stock. The Engineers make them from what is in
+storage, and you collect them at the **Pickup Counter**.
+
+| You can order | How it is made |
+| --- | --- |
+| Iron, Copper and Gold Dust | 1 raw metal makes 2 dust, as in the Ore Processor. Takes 3,600 energy a run |
+| Nero Coils, Circuit Boards and Machine Frames | By hand with the crafting recipe. If parts for that are missing, as in the Fabricator: 1 Copper Dust makes 2 coils, 1 Gold Dust makes 2 boards, 1 Iron Ingot makes 1 frame, for 3,600 energy a run |
+| Dies, filters, bricks, drill heads and guides | By hand |
+| Generators, batteries, solar and wind power | By hand |
+| Conveyor Belts, Item Sorters, Robotic Arms and the factory blocks | By hand |
+| The first machines, and most of the later ones | By hand |
+
+A big order is split into steps: ask for a Battery Bank, and the colony makes the frame, the coils and the boards
+first. Recipes changed by a datapack are followed.
+
+**Energy** comes from the colony's shared power, for example from a NeroPower Power House. Without it the steps that
+need energy wait. The machines inside the shop run on their own generators and keep putting dust, coils, boards and
+frames into storage, so many orders work without shared power.
+
+Things that need Cindersteel, Starsteel or Void Crystal can't be ordered, because the shop has no machines for them.
+
 ## Not in the gallery
 
 `/nerotech gallery` shows NeroTech's own machines and is unchanged. The Machine Shop is a NeroColonies
@@ -70,10 +94,11 @@ The files live in NeroTech's jar:
 ```text
 data/nerotech/nerocolonies/blueprints/machine_shop_1.json  (to _3)
 data/nerotech/nerocolonies/tending/machine_shop.json
+data/nerotech/nerocolonies/making/machine_shop.json
 ```
 
-A datapack can replace either by shipping a file at the same path. The formats are NeroColonies'
-blueprint and tending formats, documented in the NeroColonies wiki.
+A datapack can replace any of them by shipping a file at the same path. The formats are NeroColonies'
+blueprint, tending and making formats, documented in the NeroColonies wiki.
 
 ## See also
 
