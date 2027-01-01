@@ -37,7 +37,7 @@ All of these are optional:
 - **[Nerospace](https://www.curseforge.com/minecraft/mc-mods/nerospace)** brings planet ores that make the advanced production chains much cheaper.
 - **[NeroLogistics](https://www.curseforge.com/minecraft/mc-mods/nerologistics)** moves and stores what your machines make.
 - **[NeroMaps](https://www.curseforge.com/minecraft/mc-mods/neromaps)** draws heat maps of your pollution and the deposits you have scanned.
-- **[NeroColonies](https://www.curseforge.com/minecraft/mc-mods/nerocolonies)** lets your colony build and run its own Machine Shop.
+- **[NeroColonies](https://www.curseforge.com/minecraft/mc-mods/nerocolonies)** lets your colony build and run its own Machine Shop, and make the NeroTech parts and machines you order.
 
 ## Good to know
 

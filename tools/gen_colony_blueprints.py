@@ -8,7 +8,8 @@ Run from the repository root:
 
 NeroColonies (1.0.0+) builds blueprints another mod ships under ``data/<modid>/nerocolonies/blueprints/``, and
 keeps the machines inside them fed from a tending file under ``data/<modid>/nerocolonies/tending/``.
-NeroTech ships one chain there, the Machine Shop, levels I to III, and its tending file. They are data only:
+NeroTech ships one chain there, the Machine Shop, levels I to III, and its tending file. A making file under
+``data/<modid>/nerocolonies/making/`` says what players can order from it (NeroColonies 2.0.0+). They are data only:
 NeroTech never depends on NeroColonies, and nothing here gates a NeroTech machine, recipe or item.
 
 Every level holds all three tended machine kinds (Ore Processor, Fabricator, Nero Generator), more of each at
@@ -24,7 +25,8 @@ every colony block and every machine; block light of at least 1 on every roofed 
 block; upgrades never shrink; the block-entity cells of a level (machines, the bank, crates) standing on the
 same plot cell, in the same state, in every higher level (an upgrade never replaces a block entity, so a moved
 machine would be stranded); every tended machine block placed by every named building; stage settled or
-growing; display names in ``en_us``. ``--check`` also fails on drift.
+growing; display names in ``en_us``; everything that can be ordered has a real recipe, and a recipe the shop's
+machines make says the same as the machine's own recipe file. ``--check`` also fails on drift.
 
 Coordinates: x runs west -> east, z runs north -> south, y up. The FRONT is the +Z (south) side, where the
 entrance is. Layer 0 is the floor. The plot of a chain is its top level's footprint; a lower level stands
@@ -40,6 +42,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = os.path.join(ROOT, "common", "src", "main", "resources")
 OUT_DIR = os.path.join(RES, "data", "nerotech", "nerocolonies", "blueprints")
 TENDING_DIR = os.path.join(RES, "data", "nerotech", "nerocolonies", "tending")
+MAKING_DIR = os.path.join(RES, "data", "nerotech", "nerocolonies", "making")
+RECIPES = os.path.join(RES, "data", "nerotech", "recipe")
 LANG = os.path.join(RES, "assets", "nerotech", "lang", "en_us.json")
 BLOCKSTATES = os.path.join(RES, "assets", "nerotech", "blockstates")
 ITEMS = os.path.join(RES, "assets", "nerotech", "items")
@@ -359,6 +363,87 @@ LIGHTS = {core("void_crystal_block"): 6, core("plasma_glass_block"): 4}
 STAGES = ("settled", "growing")
 
 
+# What a colony makes at the crafting table, all from vanilla goods and what the shop's own machines make.
+# In order: parts, machines of the first hours, power and heat, item handling, then the later machines.
+CRAFTS = (
+    "circuit_board", "machine_frame", "nero_coil", "iron_drill_head", "filter_cartridge", "foundry_brick",
+    "plate_die", "rod_die", "wafer_die", "tech_guide", "tech_guide_datapad", "factory_blueprint",
+    "ore_processor", "fabricator", "nero_generator", "bio_generator", "solar_array", "wind_turbine",
+    "geothermal_generator", "gas_turbine", "battery_bank", "induction_charger", "wireless_node", "grid_controller",
+    "heat_pipe", "radiator", "coolant_pump", "process_tank", "conveyor_belt", "item_sorter", "robotic_arm",
+    "auto_crafter", "assembly_station", "control_console", "analytics_terminal", "annunciator_panel", "scrubber",
+    "plate_press", "filament_spooler", "component_forge", "chemical_processor", "centrifuge", "electrolyzer",
+    "reaction_vat", "crystal_grower", "laser_etcher", "foundry_heat_port", "cryo_distiller",
+    "atmospheric_condenser",
+)
+# One run of an Ore Processor or a Fabricator: 120 ticks at 30 NE a tick, the default settings.
+RUN_ENERGY = 120 * 30
+# What those two machines make: input, output, how many, and the recipe file that says so.
+RUNS = (
+    ("minecraft:raw_iron", "iron_dust", 2, "ore_processing_iron"),
+    ("minecraft:raw_copper", "copper_dust", 2, "ore_processing_copper"),
+    ("minecraft:raw_gold", "gold_dust", 2, "ore_processing_gold"),
+    ("nerotech:copper_dust", "nero_coil", 2, "fabricating_nero_coil"),
+    ("nerotech:gold_dust", "circuit_board", 2, "fabricating_circuit_board"),
+    ("minecraft:iron_ingot", "machine_frame", 1, "fabricating_machine_frame"),
+)
+
+
+def making():
+    """What players can order from a colony with a Machine Shop, and who makes it. ``crafts`` names results only:
+    the server's own recipes say what they cost. ``makes`` are the runs of the shop's two machines, with the energy
+    a run takes from the colony's shared power."""
+    return {
+        "buildings": ["nerotech:machine_shop_%d" % level for level in (1, 2, 3)],
+        "trade": "nerocolonies:engineer",
+        "crafts": [nt(c) for c in CRAFTS],
+        "makes": [{"inputs": [{"item": item, "count": 1}], "output": {"item": nt(out), "count": count},
+                   "energy": RUN_ENERGY} for item, out, count, _ in RUNS],
+    }
+
+
+def dumps_making(doc):
+    out = ["{", '  "buildings": %s,' % json.dumps(doc["buildings"]), '  "trade": %s,' % json.dumps(doc["trade"])]
+    for key in ("crafts", "makes"):
+        out.append("  %s: [" % json.dumps(key))
+        for i, line in enumerate(doc[key]):
+            out.append("    %s%s" % (json.dumps(line), "," if i < len(doc[key]) - 1 else ""))
+        out.append("  ]" + ("," if key == "crafts" else ""))
+    return "\n".join(out) + "\n}\n"
+
+
+def load_recipes():
+    out = {}
+    for f in sorted(os.listdir(RECIPES)):
+        if f.endswith(".json"):
+            with open(os.path.join(RECIPES, f), encoding="utf-8") as fh:
+                out[f[:-5]] = json.load(fh)
+    return out
+
+
+def check_making(doc, docs):
+    problems = []
+    if sorted(doc["buildings"]) != sorted("nerotech:" + b for b in docs):
+        problems.append("making names %s, not every Machine Shop level" % doc["buildings"])
+    recipes = load_recipes()
+    crafted = {d["result"]["id"] for d in recipes.values() if d["type"].startswith("minecraft:crafting_")}
+    for item in doc["crafts"]:
+        if item not in crafted:
+            problems.append("making: no crafting recipe makes %s" % item)
+        if not os.path.exists(os.path.join(ITEMS, item.split(":", 1)[1] + ".json")):
+            problems.append("making: %s is not a registered item" % item)
+    if len(set(doc["crafts"])) != len(doc["crafts"]):
+        problems.append("making names an item twice")
+    for item, out, count, name in RUNS:
+        recipe = recipes.get(name, {})
+        taken = recipe.get("ingredient", [])
+        taken = taken if isinstance(taken, list) else [taken]
+        result = recipe.get("result", {})
+        if item not in taken or result.get("id") != nt(out) or result.get("count", 1) != count:
+            problems.append("making: %s does not turn %s into %d %s" % (name, item, count, out))
+    return problems
+
+
 def grid_of(doc):
     pal = doc["palette"]
     g = {}
@@ -613,22 +698,24 @@ def main(argv):
     check_only = "--check" in argv
     docs = build()
     tend = tending()
+    make = making()
     texts = {os.path.join(OUT_DIR, bid + ".json"): dumps(doc) for bid, doc in docs.items()}
     texts[os.path.join(TENDING_DIR, "machine_shop.json")] = dumps_tending(tend)
+    texts[os.path.join(MAKING_DIR, "machine_shop.json")] = dumps_making(make)
     drift = 0
     if check_only:
         for path, text in sorted(texts.items()):
             if not os.path.exists(path) or open(path, encoding="utf-8").read() != text:
                 print("DRIFT %s" % os.path.relpath(path, ROOT))
                 drift += 1
-        for folder in (OUT_DIR, TENDING_DIR):
+        for folder in (OUT_DIR, TENDING_DIR, MAKING_DIR):
             if os.path.isdir(folder):
                 for f in sorted(os.listdir(folder)):
                     if f.endswith(".json") and os.path.join(folder, f) not in texts:
                         print("DRIFT %s (no longer generated)" % os.path.relpath(os.path.join(folder, f), ROOT))
                         drift += 1
     else:
-        for folder in (OUT_DIR, TENDING_DIR):
+        for folder in (OUT_DIR, TENDING_DIR, MAKING_DIR):
             os.makedirs(folder, exist_ok=True)
             for f in os.listdir(folder):
                 if f.endswith(".json") and os.path.join(folder, f) not in texts:
@@ -636,7 +723,7 @@ def main(argv):
         for path, text in texts.items():
             with open(path, "w", encoding="utf-8", newline="\n") as f:
                 f.write(text)
-        print("wrote %d blueprints and 1 tending file" % len(docs))
+        print("wrote %d blueprints, 1 tending file and 1 making file" % len(docs))
     for path in texts:
         with open(path, encoding="utf-8") as f:
             json.load(f)
@@ -653,10 +740,10 @@ def main(argv):
         for p in check(bid, docs[bid], lang, docs):
             print("ERROR %s: %s" % (bid, p))
             failed += 1
-    for p in check_chain(docs) + check_tending(tend, docs):
+    for p in check_chain(docs) + check_tending(tend, docs) + check_making(make, docs):
         print("ERROR %s" % p)
         failed += 1
-    print("%d blueprints, 1 tending file, %d problems" % (len(docs), failed))
+    print("%d blueprints, 1 tending file, 1 making file, %d problems" % (len(docs), failed))
     return 1 if failed else 0
 
 

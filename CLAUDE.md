@@ -13,7 +13,12 @@
   never lock a machine, recipe or item. Do not add use-locks.
 - Mod id: **`nerotech`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.nerotech`. Author: **Neroland**.
-- Version: **0.22.0** (`mod_version`; requires Neroland Core per `nerolandcore_version` in `gradle.properties`).
+- Version: **0.23.0** (`mod_version`; requires Neroland Core per `nerolandcore_version` in `gradle.properties`).
+  0.23.0 adds the Machine Shop's making file (`data/nerotech/nerocolonies/making/`, NeroColonies 2.0.0+): what players can
+  order, from the same generator. `crafts` only names results; `makes` copies the Ore Processor and Fabricator recipes at
+  120 x 30 NE. After a change to those recipes or to what is craftable from the shop's goods, change `CRAFTS` / `RUNS` there.
+  It also adds the field boost: `PowerMachine.lendBoost(until, speed, energy)` lends a machine speed for energy until a game time
+  (pure `machine/FieldBoost`; it multiplies the preset's factors, is never saved and lapses by itself). NeroPower's Field Booster uses it.
   0.22.0 gives the block textures the shading of the Neroland block style.
   0.21.0 adds the link section `lines` (Control Console lines; pure `link/LinesFormat`).
   0.20.0 adds **programmable factories**: pure rules in `factory/` (`Blueprint`, `BlueprintCode` = share code `NT1-`,

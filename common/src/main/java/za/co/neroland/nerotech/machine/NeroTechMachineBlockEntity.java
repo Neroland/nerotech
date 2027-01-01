@@ -436,6 +436,20 @@ public abstract class NeroTechMachineBlockEntity extends AbstractMachineBlockEnt
         return this.heldUntil > level.getGameTime();
     }
 
+    /** A boost lent by another block (a Field Booster). Transient, see {@link FieldBoost}. */
+    private final FieldBoost fieldBoost = new FieldBoost();
+
+    @Override
+    public boolean lendBoost(long untilGameTime, int speedPermille, int energyPermille) {
+        return this.level != null && !this.level.isClientSide() && shedable()
+                && this.fieldBoost.lend(this.level.getGameTime(), untilGameTime, speedPermille, energyPermille);
+    }
+
+    @Override
+    public boolean boosted() {
+        return this.level != null && this.fieldBoost.active(this.level.getGameTime());
+    }
+
     private static final int[] NO_SLOTS = {};
 
     /**
@@ -758,14 +772,16 @@ public abstract class NeroTechMachineBlockEntity extends AbstractMachineBlockEnt
         }
     }
 
-    /** Preset work-rate multiplier — apply at the machine's work site next to Speed modules. */
+    /** Preset work-rate multiplier (a lent boost included) — apply at the machine's work site next to Speed modules. */
     public double presetSpeedFactor() {
-        return this.preset.speedFactor();
+        return this.level == null ? this.preset.speedFactor()
+                : this.preset.speedFactor() * this.fieldBoost.speedFactor(this.level.getGameTime());
     }
 
-    /** Preset energy-cost multiplier — apply at the machine's work site next to Efficiency modules. */
+    /** Preset energy-cost multiplier (a lent boost included) — apply at the work site next to Efficiency modules. */
     public double presetEnergyFactor() {
-        return this.preset.energyFactor();
+        return this.level == null ? this.preset.energyFactor()
+                : this.preset.energyFactor() * this.fieldBoost.energyFactor(this.level.getGameTime());
     }
 
     /**
